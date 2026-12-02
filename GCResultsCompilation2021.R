@@ -321,6 +321,22 @@ str(PeakArea.Results.All)
 names(PeakArea.Results.All)
 
 
+############## Checking some data ############
+
+unique(PeakArea.Results.All$Sample.Name)
+
+PeakArea.Results.All[PeakArea.Results.All$Sampling.Date == "2021-07-15" , ]
+
+grep(pattern = "B33SppC" , x = PeakArea.Results.All[PeakArea.Results.All$Sampling.Date == "2021-07-15" ,"Sample.Name" ])
+
+PeakArea.Results.All[grep(pattern = "B33SppC" , 
+                          
+                          x = PeakArea.Results.All[PeakArea.Results.All$Sampling.Date == "2021-07-15" ,"Sample.Name" ]),]
+
+
+
+
+
 Working.Date <- format(Sys.time() , "%Y_%m_%d_%H_%M_%S") ; 
 
 # write.csv(x = PeakArea.Results.All, file = paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",

@@ -3233,6 +3233,22 @@ plot(GC.Data.NoSTD.2021$CO2.ppm, col = "red" , pch = 16 , cex = 1.5)
 points((GC.Data.NoSTD.2021$CO2 - 780.526 ) / 3.391,col = "blue")
 
 
+########## check T0 > 1000 pm CO2 to calculate the variance later in HMR_Analysis_2021.R ###############
+
+str(GC.Data.NoSTD.2021)
+
+range(GC.Data.NoSTD.2021$CO2.ppm)
+
+plot( x = as.numeric(row.names(GC.Data.NoSTD.2021[GC.Data.NoSTD.2021$Sampling.Time == 0 & GC.Data.NoSTD.2021$CO2.ppm >= 500,])) ,
+      
+      y = GC.Data.NoSTD.2021[GC.Data.NoSTD.2021$Sampling.Time == 0 & GC.Data.NoSTD.2021$CO2.ppm >= 500, "CO2.ppm" ],
+     
+     col = "red" , pch = 16 ) ;
+
+     
+     
+
+
 # ###############################################################################################################
 # 
 #                      Best calibration equation for N2O
@@ -3457,4 +3473,14 @@ str(GC.Data.NoSTD.2021)
 # read.csv(file = paste0("FluxDataAnalysisResults\\GC_data_Curated_20212026_11_23_15_16_41.csv" ))
 
 
-  
+
+############## Checking Data ################
+
+Data.Check <- GC.Data.NoSTD.2021[GC.Data.NoSTD.2021$Sampling.Date == "2021-08-19" & GC.Data.NoSTD.2021$BLOCK == 2 &
+                     
+                     GC.Data.NoSTD.2021$CoverCrop == "Clover" & GC.Data.NoSTD.2021$Treatment == "A" ,] ;
+Data.Check
+
+
+plot(CO2.ppm ~ Sampling.Time , data = Data.Check )
+

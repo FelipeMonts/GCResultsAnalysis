@@ -214,6 +214,8 @@ Gas.Series.2021.CO2 <- subset( x = Gas.Series.2021 , select = -c(N2O.mg.m3)) ;
 #   at the chamber site in case of no gas emission used for prefiltering of data series before analysis
 ###############################################################################################################
 
+str(Gas.Series.2021.N2O)
+
 ######### Variance of the ambient concentration measurements #############
 
 str(HMR.Data.2021)
@@ -227,229 +229,438 @@ bwplot(CO2.mg.m3  ~  Sampling.Date.F ,
        data = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0, ] )
 
 plot(CO2.mg.m3 ~ ID , 
-       
-       data = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 & HMR.Data.2021$Sampling.Date.F == "2021-07-15" , ] )
-
-text( x = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 & HMR.Data.2021$Sampling.Date.F == "2021-07-15" , "ID"] ,
-      
-      y = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 & HMR.Data.2021$Sampling.Date.F == "2021-07-15" , "CO2.mg.m3"],
-      
-      labels = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 & HMR.Data.2021$Sampling.Date.F == "2021-07-15" , "ID"] )
-
-
-bwplot(N2O.mg.m3  ~  Sampling.Date.F , 
-       
-       data = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0, ] )
-
-
-plot(N2O.mg.m3 ~ ID , 
      
-     data = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 & HMR.Data.2021$Sampling.Date.F == "2021-07-15" , ] )
+     data = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 , ] )
 
-text( x = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 & HMR.Data.2021$Sampling.Date.F == "2021-07-15" , "ID"] ,
+text( x = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 , "ID"] ,
       
-      y = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 & HMR.Data.2021$Sampling.Date.F == "2021-07-15" , "N2O.mg.m3"],
+      y = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 , "CO2.mg.m3"],
       
-      labels = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 & HMR.Data.2021$Sampling.Date.F == "2021-07-15" , "ID"] )
+      labels = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 , "ID"] )
+
+
+########### There are some T zero points that are cleary outliers. Check them!  #####################
 
 
 
-HMR.Data.2021[ HMR.Data.2021$ID %in% c(1438:1444) ,]
+########## Convert CO2.mg.m3 into ppm using the same factors that in the initial conversion from ppm to mg.m3 ####
+########## See DataCurationGCAnalysis2021.R ##########
 
-plot( CO2.mg.m3 ~ Sampling.Time ,
-      
-      data = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-07-15.2.3Spp.C", ] )
-
-HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-07-15.2.3Spp.C", ]
-
-browser()
-
-##### Ambient data concentration on sampling date 20210715 is an outlier
-##### The problem is that samples T0 and T30 are switched
-##### Changing T0 to T30 and T30 to T0
-
-T30 <- HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-07-15.2.3Spp.C" & 
-                       
-                       HMR.Data.2021$Sampling.Time == 0  , c("CO2.mg.m3" , "N2O.mg.m3") ] ;
-                       
-                       
-T0 <- HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-07-15.2.3Spp.C" & 
-                      
-                      HMR.Data.2021$Sampling.Time == 30  , c("CO2.mg.m3" , "N2O.mg.m3") ] ;
-
-
-HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-07-15.2.3Spp.C" & 
-                
-                HMR.Data.2021$Sampling.Time == 0  , c("CO2.mg.m3" , "N2O.mg.m3") ]  <- T0 ;
-
-
-HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-07-15.2.3Spp.C" & 
-                
-                HMR.Data.2021$Sampling.Time == 30  , c("CO2.mg.m3" , "N2O.mg.m3") ] <- T30 ;
-
-
-
-rm(T0 , T30)
+#   To convert from ppm(1/10^6) to g/m3;
+# 
+#   PV = nRT ; PV/RT = n ;
+# 
+#   P = 1 atm ; T = 273 K + 20°C = 293 K ; V = 1 m3 ;  R = m3-atm/K-Mol  with 1 Mol = MW in g
+#   
+#   (1 [m3] X * 1 [atm] )/ (293 [K] * 8.205736e-5 [m3-atm/K-Mol ]) = n [Mol] * g / [Mol] = n g
+# 
+#   n [g] / 10^6 [m3] = n [g] / [m3]
+# 
+#   n [g] / [m3] * 1000 [mg] / 1 [g] = n [mg] / [m3] 
+# 
+#   To convert from g.m3. to ppm
+#  
+#   PV = nRT ; V= nRT/P ;
+# 
+#   P = 1 atm ; T = 273 K + 20°C = 293 K ; V = 1 m3 ;  R = m3-atm/K-Mol  with 1 Mol = MW in g
+#
+# ###############################################################################################################
+# 
+# 
+# 1000 mg.m3 CO2 ==  1 g.m3 CO2  ==== > ppm
+# 
+# (1/44.0095) * (8.205736e-5 * 293/1)  == 0.0005463095 m3 CO2/ m3 air  * 1e6 = 546.3095 ppm
+# 
+# (500 * 44.0095) / (293 * 8.205736e-5 * 1e6)  = 0.9152322 g CO2   ===> 915.2322 mg CO2  in m3 air
+#
+#  1000 mg.m3 CO2 =~ 500 ppm
+# ###############################################################################################################
 
 
-plot( CO2.mg.m3 ~ Sampling.Time ,
-      
-      data = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-07-15.2.3Spp.C", ] )
+####### Select data T0 with CO2.mg.m3 > 1000 ########
+
+T0.Outliers.2021 <- HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 & HMR.Data.2021$CO2.mg.m3 >= 1500,  ] ; 
 
 
-##### Check #####
-
-
-bwplot(CO2.mg.m3  ~  Sampling.Date.F , 
-       
-       data = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0, ] )
-
-bwplot(N2O.mg.m3  ~  Sampling.Date.F , 
-       
-       data = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0, ] )
-
-
-plot(N2O.mg.m3 ~ ID , 
+plot(CO2.mg.m3 ~ ID , 
      
-     data = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 & HMR.Data.2021$Sampling.Date.F == "2021-07-15" , ] )
+     data = T0.Outliers.2021 )
 
-text( x = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 & HMR.Data.2021$Sampling.Date.F == "2021-07-15" , "ID"] ,
+text( x = T0.Outliers.2021[T0.Outliers.2021$Sampling.Time == 0 , "ID"] ,
       
-      y = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 & HMR.Data.2021$Sampling.Date.F == "2021-07-15" , "N2O.mg.m3"],
+      y = T0.Outliers.2021[T0.Outliers.2021$Sampling.Time == 0 , "CO2.mg.m3"],
       
-      labels = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 & HMR.Data.2021$Sampling.Date.F == "2021-07-15" , "ID"] )
+      labels = T0.Outliers.2021[T0.Outliers.2021$Sampling.Time == 0 , "ID"] )
 
 
-HMR.Data.2021[ HMR.Data.2021$ID == 1397 ,]
+T0.Outliers.2021[ c("ID" , "Sampling.Date" , "HMR.Series", "CO2.mg.m3") ]
 
-HMR.Data.2021[ HMR.Data.2021$HMR.Series == "2021-07-15.1.3Spp.B" ,]
+# ID Sampling.Date            HMR.Series CO2.mg.m3
+# 1420 1441    2021-07-15   2021-07-15_2_3Spp_C  8512.070
+# 1894 1923    2021-08-05   2021-08-05_1_Trit_A  1562.837
+# 1947 1976    2021-08-05 2021-08-05_3_Clover_D  1950.702
+# 2087 2116    2021-08-12   2021-08-12_3_3Spp_B  1916.751
+# 2215 2245    2021-08-19 2021-08-19_2_Clover_A  1500.731
+# 2440 2472    2021-09-02   2021-09-02_4_3Spp_A  3851.952
+# 2570 2604    2021-09-17 2021-09-17_3_Clover_A  2549.268
+# 2658 2692    2021-09-29   2021-09-29_2_Trit_B  2797.543
+# 2689 2723    2021-09-29 2021-09-29_2_Clover_D  3153.474
+# 2715 2749    2021-09-29 2021-09-29_3_Clover_A  2433.485
+# 2763 2797    2021-09-29   2021-09-29_3_Trit_A  4713.322
 
 
-plot(N2O.mg.m3 ~ Sampling.Time , 
-     
-     data = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-07-15.1.3Spp.B", ] )
+#####It is worth checking theses outliers #####
+
+###### 2021-07-15_2_3Spp_C ######
 
 plot(CO2.mg.m3 ~ Sampling.Time , 
      
-     data = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-07-15.1.3Spp.B", ] )
+     data = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-07-15_2_3Spp_C" , ] )
 
-####################################################################################
-
-bwplot(CO2.mg.m3  ~  Sampling.Date.F , 
-       
-       data = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0, ] )
-
-
-bwplot(CO2.mg.m3  ~  Sampling.Date.F , 
-       
-       data = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 & HMR.Data.2021$Sampling.Date.F == "2021-08-05" , ] )
-
-plot(CO2.mg.m3  ~  ID , 
-       
-       data = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 & HMR.Data.2021$Sampling.Date.F == "2021-08-05" , ] )
-
-text( x = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 & HMR.Data.2021$Sampling.Date.F == "2021-08-05" , "ID"] ,
+text( x = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-07-15_2_3Spp_C" , "Sampling.Time"],
       
-      y = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 & HMR.Data.2021$Sampling.Date.F == "2021-08-05" , "CO2.mg.m3"],
+      y = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-07-15_2_3Spp_C", "CO2.mg.m3" ],
       
-      labels = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 & HMR.Data.2021$Sampling.Date.F == "2021-08-05" , "ID"] )
+      labels = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-07-15_2_3Spp_C", "ID"] , pos = 3 )
+
+HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-07-15_2_3Spp_C" , c("ID" , "Sampling.Date" , "HMR.Series", "CO2.mg.m3") ] 
 
 
-HMR.Data.2021[HMR.Data.2021$ID == 2797,]
+# ID Sampling.Date          HMR.Series  CO2.mg.m3
+# 1420 1441    2021-07-15 2021-07-15_2_3Spp_C  8512.0699
+# 1421 1442    2021-07-15 2021-07-15_2_3Spp_C  5206.0813
+# 1422 1443    2021-07-15 2021-07-15_2_3Spp_C   512.1757
+# 1424 1445    2021-07-15 2021-07-15_2_3Spp_C 11944.5587
 
-HMR.Data.2021[HMR.Data.2021$ID == 2692,]
-
-HMR.Data.2021[HMR.Data.2021$ID == 2723,]
-
-HMR.Data.2021[HMR.Data.2021$ID == 2749,]
-
-HMR.Data.2021[HMR.Data.2021$ID == 2604,]
-
-HMR.Data.2021[HMR.Data.2021$ID == 2056,]
-
-HMR.Data.2021[HMR.Data.2021$ID == 2060,]
-
-HMR.Data.2021[HMR.Data.2021$ID == 2116,]
-
-HMR.Data.2021[HMR.Data.2021$ID == 2155,]
-
-HMR.Data.2021[HMR.Data.2021$ID == 1976,]
-
-HMR.Data.2021[HMR.Data.2021$ID == 1923,]
-
-HMR.Data.2021[HMR.Data.2021$ID == 1900,]
-
-HMR.Data.2021[HMR.Data.2021$ID == 1892,]
+###### Something really bad with the data  check the series in the GC report. There is a discontinuty 
+###### in the series after 1443
 
 
+###### 2021-08-05_1_Trit_A ######
+
+plot(CO2.mg.m3 ~ Sampling.Time , 
+     
+     data = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-08-05_1_Trit_A" , ] )
+
+text( x = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-08-05_1_Trit_A" , "Sampling.Time"],
+      
+      y = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-08-05_1_Trit_A", "CO2.mg.m3" ],
+      
+      labels = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-08-05_1_Trit_A", "ID"] , pos = 3 )
+
+HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-08-05_1_Trit_A" , c("ID" , "Sampling.Date" , "HMR.Series", "CO2.mg.m3") ] 
+
+
+# ID Sampling.Date          HMR.Series CO2.mg.m3
+# 1840 1863    2021-08-05 2021-08-05_1_Trit_A  2118.004
+# 1894 1923    2021-08-05 2021-08-05_1_Trit_A  1562.837
+# 1905 1934    2021-08-05 2021-08-05_1_Trit_A  1591.492
+# 1913 1942    2021-08-05 2021-08-05_1_Trit_A  1436.970
+
+
+###### CO2.mg.m3 data is high throughout the measurement time ??? the ID series is all questionable  #############
+
+
+###### 2021-08-05_3_Clover_D ######
 
 
 plot(CO2.mg.m3 ~ Sampling.Time , 
      
-     data = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-08-05.1.Clover.C", ] )
+     data = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-08-05_3_Clover_D" , ] )
 
-plot(N2O.mg.m3 ~ Sampling.Time , 
-     
-     data = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-08-05.1.Clover.C", ] )
-
-
-HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-08-05.1.Clover.C", ]
-
-###################################################################################
-
-
-bwplot(CO2.mg.m3  ~  Sampling.Date.F , 
-       
-       data = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 & HMR.Data.2021$Sampling.Date.F == "2021-09-02" , ] )
-
-plot(CO2.mg.m3  ~  ID , 
-     
-     data = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 & HMR.Data.2021$Sampling.Date.F == "2021-09-02" , ] )
-
-text( x = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 & HMR.Data.2021$Sampling.Date.F == "2021-09-02" , "ID"] ,
+text( x = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-08-05_3_Clover_D" , "Sampling.Time"],
       
-      y = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 & HMR.Data.2021$Sampling.Date.F == "2021-09-02" , "CO2.mg.m3"],
+      y = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-08-05_3_Clover_D", "CO2.mg.m3" ],
       
-      labels = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 & HMR.Data.2021$Sampling.Date.F == "2021-09-02" , "ID"] )
+      labels = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-08-05_3_Clover_D", "ID"] , pos = 3 )
+
+HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-08-05_3_Clover_D" , c("ID" , "Sampling.Date" , "HMR.Series", "CO2.mg.m3") ] 
 
 
+# ID Sampling.Date            HMR.Series CO2.mg.m3
+# 1947 1976    2021-08-05 2021-08-05_3_Clover_D 1950.7016
+# 1948 1977    2021-08-05 2021-08-05_3_Clover_D 1834.5291
+# 1949 1978    2021-08-05 2021-08-05_3_Clover_D 2376.6576
+# 1950 1979    2021-08-05 2021-08-05_3_Clover_D  538.9472
 
-HMR.Data.2021[HMR.Data.2021$ID == 2472,]
 
+###### CO2.mg.m3 data is high throughout the measurement time ???
+
+
+###### 2021-08-12_3_3Spp_B ######
 
 plot(CO2.mg.m3 ~ Sampling.Time , 
      
-     data = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-02.4.3Spp.A", ] )
+     data = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-08-12_3_3Spp_B" , ] )
 
-plot(N2O.mg.m3 ~ Sampling.Time , 
+text( x = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-08-12_3_3Spp_B" , "Sampling.Time"],
+      
+      y = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-08-12_3_3Spp_B", "CO2.mg.m3" ],
+      
+      labels = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-08-12_3_3Spp_B", "ID"] , pos = 3 )
+
+HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-08-12_3_3Spp_B" , c("ID" , "Sampling.Date" , "HMR.Series", "CO2.mg.m3") ] 
+
+
+# ID Sampling.Date          HMR.Series CO2.mg.m3
+# 2087 2116    2021-08-12 2021-08-12_3_3Spp_B  1916.751
+# 2088 2117    2021-08-12 2021-08-12_3_3Spp_B  1691.152
+# 2089 2118    2021-08-12 2021-08-12_3_3Spp_B  2502.631
+# 2090 2119    2021-08-12 2021-08-12_3_3Spp_B  2608.070
+
+
+###### CO2.mg.m3 data is high throughout the measurement time ???
+
+
+###### 2021-08-19_2_Clover_A ######
+
+plot(CO2.mg.m3 ~ Sampling.Time , 
      
-     data = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-02.4.3Spp.A", ] )
+     data = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-08-19_2_Clover_A" , ] )
 
-HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-02.4.3Spp.A", ]
+text( x = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-08-19_2_Clover_A" , "Sampling.Time"],
+      
+      y = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-08-19_2_Clover_A", "CO2.mg.m3" ],
+      
+      labels = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-08-19_2_Clover_A", "ID"] , pos = 3 )
+
+HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-08-19_2_Clover_A" , c("ID" , "Sampling.Date" , "HMR.Series", "CO2.mg.m3") ] 
+
+
+# ID Sampling.Date            HMR.Series CO2.mg.m3
+# 2215 2245    2021-08-19 2021-08-19_2_Clover_A  1500.731
+# 2216 2246    2021-08-19 2021-08-19_2_Clover_A  3679.543
+# 2217 2247    2021-08-19 2021-08-19_2_Clover_A  4874.756
+# 2218 2248    2021-08-19 2021-08-19_2_Clover_A 10086.717
+
+##### Extremely hiogh values throught the series ???
 
 
 
-# Ambient data concentration on sampling date 20220623 is an outlier
-# and should not be included in the calculation of the variance  
+###### 2021-09-02_4_3Spp_A ######
 
-# sigma02.1 <- var( GC.Data.NoSTD[GC.Data.NoSTD$Sampling.Time == 0, c(paste0(Gas,".ppm"))])
+plot(CO2.mg.m3 ~ Sampling.Time , 
+     
+     data = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-02_4_3Spp_A" , ] )
+
+text( x = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-02_4_3Spp_A" , "Sampling.Time"],
+      
+      y = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-02_4_3Spp_A", "N2O.mg.m3" ],
+      
+      labels = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-02_4_3Spp_A", "ID"] , pos = 3 )
+
+HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-02_4_3Spp_A" , c("ID" , "Sampling.Date" , "HMR.Series", "CO2.mg.m3") ] 
+
+
+
+# ID Sampling.Date          HMR.Series CO2.mg.m3
+# 2440 2472    2021-09-02 2021-09-02_4_3Spp_A  3851.952
+# 2441 2473    2021-09-02 2021-09-02_4_3Spp_A  1004.453
+# 2442 2474    2021-09-02 2021-09-02_4_3Spp_A  1599.990
+# 2443 2475    2021-09-02 2021-09-02_4_3Spp_A  1619.507
+
+##### Extremely high values throught the series ???
+
+
+
+###### 2021-09-17_3_Clover_A ######
+
+plot(CO2.mg.m3 ~ Sampling.Time , 
+     
+     data = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-17_3_Clover_A" , ] )
+
+text( x = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-17_3_Clover_A" , "Sampling.Time"],
+      
+      y = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-17_3_Clover_A", "CO2.mg.m3" ],
+      
+      labels = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-17_3_Clover_A", "ID"] , pos = 3 )
+
+HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-17_3_Clover_A" , c("ID" , "Sampling.Date" , "HMR.Series", "CO2.mg.m3") ] 
+
+# ID Sampling.Date            HMR.Series CO2.mg.m3
+# 2570 2604    2021-09-17 2021-09-17_3_Clover_A  2549.268
+# 2571 2605    2021-09-17 2021-09-17_3_Clover_A  2583.861
+# 2572 2606    2021-09-17 2021-09-17_3_Clover_A  2952.624
+# 2573 2607    2021-09-17 2021-09-17_3_Clover_A  3179.859
+
+##### Extremely high values at the start of the series #####
+
+
+###### 2021-09-02_4_3Spp_A ######
+
+plot(CO2.mg.m3 ~ Sampling.Time , 
+     
+     data = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-02_4_3Spp_A" , ] )
+
+text( x = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-02_4_3Spp_A" , "Sampling.Time"],
+      
+      y = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-02_4_3Spp_A", "CO2.mg.m3" ],
+      
+      labels = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-02_4_3Spp_A", "ID"] , pos = 3 )
+
+HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-02_4_3Spp_A" , c("ID" , "Sampling.Date" , "HMR.Series", "CO2.mg.m3") ] 
+
+
+# ID Sampling.Date          HMR.Series CO2.mg.m3
+# 2440 2472    2021-09-02 2021-09-02_4_3Spp_A  3851.952
+# 2441 2473    2021-09-02 2021-09-02_4_3Spp_A  1004.453
+# 2442 2474    2021-09-02 2021-09-02_4_3Spp_A  1599.990
+# 2443 2475    2021-09-02 2021-09-02_4_3Spp_A  1619.507
+
+
+##### Extremely high values throught the series ???
+
+
+###### 2021-09-17_3_Clover_A ######
+
+plot(CO2.mg.m3 ~ Sampling.Time , 
+     
+     data = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-17_3_Clover_A" , ] )
+
+text( x = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-17_3_Clover_A" , "Sampling.Time"],
+      
+      y = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-17_3_Clover_A", "CO2.mg.m3" ],
+      
+      labels = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-17_3_Clover_A", "ID"] , pos = 3 )
+
+HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-17_3_Clover_A" , c("ID" , "Sampling.Date" , "HMR.Series", "CO2.mg.m3") ] 
+
+# ID Sampling.Date            HMR.Series CO2.mg.m3
+# 2570 2604    2021-09-17 2021-09-17_3_Clover_A  2549.268
+# 2571 2605    2021-09-17 2021-09-17_3_Clover_A  2583.861
+# 2572 2606    2021-09-17 2021-09-17_3_Clover_A  2952.624
+# 2573 2607    2021-09-17 2021-09-17_3_Clover_A  3179.859
+
+
+##### Extremely high values at the start of the series #####
+
+
+
+###### 2021-09-29_2_Trit_B ######
+
+plot(CO2.mg.m3 ~ Sampling.Time , 
+     
+     data = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-29_2_Trit_B" , ] )
+
+text( x = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-29_2_Trit_B" , "Sampling.Time"],
+      
+      y = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-29_2_Trit_B", "CO2.mg.m3" ],
+      
+      labels = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-29_2_Trit_B", "ID"] , pos = 3 )
+
+HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-29_2_Trit_B" , c("ID" , "Sampling.Date" , "HMR.Series", "CO2.mg.m3") ] 
+
+# ID Sampling.Date          HMR.Series CO2.mg.m3
+# 2658 2692    2021-09-29 2021-09-29_2_Trit_B  2797.543
+# 2659 2693    2021-09-29 2021-09-29_2_Trit_B  1207.755
+# 2660 2694    2021-09-29 2021-09-29_2_Trit_B  1646.749
+# 2661 2695    2021-09-29 2021-09-29_2_Trit_B  1932.691
 # 
-# sigma02 <- var(GC.Data.NoSTD[GC.Data.NoSTD$Sampling.Time == 0 & GC.Data.NoSTD$Sampling.Day.F != "20210715",
-# 
-#                                 c(paste0(Gas,".ppm"))]) ;
-# 
-# sigma02.n <- length(GC.Data.NoSTD[GC.Data.NoSTD$Sampling.Time == 0 & GC.Data.NoSTD$Sampling.Day.F != "20210715",
-# 
-#                                   c(paste0(Gas,".ppm"))]) ;
 
 
-sigma02 <- var(HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 , "N2O.mg.m3"]) ;
+##### T0 seems to be t45 instead data, data looks good otherwise #####
+
+T0.Outliers.2021[ c("ID" , "Sampling.Date" , "HMR.Series", "CO2.mg.m3") ]
+
+
+###### 2021-09-29_2_Clover_D ######
+
+plot(CO2.mg.m3 ~ Sampling.Time , 
+     
+     data = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-29_2_Clover_D" , ] )
+
+text( x = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-29_2_Clover_D" , "Sampling.Time"],
+      
+      y = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-29_2_Clover_D", "CO2.mg.m3" ],
+      
+      labels = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-29_2_Clover_D", "ID"] , pos = 3 )
+
+HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-29_2_Clover_D" , c("ID" , "Sampling.Date" , "HMR.Series", "CO2.mg.m3") ] 
+
+
+# ID Sampling.Date            HMR.Series CO2.mg.m3
+# 2689 2723    2021-09-29 2021-09-29_2_Clover_D  3153.474
+# 2690 2724    2021-09-29 2021-09-29_2_Clover_D  1149.890
+# 2691 2725    2021-09-29 2021-09-29_2_Clover_D  1415.292
+# 2692 2726    2021-09-29 2021-09-29_2_Clover_D  1523.677
+
+
+######## First data point is very high, and afterwards there is very little increase and low concentrations
+
+
+T0.Outliers.2021[ c("ID" , "Sampling.Date" , "HMR.Series", "CO2.mg.m3") ]
+
+
+###### 2021-09-29_3_Clover_A ######
+
+plot(CO2.mg.m3 ~ Sampling.Time , 
+     
+     data = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-29_3_Clover_A" , ] )
+
+text( x = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-29_3_Clover_A" , "Sampling.Time"],
+      
+      y = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-29_3_Clover_A", "CO2.mg.m3" ],
+      
+      labels = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-29_3_Clover_A", "ID"] , pos = 3 )
+
+HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-29_3_Clover_A" , c("ID" , "Sampling.Date" , "HMR.Series", "CO2.mg.m3") ] 
+
+
+# ID Sampling.Date            HMR.Series CO2.mg.m3
+# 2715 2749    2021-09-29 2021-09-29_3_Clover_A  2433.485
+# 2716 2750    2021-09-29 2021-09-29_3_Clover_A  1684.358
+# 2717 2751    2021-09-29 2021-09-29_3_Clover_A  2637.095
+# 2718 2752    2021-09-29 2021-09-29_3_Clover_A  1972.522
+
+
+
+#####  high values at throughout  of the series #####
+
+
+
+T0.Outliers.2021[ c("ID" , "Sampling.Date" , "HMR.Series", "CO2.mg.m3") ]
+
+
+###### 2021-09-29_3_Trit_A ######
+
+plot(CO2.mg.m3 ~ Sampling.Time , 
+     
+     data = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-29_3_Trit_A" , ] )
+
+text( x = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-29_3_Trit_A" , "Sampling.Time"],
+      
+      y = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-29_3_Trit_A", "CO2.mg.m3" ],
+      
+      labels = HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-29_3_Trit_A", "ID"] , pos = 3 )
+
+HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-29_3_Trit_A" , c("ID" , "Sampling.Date" , "HMR.Series", "CO2.mg.m3") ] 
+
+
+# ID Sampling.Date          HMR.Series CO2.mg.m3
+# 2693 2727    2021-09-29 2021-09-29_3_Trit_A  1722.020
+# 2694 2728    2021-09-29 2021-09-29_3_Trit_A  2154.705
+# 2763 2797    2021-09-29 2021-09-29_3_Trit_A  4713.322
+# 2772 2806    2021-09-29 2021-09-29_3_Trit_A  1567.416
+
+###########################################################################################################
+# After reviewing T0 outliers, the points are out of range and it is justifiable 
+# to not used them in the calculation of the variance. Data points removed from the calculation of Sigma02 
+###########################################################################################################
+
+
+
+Data.sigma02.2021 <- HMR.Data.2021[!HMR.Data.2021$ID %in% T0.Outliers.2021$ID,];
+
+
+Sigma02 <- var(Data.sigma02.2021[Data.sigma02.2021$Sampling.Time == 0 , "CO2.mg.m3"] , use = "na.or.complete") ;
+
+##### "CO2.mg.m3"^2
 
 # sigma02.n <- length(GC.Data.NoSTD[GC.Data.NoSTD$Sampling.Time == 0 & GC.Data.NoSTD$Sampling.Day.F != "20220623",
 # 
 #                                c(paste0(Gas,".ppm"))]) ;
 
-sigma02.n <- length(HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 , "N2O.mg.m3"]) ;
+Sigma02.n <- length(Data.sigma02.2021[Data.sigma02.2021$Sampling.Time == 0 , "CO2.mg.m3"] ) ;
                                   
 
 # Variance for Ambient data concentration year 2021 2021.N2O.sigma02 = 0.006041534 sigma02.n = 700
@@ -461,23 +672,54 @@ sigma02.n <- length(HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 , "N2O.mg.m3"
 Sigma02.all <- (((700 - 1) * 0.006041534) + ( (442 - 1) * 0.01460439 )) / (700 + 442 - 2) ;
 
 
+###############################################################################################################
+#                           
+#                               Writing out data series for HMR
+#
+###############################################################################################################
 
-####### Write out data series for HMR ##############
 
+# Working.Date <- format(Sys.time() , "%Y_%m_%d_%H_%M_%S") ;
+# 
+# write.csv(x = Gas.Series.2021.N2O, file = paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",
+# 
+# "Current_Projects\\CCC Based Experiments\\StrategicTillage_NitrogenLosses_OrganicCoverCrops\\" ,
+# 
+# "DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\Gas_Series_2021_N2O","_",
+# 
+# Working.Date , ".csv") , row.names = F )
 
-write.table( x = Gas.Series.2021.N2O , file = "Gas_Series_2021_N2O.csv" , row.names = F , sep = ";" )
 
 ###############################################################################################################
 #                          Calculate flux with the HMR package
 ###############################################################################################################
 
-read.table(file = "Gas_Series_2021_N2O.csv", header = T, sep = ";")
+read.table(file = "Gas_Series_2021_N2O_2026_11_30_18_11_09.csv", header = T, sep = ";")
 
 
 str(read.csv(file = "Gas_Series_2021_N2O.csv", header = T, sep = ";"))
 
 HMR(filename='Gas_Series_2021_N2O.csv')
 
+# With RStudio, HMR in interactive mode (FollowHMR=FALSE) is not supported by the standard GUI,
+# but by the X11() GUI. Interactive mode is also supported by the standard R GUI.
+# initilalize and open a X11() graphical device
+
+browser()
+
+
+### plot something to get the X11() to work
+
+plot(CO2.mg.m3 ~ Sampling.Time ,  data = HMR.Data.2021  )
+     
+    
+
+
+Gas.HRM.Results <- HMR(filename = "Gas.Series.2021.N2O.csv", dec = "." , sep = ";", SatPct = NA,
+                       
+                       SatTimeMin = NA, pfvar = Sigma02, pfalpha = 0.05,  LR.always = T , FollowHMR = F,
+                       
+                       IfNoValidHMR = 'LR', IfNoFlux = 'No flux',  IfNoSignal = 'No flux') ;
 
 Gas.HRM.Results <- HMR(filename = "Gas.Series.2021.N2O.csv", dec = "." , sep = ";", SatPct = NA,
                        
