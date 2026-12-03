@@ -332,7 +332,7 @@ HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-07-15_2_3Spp_C" , c("ID" , "Samp
 # 1422 1443    2021-07-15 2021-07-15_2_3Spp_C   512.1757
 # 1424 1445    2021-07-15 2021-07-15_2_3Spp_C 11944.5587
 
-###### Something really bad with the data  check the series in the GC report. There is a discontinuty 
+###### Something really bad with the data  check the series in the GC report. There is a discontinuity 
 ###### in the series after 1443
 
 
@@ -433,7 +433,7 @@ HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-08-19_2_Clover_A" , c("ID" , "Sa
 # 2217 2247    2021-08-19 2021-08-19_2_Clover_A  4874.756
 # 2218 2248    2021-08-19 2021-08-19_2_Clover_A 10086.717
 
-##### Extremely hiogh values throught the series ???
+#####  OK ##########################
 
 
 
@@ -459,7 +459,7 @@ HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-02_4_3Spp_A" , c("ID" , "Samp
 # 2442 2474    2021-09-02 2021-09-02_4_3Spp_A  1599.990
 # 2443 2475    2021-09-02 2021-09-02_4_3Spp_A  1619.507
 
-##### Extremely high values throught the series ???
+##### CO2.mg.m3 data is high throughout the measurement time ???######################
 
 
 
@@ -483,7 +483,7 @@ HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-17_3_Clover_A" , c("ID" , "Sa
 # 2572 2606    2021-09-17 2021-09-17_3_Clover_A  2952.624
 # 2573 2607    2021-09-17 2021-09-17_3_Clover_A  3179.859
 
-##### Extremely high values at the start of the series #####
+##### OK #####
 
 
 ###### 2021-09-02_4_3Spp_A ######
@@ -532,7 +532,7 @@ HMR.Data.2021[HMR.Data.2021$HMR.Series == "2021-09-17_3_Clover_A" , c("ID" , "Sa
 # 2573 2607    2021-09-17 2021-09-17_3_Clover_A  3179.859
 
 
-##### Extremely high values at the start of the series #####
+##### Extremely high values at the start of the series , But series ok otherwise #####
 
 
 
@@ -699,16 +699,11 @@ read.table(file = "Gas_Series_2021_N2O_2026_11_30_18_11_09.csv", header = T, sep
 
 str(read.csv(file = "Gas_Series_2021_N2O.csv", header = T, sep = ";"))
 
-HMR(filename='Gas_Series_2021_N2O.csv')
 
 # With RStudio, HMR in interactive mode (FollowHMR=FALSE) is not supported by the standard GUI,
 # but by the X11() GUI. Interactive mode is also supported by the standard R GUI.
 # initilalize and open a X11() graphical device
 
-browser()
-
-
-### plot something to get the X11() to work
 
 plot(CO2.mg.m3 ~ Sampling.Time ,  data = HMR.Data.2021  )
      

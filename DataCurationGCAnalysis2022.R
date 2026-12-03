@@ -2472,5 +2472,17 @@ str(GC.Data.NoSTD.2022)
 # save.image(file = paste0("FluxDataAnalysisResults\\GCAnalysis" , Year , ".RData"))
 
 
- 
+
+
+############## Checking Data ################
+
+Data.Check <- GC.Data.NoSTD.2022[GC.Data.NoSTD.2022$Sampling.Date == "2022-10-05" & GC.Data.NoSTD.2022$BLOCK == 3 &
+                                   
+                                   GC.Data.NoSTD.2022$CoverCrop == "3Spp" & GC.Data.NoSTD.2022$Treatment == "C" ,] ;
+Data.Check
+
+
+plot(CO2.ppm ~ Sampling.Time , data = Data.Check )
+
+plot(N2O.ppm ~ Sampling.Time , data = Data.Check )
   
