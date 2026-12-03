@@ -1038,29 +1038,77 @@ HMR.Data.2022[HMR.Data.2022$HMR.Series == Series ,  c("ID" ,  "HMR.Series", "Sam
 # to not used them in the calculation of the variance. Data points removed from the calculation of Sigma02 
 ###########################################################################################################
 
+str(HMR.Data.2022)
+
+str( HMR.Data.2022[!HMR.Data.2022$ID %in% T0.Outliers.2022$ID,])
+
+Data.sigma02.2022 <- HMR.Data.2022[!HMR.Data.2022$ID %in% T0.Outliers.2022$ID,];
 
 
-Data.sigma02.2021 <- HMR.Data.2021[!HMR.Data.2021$ID %in% T0.Outliers.2021$ID,];
+Sigma02.2022.CO2 <- var(Data.sigma02.2022[Data.sigma02.2022$Sampling.Time == 0 , "CO2.mg.m3"] , use = "na.or.complete") ;
 
 
-Sigma02 <- var(Data.sigma02.2021[Data.sigma02.2021$Sampling.Time == 0 , "CO2.mg.m3"] , use = "na.or.complete") ;
+Sigma02.n.2022.CO2 <- length(Data.sigma02.2022[Data.sigma02.2022$Sampling.Time == 0 , "CO2.mg.m3"] ) ;
 
-##### "CO2.mg.m3"^2
 
-# sigma02.n <- length(GC.Data.NoSTD[GC.Data.NoSTD$Sampling.Time == 0 & GC.Data.NoSTD$Sampling.Day.F != "20220623",
+Sigma02.2022.N2O <- var(Data.sigma02.2022[Data.sigma02.2022$Sampling.Time == 0 , "N2O.mg.m3"] , use = "na.or.complete") ;
+
+
+Sigma02.n.2022.N2O <- length(Data.sigma02.2022[Data.sigma02.2022$Sampling.Time == 0 , "N2O.mg.m3"] ) ;
+
+browser()
+
+# Working.Date <- format(Sys.time() , "%Y_%m_%d_%H_%M_%S") ;
 # 
-#                                c(paste0(Gas,".ppm"))]) ;
-
-Sigma02.n <- length(Data.sigma02.2021[Data.sigma02.2021$Sampling.Time == 0 , "CO2.mg.m3"] ) ;
-                                  
-
-# Variance for Ambient data concentration year 2021 2021.N2O.sigma02 = 0.006041534 sigma02.n = 700
-# Variance for Ambient data concentration year 2022 2022.N2O.sigma02 = 0.01460439, sigma02.n = 442
+# writeLines( text = paste(Sigma02.2022.CO2 , Sigma02.n.2022.CO2 ,
+# 
+#                          Sigma02.2022.N2O , Sigma02.n.2022.N2O, sep = ",") ,
+# 
+#             con = paste0("Sigma_2022_",Working.Date ,".txt" )) ;
+# 
 
 
 ####### Pooled Variance 2021 & 2022 ##############
+# 
+# Sp2 = [(n1-1)S1^2 + (n2-1)S2^2 + ... + (nk-1)Sk^2] / [(n1-1) + (n2-1) +...+ (nk-1) ]
+# 
+###################################################
 
-Sigma02.all <- (((700 - 1) * 0.006041534) + ( (442 - 1) * 0.01460439 )) / (700 + 442 - 2) ;
+#### Read variance from 2021
+
+readLines(con = "Sigma_2021_2026_12_03_13_11_59.txt" , n = -1) 
+
+strsplit( x = readLines(con = "Sigma_2021_2026_12_03_13_11_59.txt" , n = -1) , split = "," )
+
+strsplit( x = readLines(con = "Sigma_2021_2026_12_03_13_11_59.txt" , n = -1) , split = "," )[[1]][1]
+
+Sigma02.2021.CO2 <- as.double(strsplit( x = readLines(con = "Sigma_2021_2026_12_03_13_11_59.txt" , n = -1) , 
+                                    
+                                    split = "," )[[1]][1]) ;
+
+Sigma02.n.2021.CO2 <- as.integer(strsplit( x = readLines(con = "Sigma_2021_2026_12_03_13_11_59.txt" , n = -1) , 
+                                    
+                                    split = "," )[[1]][2]) ;
+
+Sigma02.2021.N2O <- as.double(strsplit( x = readLines(con = "Sigma_2021_2026_12_03_13_11_59.txt" , n = -1) , 
+                                        
+                                        split = "," )[[1]][3]) ;
+
+Sigma02.n.2021.N2O <- as.integer(strsplit( x = readLines(con = "Sigma_2021_2026_12_03_13_11_59.txt" , n = -1) , 
+                                           
+                                           split = "," )[[1]][4]) ;
+
+
+
+
+Sigma02.all.CO2 <- (((Sigma02.n.2021.CO2 - 1) * Sigma02.2021.CO2) + ( (Sigma02.n.2022.CO2 - 1) * Sigma02.2022.CO2 )) /
+  
+  (Sigma02.n.2021.CO2 + Sigma02.n.2022.CO2 - 2) ;
+
+
+Sigma02.all.N2O <- (((Sigma02.n.2021.N2O - 1) * Sigma02.2021.N2O) + ( (Sigma02.n.2022.N2O - 1) * Sigma02.n.2022.N2O )) /
+  
+  (Sigma02.n.2021.N2O + Sigma02.n.2022.N2O - 2) ;
 
 
 ###############################################################################################################
@@ -1082,13 +1130,17 @@ Sigma02.all <- (((700 - 1) * 0.006041534) + ( (442 - 1) * 0.01460439 )) / (700 +
 
 
 ###############################################################################################################
-#                          Calculate flux with the HMR package
+#                          Calculate CO2 flux with the HMR package
 ###############################################################################################################
 
-read.table(file = "Gas_Series_2021_N2O_2026_11_30_18_11_09.csv", header = T, sep = ";")
 
 
-str(read.csv(file = "Gas_Series_2021_N2O.csv", header = T, sep = ";"))
+
+
+read.table(file = "Gas_Series_2021_N2O_2026_12_03_12_28_39.csv", header = F, sep = ",")
+
+
+str(read.csv(file = "Gas_Series_2021_N2O_2026_12_03_12_28_39.csv", header = T, sep = ","))
 
 
 # With RStudio, HMR in interactive mode (FollowHMR=FALSE) is not supported by the standard GUI,
@@ -1096,27 +1148,50 @@ str(read.csv(file = "Gas_Series_2021_N2O.csv", header = T, sep = ";"))
 # initilalize and open a X11() graphical device
 
 
-plot(CO2.mg.m3 ~ Sampling.Time ,  data = HMR.Data.2021  )
-     
-    
-
-
-Gas.HRM.Results <- HMR(filename = "Gas.Series.2021.N2O.csv", dec = "." , sep = ";", SatPct = NA,
+Gas.HRM.Results.2022.CO2 <- HMR(filename = "Gas_Series_2021_N2O_2026_12_03_12_28_39.csv", dec = "." , sep = ",", SatPct = NA,
                        
-                       SatTimeMin = NA, pfvar = Sigma02, pfalpha = 0.05,  LR.always = T , FollowHMR = F,
+                       SatTimeMin = NA, pfvar = Sigma02.all.CO2, pfalpha = 0.05,  LR.always = T , FollowHMR = T,
                        
                        IfNoValidHMR = 'LR', IfNoFlux = 'No flux',  IfNoSignal = 'No flux') ;
 
-Gas.HRM.Results <- HMR(filename = "Gas.Series.2021.N2O.csv", dec = "." , sep = ";", SatPct = NA,
-                       
-                       SatTimeMin = NA, pfvar = Sigma02.all, pfalpha = 0.05,  LR.always = T , FollowHMR = F,
-                       
-                       IfNoValidHMR = 'LR', IfNoFlux = 'No flux',  IfNoSignal = 'No flux') ;
-
-str(Gas.HRM.Results)
+str(Gas.HRM.Results.2022.CO2)
 
 
-str(Gas.HRM.Results$Series)
+plot(Gas.HRM.Results.2022.CO2$f0)
+
+
+
+
+###############################################################################################################
+#                          Calculate N2O flux with the HMR package
+###############################################################################################################
+
+
+
+
+
+read.table(file = "Gas_Series_2021_N2O_2026_12_03_12_28_39.csv", header = F, sep = ",")
+
+
+str(read.csv(file = "Gas_Series_2021_N2O_2026_12_03_12_28_39.csv", header = T, sep = ","))
+
+
+# With RStudio, HMR in interactive mode (FollowHMR=FALSE) is not supported by the standard GUI,
+# but by the X11() GUI. Interactive mode is also supported by the standard R GUI.
+# initilalize and open a X11() graphical device
+
+
+Gas.HRM.Results.2022.CO2 <- HMR(filename = "Gas_Series_2021_N2O_2026_12_03_12_28_39.csv", dec = "." , sep = ",", SatPct = NA,
+                                
+                                SatTimeMin = NA, pfvar = Sigma02.all.CO2, pfalpha = 0.05,  LR.always = T , FollowHMR = T,
+                                
+                                IfNoValidHMR = 'LR', IfNoFlux = 'No flux',  IfNoSignal = 'No flux') ;
+
+str(Gas.HRM.Results.2022.CO2)
+
+
+plot(Gas.HRM.Results.2022.CO2$f0)
+
 
 
 ######## Results that have errors  #########
