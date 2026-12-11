@@ -80,7 +80,7 @@ setwd(Working.Directory.File.Path)
 ###############################################################################################################
 
 
-C.GC.Standards.2021 <- read.csv(file = "Standards2021_2026_11_13_16_43_14.csv" , header = T);
+C.GC.Standards.2021 <- read.csv(file = "Standards2021_2026_12_11_12_44_27.csv" , header = T);
 
 str(C.GC.Standards.2021)
 
@@ -89,7 +89,7 @@ head(C.GC.Standards.2021, 20)
 tail(C.GC.Standards.2021, 20)
 
 
-C.GC.Standards.2022 <- read.csv(file = "Standards2022_2026_11_15_16_07_56.csv" , header = T);
+C.GC.Standards.2022 <- read.csv(file = "Standards2022_2026_12_11_13_01_19.csv" , header = T);
 
 str(C.GC.Standards.2022)
 
@@ -133,10 +133,12 @@ C.GC.Standards.2022$YEAR <- 2022 ;
 #
 ###############################################################################################################
 
+str(C.GC.Standards.2021)
+
+str(C.GC.Standards.2022)
 
 
-
-C.GC.Standards.All <- rbind(C.GC.Standards.2021[ , - c( 1,2 )], C.GC.Standards.2022[ , -c( 11 , 12)] ) ;
+C.GC.Standards.All <- rbind(C.GC.Standards.2021[ , -c( 1 )], C.GC.Standards.2022[ , -c( 11 , 12)] ) ;
 
 str(C.GC.Standards.All)
 
@@ -446,7 +448,7 @@ points(N2O ~ N2O.ppm , data = C.GC.Standards.All[C.GC.Standards.All$New.ID %in% 
        
        pch = 16 , 
        
-       main="N2O", 
+       main = "N2O", 
        
        col = "red")
 

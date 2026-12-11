@@ -79,7 +79,7 @@ setwd("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\Current_P
  Year = 2022
 
 
- GC.standards <- read.csv(file = "FluxDataAnalysisResults\\StandardsDataset2022_2026_11_04_09_17_13.csv"  , header = T) ;
+ GC.standards <- read.csv(file = "FluxDataAnalysisResults\\StandardsDataset2022_2026_12_11_12_32_30.csv"  , header = T) ;
 
 
 
@@ -132,6 +132,10 @@ str(GC.standards)
 head(GC.standards)
 
 anyDuplicated(GC.standards, MARGIN = c(1,2))
+
+anyNA(GC.standards)
+
+which(is.na(GC.standards))
 
 ###############################################################################################################
 #                           
@@ -228,6 +232,8 @@ GC.standards[GC.standards$Sample.Name == '0',c('CH4.ppm', 'CO2.ppm', 'N2O.ppm')]
 ##### Check if all the standards were filled  ####
 
 anyNA(GC.standards$N2O.ppm)
+
+###### There are standards that are NA in  sampling date = 2022-07-07
 
 which(is.na(GC.standards$CO2.ppm))
     
@@ -392,7 +398,7 @@ Quantile.Reg.CO2 <- rq( CO2 ~ CO2.ppm, data = GC.standards, tau = c(0.05 , 0.25,
 
 summary(Quantile.Reg.CO2)
 
-plot(NULL, xlim = c( min(GC.standards$CO2.ppm), max(GC.standards$CO2.ppm)),
+plot(NULL, xlim = c( min(GC.standards$CO2.ppm, na.rm = T), max(GC.standards$CO2.ppm, na.rm = T)),
                                           
                                           ylim = c(min(GC.standards$CO2), max(GC.standards$CO2)),
                                                    
@@ -465,9 +471,9 @@ range(GC.standards$CO2)
 
 range(GC.standards$CO2.ppm)
 
-plot(NULL, xlim = range(GC.standards$CO2.ppm),
+plot(NULL, xlim = range(GC.standards$CO2.ppm, na.rm = T),
      
-     ylim = range(GC.standards$CO2) ,
+     ylim = range(GC.standards$CO2 , na.rm = T) ,
      
      main = "CO2", xlab = "CO2.ppm" , ylab = "CO2" ) ;
 
@@ -535,7 +541,7 @@ GC.standards$P.ID <- row.names.data.frame(GC.standards) ;
  
  str(GC.standards)
  
- str(OutRange.Points.1)
+ str(OutRange.Points.CO2.1)
  
 ##### Plot the points outside of the 95 percentile  
  
@@ -825,7 +831,7 @@ text(x = GC.standards$N2O.ppm , y = GC.standards$N2O, labels = GC.standards$P.ID
 
 ##### add outrange CO2 points ####
 
-points(N2O ~ N2O.ppm , data = OutRange.Points.1,
+points(N2O ~ N2O.ppm , data = OutRange.Points.CO2.1,
        
        pch = 16 , 
        
@@ -868,7 +874,7 @@ Quantile.Reg.N2O
 
 summary(Quantile.Reg.N2O)
 
-plot(NULL, xlim =range(GC.standards.2$N2O.ppm, na.rm = T), 
+plot(NULL, xlim = range(GC.standards.2$N2O.ppm, na.rm = T), 
      
      ylim = range(GC.standards.2$N2O , na.rm = T), 
      
@@ -2444,5 +2450,4 @@ text(x = GC.standards.3[GC.standards.3$Sampling.Date == "2022-09-27" , "N2O.ppm"
  # "DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\Standards2022_",
  # 
  # Working.Date , ".csv"), row.names = F )
-
- 
+ # 

@@ -88,7 +88,7 @@ Year = 2021
 #
 ###############################################################################################################
 
-GC.standards <- read.csv(file = "FluxDataAnalysisResults\\Standards2021_2026_11_04_09_19_14.csv" )  ;
+GC.standards <- read.csv(file = "FluxDataAnalysisResults\\StandardsDataset2021_2026_12_11_12_36_35.csv" )  ;
 
 
 ###############################################################################################################
@@ -960,7 +960,7 @@ GC.standards[GC.standards$Sampling.Date == "2021-09-17",]
 
 GC.standards[GC.standards$Sampling.Date == "2021-09-29",]
 
-GC.standards[GC.standards$Sampling.Date == "2021-09-29", c( "X" , "Sample.Name" , "Position" ,
+GC.standards[GC.standards$Sampling.Date == "2021-09-29", c( "Sample.Name" , "Position" ,
                                                             
                                                             "Sampling.Date" , "CH4.ppm" , "CO2.ppm" , "N2O.ppm")]
 
@@ -1035,7 +1035,7 @@ GC.standards[GC.standards$Sampling.Date == "2021-09-29",]
 
 GC.standards[GC.standards$Sampling.Date == "2021-10-27",]
 
-GC.standards[GC.standards$Sampling.Date == "2021-10-27", c( "X" , "Sample.Name" , "Position" ,
+GC.standards[GC.standards$Sampling.Date == "2021-10-27", c( "Sample.Name" , "Position" ,
                                                             
                                                             "Sampling.Date" , "CH4.ppm" , "CO2.ppm" , "N2O.ppm")]
 
@@ -1784,4 +1784,4 @@ GC.standards.Final <- GC.standards[ !GC.standards$P.ID %in% OutRange.Points.All 
 # "DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\Standards2021_",
 # 
 # Working.Date , ".csv"), row.names = T )
-
+# 

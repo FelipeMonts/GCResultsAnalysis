@@ -325,6 +325,14 @@ str(PeakArea.Results.All)
 names(PeakArea.Results.All)
 
 
+##### Removing temporary dataframes, picking trash ######
+
+rm(PeakArea.results.0 , PeakArea.results.20210929B1B2peakareas1 , Data.20210601 , PeakArea.results ,
+   
+   File.List , File.List.directory , i , PDF.Files.to.Remove ,  PDF.Results.Files , PDF.Results.Files.1,
+   
+   ReadGCReportPDF2021  )
+
 ############## Checking some data ############
 
 unique(PeakArea.Results.All$Sample.Name)
@@ -341,6 +349,9 @@ PeakArea.Results.All[grep(pattern = "B33SppC" ,
 
 
 
+
+
+
 Working.Date <- format(Sys.time() , "%Y_%m_%d_%H_%M_%S") ; 
 
 # write.csv(x = PeakArea.Results.All, file = paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",
@@ -350,5 +361,5 @@ Working.Date <- format(Sys.time() , "%Y_%m_%d_%H_%M_%S") ;
 # "DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\GCcompiledResults_2021_",
 # 
 # Working.Date , ".csv"), row.names = F )
-
+# 
           

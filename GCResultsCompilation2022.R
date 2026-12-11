@@ -311,7 +311,70 @@ PeakArea.Results.All <- PeakArea.Results.All.2 ;
 
 tail(PeakArea.Results.All)
 
+########### Remove temporary dataframes , pick up trash #####################
+
+rm(File.List , File.List.directory , File.List.directory.path , File.List.Sub.directory , i , j,
+   
+   PDF.Results.Files , PeakArea.results.0 , PeakArea.Results.All.2 , PeakArea.results.GCN2O_20220707_B2 ,
+   
+   ReadGCReportPDF2022 ,  Summary.directory) 
+
+
+########## check for NA ########
+
+anyNA(PeakArea.Results.All)
+
+which(is.na(PeakArea.Results.All$CO2))
+
+which(is.na(PeakArea.Results.All$CH4))
+
+
+which(is.na(PeakArea.Results.All$N2O))
+
+PeakArea.Results.All[which(is.na(PeakArea.Results.All$N2O)),]
+
+
+################################################################################################################
+# 
+# All of the results that are NA are from missing data in the GC record. They have Missing values
+# 
+# were shifted in each line to the left and appear as N2O missing data from N2O. The rest of the do not 
+# 
+# have errors in the data
+#################################################################################################################
+
 browser()
+
+#### create and ID to remove the rows that have NA data  #####
+dim(PeakArea.Results.All)[1]
+
+
+PeakArea.Results.All$ID <- seq(1:dim(PeakArea.Results.All)[1]) ;
+
+PeakArea.Results.NA <- PeakArea.Results.All[which(is.na(PeakArea.Results.All$N2O)), "ID"] ;
+
+
+PeakArea.Results.All[PeakArea.Results.All$ID %in% PeakArea.Results.NA,  ]
+
+
+PeakArea.Results.NA.Remove <- PeakArea.Results.All[!PeakArea.Results.All$ID %in% PeakArea.Results.NA,  ] ;
+
+
+PeakArea.Results.All <- PeakArea.Results.NA.Remove ;
+
+str(PeakArea.Results.All )
+
+names(PeakArea.Results.All)
+
+##########Remove the ID column to prevent misalignment in the other code  ##########
+
+str(PeakArea.Results.All[,-12])
+
+PeakArea.Results.All.No.ID <- PeakArea.Results.All[,-12] ;
+
+head(PeakArea.Results.All.No.ID)
+
+tail(PeakArea.Results.All.No.ID)
 
 
 
@@ -321,10 +384,11 @@ browser()
 #
 ###############################################################################################################
 
+browser()
 
 # Working.Date <- format(Sys.time() , "%Y_%m_%d_%H_%M_%S") ;
 # 
-# write.csv(x = PeakArea.Results.All, file = paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",
+# write.csv(x = PeakArea.Results.All.No.ID, file = paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",
 # 
 # "Current_Projects\\CCC Based Experiments\\StrategicTillage_NitrogenLosses_OrganicCoverCrops\\" ,
 # 

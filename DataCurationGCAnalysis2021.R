@@ -73,7 +73,7 @@ setwd(paste0( "C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\C
 #### Read data  #####
 
 
-PeakArea.results.2021 <- read.csv(file = paste0("FluxDataAnalysisResults\\GCcompiledResults_2021_2026_09_30_18_21_47.csv" ) , header = T) ;
+PeakArea.results.2021 <- read.csv(file = paste0("FluxDataAnalysisResults\\GCcompiledResults_2021_2026_12_11_11_17_30.csv" ) , header = T) ;
 
 ###############################################################################################################
 #                           
@@ -626,6 +626,8 @@ str(PeakArea.results.2021)
 
 ##### Selecting standards records  #####
 
+browser()
+
 
 Standards.Dataset.2021 <- PeakArea.results.2021[grep( pattern = "B" , x = PeakArea.results.2021$Sample.Name, invert = T) ,]
 
@@ -641,7 +643,7 @@ str(Standards.Dataset.2021)
 # "DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\StandardsDataset2021_",
 # 
 # Working.Date , ".csv"), row.names = F ) ;
-
+# 
 
 
 
@@ -790,7 +792,7 @@ GC.Data.NoSTD.2021[which(GC.Data.NoSTD.2021$Sampling.Time == 9999),];
 
 str(GC.Data.NoSTD.2021)
 
-browser()
+# browser()
 
 ##################################################################################################### 
 # 
@@ -1620,7 +1622,7 @@ GC.Data.NoSTD.2021[ GC.Data.NoSTD.2021$Sampling.Date == paste0("2021","-06-04") 
 # There are no samples with both  Sampling date "2021-06-04" and B1CloverB  because the glass
 # Sampling vials broke
 
-browser()
+# browser()
 
 # Add NA data to those broken vials records
 
