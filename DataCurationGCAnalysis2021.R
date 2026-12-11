@@ -212,7 +212,7 @@ str(PeakArea.results.2021)
 
 PeakArea.results.2021[PeakArea.results.2021$File == "20210614B1B2peakareasMERGED.pdf" ,]
 
-rm(PeakArea.results.2021.2)
+rm(PeakArea.results.2021.2 , D.20210614B1B2summaryreport1 , D.20210614B1B2peakareasMERGED )
 
 # #################################################################################################################
 # 
@@ -240,7 +240,7 @@ PeakArea.results.2021.Repeated.measures[order(PeakArea.results.2021.Repeated.mea
 
 unique(PeakArea.results.2021.Repeated.measures$File)
 
-# The next repreated measures are the ones from 20210601. Mosty of them are repeated because 
+# The next repeated measures are the ones from 20210601. Mosty of them are repeated because 
 # the original data sets20210601B1B2sample24-84summaryreport and 20210601B1B2sample1-22summaryreport.pdf
 # does not have sample names. The sample names were taken from the 20210601calculations.xls file.
 # 
@@ -313,7 +313,9 @@ str(PeakArea.results.2021)
 
 PeakArea.results.2021[PeakArea.results.2021$File == "20210601B1B2sample1-22summaryreport.pdf" ,]
 
-rm(PeakArea.results.2021.3,PeakArea.results.2021.Repeated)
+rm(PeakArea.results.2021.3,PeakArea.results.2021.Repeated , Data.20210601B1B2sample24_84summaryreport , 
+   
+   Data.20210601B1B2sample1_22summaryreport )
 
 
 ### removing data from 20210601B1B2sample24-84summaryreport.pdf
@@ -332,7 +334,7 @@ str(PeakArea.results.2021)
 
 PeakArea.results.2021[PeakArea.results.2021$File == "20210601B1B2sample24-84summaryreport.pdf" ,]
 
-rm(PeakArea.results.2021.4, PeakArea.results.2021.Repeated)
+rm(PeakArea.results.2021.4)
 
 
 # #################################################################################################################
@@ -506,6 +508,13 @@ PeakArea.results.2021[PeakArea.results.2021$Sampling.Date == "2021-05-28" , "CO2
 PeakArea.results.2021[PeakArea.results.2021$Sampling.Date == "2021-05-28" , "CH4"]
 
 
+
+######### removing temporary dataframes   #######
+
+rm(Data.20210528B1B4peakareasMERGED , Data.20210528peakareas , Low.Values.N2O , Low.Values.N2O.All  )
+
+
+
 # #################################################################################################################
 # 
 #### After removing the duplicates from "20210528peakareas.pdf"
@@ -579,7 +588,10 @@ str(PeakArea.results.2021)
 
 which(is.na(PeakArea.results.2021$N2O))
 
-rm(PeakArea.results.2021.6, PeakArea.results.2021.Repeated, PeakArea.results.2021.Repeated.measures )
+rm(PeakArea.results.2021.6, PeakArea.results.2021.Repeated, PeakArea.results.2021.Repeated.measures ,
+   
+   Data.20210601calculations)
+
 
 PeakArea.results.2021[PeakArea.results.2021$Sampling.Date == "2021-10-27",]
 
@@ -592,17 +604,17 @@ PeakArea.results.2021[PeakArea.results.2021$Sampling.Date == "2021-10-27",]
 #################################################################################################################
 
 
-PeakArea.results.2021[PeakArea.results.2021$File== "2021027B3B4peakareas.pdf",]
+PeakArea.results.2021[PeakArea.results.2021$File == "2021027B3B4peakareas.pdf",]
 
 
-PeakArea.results.2021[PeakArea.results.2021$File== "2021027B3B4peakareas.pdf", "Sampling.Day"] <- "20211027" ;
+PeakArea.results.2021[PeakArea.results.2021$File == "2021027B3B4peakareas.pdf", "Sampling.Day"] <- "20211027" ;
 
 
-PeakArea.results.2021[PeakArea.results.2021$File== "2021027B3B4peakareas.pdf", "Sampling.Date"] <- "2021-10-27" ;
+PeakArea.results.2021[PeakArea.results.2021$File == "2021027B3B4peakareas.pdf", "Sampling.Date"] <- "2021-10-27" ;
 
 ### check ####
 
-PeakArea.results.2021[PeakArea.results.2021$File== "2021027B3B4peakareas.pdf",]
+PeakArea.results.2021[PeakArea.results.2021$File == "2021027B3B4peakareas.pdf",]
 
 str(PeakArea.results.2021)
 
@@ -774,13 +786,113 @@ GC.Data.NoSTD.2021[grep("T45",GC.Data.NoSTD.2021$Sample.Name), c("Sampling.Time"
 
 ### Check if there was any Sampling.Time left with "NONE" label
 
-GC.Data.NoSTD.2021[which(GC.Data.NoSTD.2021$Sampling.Time==9999),];
+GC.Data.NoSTD.2021[which(GC.Data.NoSTD.2021$Sampling.Time == 9999),];
 
 str(GC.Data.NoSTD.2021)
 
+browser()
+
+##################################################################################################### 
+# 
+#  working on the flux calculation I noticed that sampling day "2021-07-02" has repeated measures  
+# 
+#  all in block 2. Check and remove duplicates
+# 
+##################################################################################################### 
 
 
-#### Adding plot  and location information  ###
+Data.2021_07_02 <- GC.Data.NoSTD.2021[GC.Data.NoSTD.2021$Sampling.Date == "2021-07-02" , ]
+
+
+Data.2021_07_02[which(duplicated(Data.2021_07_02$Sample.Name)),]
+
+which(duplicated(GC.Data.NoSTD.2021[GC.Data.NoSTD.2021$Sampling.Date == "2021-07-02", "Sample.Name"] ))
+
+
+Data.2021_07_02.B2 <- Data.2021_07_02[Data.2021_07_02$BLOCK == 2 ,]
+
+dim(Data.2021_07_02.B2)
+
+
+Data.2021_07_02.B2.20210702B1B2peakareas <- Data.2021_07_02.B2[Data.2021_07_02.B2$File == "20210702B1B2peakareas.pdf" ,]
+
+dim(Data.2021_07_02.B2.20210702B1B2peakareas)
+
+Data.2021_07_02.B2.20210702b3b407b2peakareas <- Data.2021_07_02.B2[Data.2021_07_02.B2$File == "20210702b3b407b2peakareas.pdf" ,]
+
+dim(Data.2021_07_02.B2.20210702b3b407b2peakareas)
+
+
+plot(CO2 ~ Sampling.Time , data = Data.2021_07_02.B2.20210702B1B2peakareas , 
+     
+     col = "red" , pch = 16 )
+
+
+points(CO2 ~ Sampling.Time , data = Data.2021_07_02.B2.20210702b3b407b2peakareas ,
+       
+       col = "blue" , pch = 16 )
+
+
+plot(N2O ~ Sampling.Time , data = Data.2021_07_02.B2.20210702B1B2peakareas , 
+     
+     col = "red" , pch = 16 )
+
+
+points(N2O ~ Sampling.Time , data = Data.2021_07_02.B2.20210702b3b407b2peakareas ,
+       
+       col = "blue" , pch = 16 )
+
+#### Data from 20210702B1B2peakareas.pdf is higher than the data from
+
+#### 20210702b3b407b2peakareas.pdf.Remove duplicates from 20210702b3b407b2peakareas.pdf
+
+GC.Data.NoSTD.2021[GC.Data.NoSTD.2021$Sampling.Date == "2021-07-02" & 
+                     
+                     GC.Data.NoSTD.2021$File == "20210702b3b407b2peakareas.pdf" &
+                     
+                     GC.Data.NoSTD.2021$BLOCK == 2 ,]
+
+str(GC.Data.NoSTD.2021[GC.Data.NoSTD.2021$Sampling.Date == "2021-07-02" & 
+                         
+                         GC.Data.NoSTD.2021$File == "20210702b3b407b2peakareas.pdf" &
+                         
+                         GC.Data.NoSTD.2021$BLOCK == 2 ,]);
+
+str(GC.Data.NoSTD.2021)
+
+GC.Data.NoSTD.2021.Remove <- GC.Data.NoSTD.2021[!(GC.Data.NoSTD.2021$Sampling.Date == "2021-07-02" & 
+                                                  
+                                                  GC.Data.NoSTD.2021$File == "20210702b3b407b2peakareas.pdf" &
+                                                  
+                                                  GC.Data.NoSTD.2021$BLOCK == 2) ,]
+
+str(GC.Data.NoSTD.2021.Remove)
+
+######################### Check ############################
+
+str(GC.Data.NoSTD.2021.Remove)
+
+GC.Data.NoSTD.2021.Remove[GC.Data.NoSTD.2021.Remove$Sampling.Date == "2021-07-02" & 
+                       
+                            GC.Data.NoSTD.2021.Remove$File == "20210702b3b407b2peakareas.pdf" &
+                       
+                            GC.Data.NoSTD.2021.Remove$BLOCK == 2 ,]
+
+
+GC.Data.NoSTD.2021 <- GC.Data.NoSTD.2021.Remove ;
+
+str(GC.Data.NoSTD.2021)
+
+rm(GC.Data.NoSTD.2021.Remove , Data.2021_07_02 , Data.2021_07_02.B2 , 
+   
+   Data.2021_07_02.B2.20210702B1B2peakareas , Data.2021_07_02.B2.20210702b3b407b2peakareas)
+
+##################################################################################################### 
+# 
+#                Adding plot number  and location information
+# 
+##################################################################################################### 
+
 
 
 ### Plot 202 ###
@@ -825,6 +937,7 @@ GC.Data.NoSTD.2021[GC.Data.NoSTD.2021$BLOCK == "1" & GC.Data.NoSTD.2021$CoverCro
 #  levels(GC.Data.NoSTD.2021$CoverCrop)
 
 GC.Data.NoSTD.2021[GC.Data.NoSTD.2021$BLOCK == "1" & GC.Data.NoSTD.2021$CoverCrop == "3Spp" , ] 
+
 
 
 GC.Data.NoSTD.2021[GC.Data.NoSTD.2021$BLOCK == "1" & GC.Data.NoSTD.2021$CoverCrop == "3Spp", "Plot"] <- "210"  ;

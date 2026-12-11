@@ -433,9 +433,9 @@ plot(CO2.mg.m3 ~ Sampling.Time ,
      
      data = HMR.Data.2022[HMR.Data.2022$HMR.Series == "2022-08-19_1_Clover_B" , ] ) ;
 
-text( x = HMR.Data.2022[HMR.Data.2022$HMR.Series == "2022-08-19_2_1_Clover_B" , "Sampling.Time"],
+text( x = HMR.Data.2022[HMR.Data.2022$HMR.Series == "2022-08-19_1_Clover_B" , "Sampling.Time"],
       
-      y = HMR.Data.2022[HMR.Data.2022$HMR.Series == "2022-08-19_2_1_Clover_B", "CO2.mg.m3" ],
+      y = HMR.Data.2022[HMR.Data.2022$HMR.Series == "2022-08-19_1_Clover_B", "CO2.mg.m3" ],
       
       labels = HMR.Data.2022[HMR.Data.2022$HMR.Series == "2022-08-19_1_Clover_B", "ID"] , pos = 3 )
 
@@ -896,7 +896,7 @@ HMR.Data.2022[HMR.Data.2022$HMR.Series == "2022-09-10_3_3Spp_C" &
 
 HMR.Data.2022[HMR.Data.2022$HMR.Series == "2022-09-10_3_3Spp_C" & 
                 
-                HMR.Data.2022$Sampling.Time == 0 , c("CO2.mg.m3" , "N2O.mg.m3") ]  <- T0 ;
+                HMR.Data.2022$Sampling.Time == 30 , c("CO2.mg.m3" , "N2O.mg.m3") ]  <- T30 ;
 
 rm( T30 , T45 )
 
@@ -1106,7 +1106,8 @@ Sigma02.all.CO2 <- (((Sigma02.n.2021.CO2 - 1) * Sigma02.2021.CO2) + ( (Sigma02.n
   (Sigma02.n.2021.CO2 + Sigma02.n.2022.CO2 - 2) ;
 
 
-Sigma02.all.N2O <- (((Sigma02.n.2021.N2O - 1) * Sigma02.2021.N2O) + ( (Sigma02.n.2022.N2O - 1) * Sigma02.n.2022.N2O )) /
+
+Sigma02.all.N2O <- (((Sigma02.n.2021.N2O - 1) * Sigma02.2021.N2O) + ( (Sigma02.n.2022.N2O - 1) * Sigma02.2022.N2O )) /
   
   (Sigma02.n.2021.N2O + Sigma02.n.2022.N2O - 2) ;
 
@@ -1120,13 +1121,26 @@ Sigma02.all.N2O <- (((Sigma02.n.2021.N2O - 1) * Sigma02.2021.N2O) + ( (Sigma02.n
 
 # Working.Date <- format(Sys.time() , "%Y_%m_%d_%H_%M_%S") ;
 # 
-# write.csv(x = Gas.Series.2021.N2O, file = paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",
+# write.csv(x = Gas.Series.2022.N2O, file = paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",
 # 
 # "Current_Projects\\CCC Based Experiments\\StrategicTillage_NitrogenLosses_OrganicCoverCrops\\" ,
 # 
-# "DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\Gas_Series_2021_N2O","_",
+# "DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\Gas_Series_2022_N2O","_",
 # 
 # Working.Date , ".csv") , row.names = F )
+# 
+# 
+# 
+# write.csv(x = Gas.Series.2022.CO2, file = paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",
+# 
+#                                                  "Current_Projects\\CCC Based Experiments\\StrategicTillage_NitrogenLosses_OrganicCoverCrops\\" ,
+# 
+#                                                  "DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\Gas_Series_2022_CO2","_",
+# 
+#                                                  Working.Date , ".csv") , row.names = F )
+# 
+
+
 
 
 ###############################################################################################################
@@ -1137,10 +1151,10 @@ Sigma02.all.N2O <- (((Sigma02.n.2021.N2O - 1) * Sigma02.2021.N2O) + ( (Sigma02.n
 
 
 
-read.table(file = "Gas_Series_2021_N2O_2026_12_03_12_28_39.csv", header = F, sep = ",")
+read.table(file = "Gas_Series_2022_CO2_2026_12_03_15_47_01.csv", header = F, sep = ",")
 
 
-str(read.csv(file = "Gas_Series_2021_N2O_2026_12_03_12_28_39.csv", header = T, sep = ","))
+str(read.csv(file = "Gas_Series_2022_CO2_2026_12_03_15_47_01.csv", header = T, sep = ","))
 
 
 # With RStudio, HMR in interactive mode (FollowHMR=FALSE) is not supported by the standard GUI,
@@ -1148,7 +1162,7 @@ str(read.csv(file = "Gas_Series_2021_N2O_2026_12_03_12_28_39.csv", header = T, s
 # initilalize and open a X11() graphical device
 
 
-Gas.HRM.Results.2022.CO2 <- HMR(filename = "Gas_Series_2021_N2O_2026_12_03_12_28_39.csv", dec = "." , sep = ",", SatPct = NA,
+Gas.HRM.Results.2022.CO2 <- HMR(filename = "Gas_Series_2022_CO2_2026_12_03_15_47_01.csv", dec = "." , sep = ",", SatPct = NA,
                        
                        SatTimeMin = NA, pfvar = Sigma02.all.CO2, pfalpha = 0.05,  LR.always = T , FollowHMR = T,
                        
@@ -1170,10 +1184,10 @@ plot(Gas.HRM.Results.2022.CO2$f0)
 
 
 
-read.table(file = "Gas_Series_2021_N2O_2026_12_03_12_28_39.csv", header = F, sep = ",")
+read.table(file = "Gas_Series_2022_N2O_2026_12_03_15_47_01.csv", header = F, sep = ",")
 
 
-str(read.csv(file = "Gas_Series_2021_N2O_2026_12_03_12_28_39.csv", header = T, sep = ","))
+str(read.csv(file = "Gas_Series_2022_N2O_2026_12_03_15_47_01.csv", header = T, sep = ","))
 
 
 # With RStudio, HMR in interactive mode (FollowHMR=FALSE) is not supported by the standard GUI,
@@ -1181,18 +1195,19 @@ str(read.csv(file = "Gas_Series_2021_N2O_2026_12_03_12_28_39.csv", header = T, s
 # initilalize and open a X11() graphical device
 
 
-Gas.HRM.Results.2022.CO2 <- HMR(filename = "Gas_Series_2021_N2O_2026_12_03_12_28_39.csv", dec = "." , sep = ",", SatPct = NA,
+Gas.HRM.Results.2022.N2O <- HMR(filename = "Gas_Series_2022_N2O_2026_12_03_15_47_01.csv", dec = "." , sep = ",", SatPct = NA,
                                 
-                                SatTimeMin = NA, pfvar = Sigma02.all.CO2, pfalpha = 0.05,  LR.always = T , FollowHMR = T,
+                                SatTimeMin = NA, pfvar = Sigma02.all.N2O, pfalpha = 0.05,  LR.always = T , FollowHMR = T,
                                 
                                 IfNoValidHMR = 'LR', IfNoFlux = 'No flux',  IfNoSignal = 'No flux') ;
 
-str(Gas.HRM.Results.2022.CO2)
+str(Gas.HRM.Results.2022.N2O)
 
 
-plot(Gas.HRM.Results.2022.CO2$f0)
+plot(Gas.HRM.Results.2022.N2O$f0)
 
 
+browser()
 
 ######## Results that have errors  #########
 
@@ -1204,7 +1219,7 @@ Gas.HRM.Results[Gas.HRM.Results$Warning == "Data error" , c("Series")] ;
 
 ###############################################################################################################
 #                   Calculate flux of records with Warning "Data error" 
-#                   using manual option of the  HMR package
+#                   using the manual option of the  HMR package
 ###############################################################################################################
 
 Gas.HRM.Results.Error <- Gas.HRM.Results[Gas.HRM.Results$Warning == "Data error" , c("Series")]  ;

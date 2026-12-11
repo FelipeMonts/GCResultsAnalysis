@@ -86,7 +86,7 @@ getwd()
 
 
 ###############################################################################################################
-#                           load the working data from GCANalysis 
+#                           load the working data from GCAnalysis 
 ###############################################################################################################
 
 read.csv(file = "C:\\Users\\frm10\\Results\\HMR.Data.2021_2026_11_26_17_17_56.csv", header = T) ;
@@ -95,7 +95,9 @@ HMR.Data.2021 <- read.csv(file = "C:\\Users\\frm10\\Results\\HMR.Data.2021_2026_
 
 str(HMR.Data.2021)
 
-HMR.Data.2021
+HMR.Data.2021[HMR.Data.2021$Sampling.Date == "2021-07-02" & HMR.Data.2021$BLOCK == 2 &
+                
+                HMR.Data.2021$CoverCrop == "3Spp" & HMR.Data.2021$Treatment == "A" ,]
 
 
 ###############################################################################################################
@@ -714,6 +716,13 @@ Sigma02.all.N2O <- (((Sigma02.n.2021.N2O - 1) * Sigma02.2021.N2O) + ( (Sigma02.n
   (Sigma02.n.2021.N2O + Sigma02.n.2022.N2O - 2) ;
 
 
+###############################################################################################################
+#                           
+#                               Writing out data series for HMR
+#
+###############################################################################################################
+
+
 # Working.Date <- format(Sys.time() , "%Y_%m_%d_%H_%M_%S") ;
 # 
 # write.csv(x = Gas.Series.2021.N2O, file = paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",
@@ -723,16 +732,27 @@ Sigma02.all.N2O <- (((Sigma02.n.2021.N2O - 1) * Sigma02.2021.N2O) + ( (Sigma02.n
 # "DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\Gas_Series_2021_N2O","_",
 # 
 # Working.Date , ".csv") , row.names = F )
-
+# 
+# 
+# 
+# write.csv(x = Gas.Series.2021.CO2, file = paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",
+# 
+#                                                  "Current_Projects\\CCC Based Experiments\\StrategicTillage_NitrogenLosses_OrganicCoverCrops\\" ,
+# 
+#                                                  "DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\Gas_Series_2021_CO2","_",
+# 
+#                                                  Working.Date , ".csv") , row.names = F )
+# 
 
 ###############################################################################################################
-#                          Calculate flux with the HMR package
+#                          Calculate CO2 flux with the HMR package
 ###############################################################################################################
 
-read.table(file = "Gas_Series_2021_N2O_2026_11_30_18_11_09.csv", header = T, sep = ";")
+
+read.table(file = "Gas_Series_2021_CO2_2026_12_04_08_39_11.csv", header = T, sep = ",")
 
 
-str(read.csv(file = "Gas_Series_2021_N2O.csv", header = T, sep = ";"))
+str(read.csv(file = "Gas_Series_2021_CO2_2026_12_04_08_39_11.csv", header = T, sep = ","))
 
 
 # With RStudio, HMR in interactive mode (FollowHMR=FALSE) is not supported by the standard GUI,
@@ -740,27 +760,145 @@ str(read.csv(file = "Gas_Series_2021_N2O.csv", header = T, sep = ";"))
 # initilalize and open a X11() graphical device
 
 
-plot(CO2.mg.m3 ~ Sampling.Time ,  data = HMR.Data.2021  )
-     
-    
+Gas.HRM.Results.2021.CO2 <- HMR(filename = "Gas_Series_2021_CO2_2026_12_04_08_39_11.csv", dec = "." , sep = ",", SatPct = NA,
+                                
+                                SatTimeMin = NA, pfvar = Sigma02.all.CO2, pfalpha = 0.05,  LR.always = T , FollowHMR = T,
+                                
+                                IfNoValidHMR = 'LR', IfNoFlux = 'No flux',  IfNoSignal = 'No flux') ;
+
+str(Gas.HRM.Results.2021.CO2)
 
 
-Gas.HRM.Results <- HMR(filename = "Gas.Series.2021.N2O.csv", dec = "." , sep = ";", SatPct = NA,
-                       
-                       SatTimeMin = NA, pfvar = Sigma02, pfalpha = 0.05,  LR.always = T , FollowHMR = F,
-                       
-                       IfNoValidHMR = 'LR', IfNoFlux = 'No flux',  IfNoSignal = 'No flux') ;
-
-Gas.HRM.Results <- HMR(filename = "Gas.Series.2021.N2O.csv", dec = "." , sep = ";", SatPct = NA,
-                       
-                       SatTimeMin = NA, pfvar = Sigma02.all, pfalpha = 0.05,  LR.always = T , FollowHMR = F,
-                       
-                       IfNoValidHMR = 'LR', IfNoFlux = 'No flux',  IfNoSignal = 'No flux') ;
-
-str(Gas.HRM.Results)
+plot(Gas.HRM.Results.2021.CO2$LR.f0)
 
 
-str(Gas.HRM.Results$Series)
+
+
+###############################################################################################################
+#                          Calculate N2O flux with the HMR package
+###############################################################################################################
+
+
+
+
+
+read.table(file = "Gas_Series_2021_N2O_2026_12_04_08_39_11.csv", header = F, sep = ",")
+
+
+str(read.csv(file = "Gas_Series_2021_N2O_2026_12_04_08_39_11.csv", header = T, sep = ","))
+
+
+# With RStudio, HMR in interactive mode (FollowHMR=FALSE) is not supported by the standard GUI,
+# but by the X11() GUI. Interactive mode is also supported by the standard R GUI.
+# initilalize and open a X11() graphical device
+
+
+Gas.HRM.Results.2021.N2O <- HMR(filename = "Gas_Series_2021_N2O_2026_12_04_08_39_11.csv", dec = "." , sep = ",", SatPct = NA,
+                                
+                                SatTimeMin = NA, pfvar = Sigma02.all.N2O, pfalpha = 0.05,  LR.always = T , FollowHMR = T,
+                                
+                                IfNoValidHMR = 'LR', IfNoFlux = 'No flux',  IfNoSignal = 'No flux') ;
+
+str(Gas.HRM.Results.2021.N2O)
+
+
+plot(Gas.HRM.Results.2021.N2O$LR.f0)
+
+
+browser()
+
+###############################################################################################################
+#                           
+#                                     Check HMR results
+#
+###############################################################################################################
+
+
+str(Gas.HRM.Results.2021.CO2)
+
+
+
+unique(Gas.HRM.Results.2021.CO2$Warning) 
+
+# [1] "None"                                    "Standard error could not be computed"   
+# [3] "Data error"                              "No residual degrees of freedom with n=3"
+
+Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Warning == "No residual degrees of freedom with n=3" , ]
+
+Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Warning == "Standard error could not be computed" , ]
+
+Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Warning == "Data error" , ]
+
+str(Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Warning == "Data error" , ])
+
+Data.error.2021.CO2 <- Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Warning == "Data error" , "Series"]  ;
+
+# [1] "2021-06-01_1_3Spp_B"   "2021-07-02_2_3Spp_A"   "2021-07-02_2_3Spp_B"   "2021-07-02_2_3Spp_C"  
+# [5] "2021-07-02_2_Clover_A" "2021-07-02_2_Clover_B" "2021-07-02_2_Clover_C" "2021-07-02_2_Clover_D"
+# [9] "2021-07-02_2_Trit_A"   "2021-07-02_2_Trit_B"   "2021-07-02_2_Trit_C" 
+
+Gas.Series.2021.CO2[ Gas.Series.2021.CO2$Series == "2021-07-02_2_3Spp_A"  , ] ;
+
+
+Gas.Series.2021.CO2.Data.error <- Gas.Series.2021.CO2[ Gas.Series.2021.CO2$Series %in% Data.error.2021.CO2 , ] ;
+
+### Need to order the series ####
+
+sort(as.factor(Gas.Series.2021.CO2.Data.error$Series))
+
+Gas.Series.2021.CO2.Data.error <- Gas.Series.2021.CO2.Data.error[order(Gas.Series.2021.CO2.Data.error$Series,
+                                                                       
+                                                                       Gas.Series.2021.CO2.Data.error$Sampling.Time.min ),] ;
+
+###############################################################################################################
+#                           
+#                               Writing out data series for Data error
+#
+###############################################################################################################
+
+
+Working.Date <- format(Sys.time() , "%Y_%m_%d_%H_%M_%S") ;
+
+write.csv(x = Gas.Series.2021.CO2.Data.error,
+
+          file = paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",
+
+"Current_Projects\\CCC Based Experiments\\StrategicTillage_NitrogenLosses_OrganicCoverCrops\\" ,
+
+"DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\Data_error_2021_CO2","_",
+
+Working.Date , ".csv") , row.names = F )
+
+
+read.csv(file = "Data_error_2021_CO2_2026_12_07_13_26_29.csv" )
+
+
+Gas.HRM.Results.2021.CO2.Data.error <- HMR(filename = "Data_error_2021_CO2_2026_12_07_13_26_29.csv", dec = "." , sep = ",", SatPct = NA,
+                                           
+                                           SatTimeMin = NA, pfvar = Sigma02.all.CO2, pfalpha = 0.05,  LR.always = T , FollowHMR = F,
+                                           
+                                           IfNoValidHMR = 'LR', IfNoFlux = 'No flux',  IfNoSignal = 'No flux') ;
+
+
+
+
+unique(Gas.HRM.Results.2021.CO2$Prefilter)
+
+# "Signal" "None"   "Noise" 
+
+unique(Gas.HRM.Results.2021.CO2$Method)
+
+# "HMR"     "LR"      "None"    "No flux"
+
+
+unique(Gas.HRM.Results.2021.CO2$LR.Warning)
+
+# "None"       "Data error" "C0<=0" 
+
+
+
+
+
 
 
 ######## Results that have errors  #########
