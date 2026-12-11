@@ -1717,7 +1717,9 @@ GC.Data.NoSTD.2021[GC.Data.NoSTD.2021$Sample.Name == "B1CloverBT0" &  GC.Data.No
 
 
 
-rm(GC.Data.NoSTD.2021.add)
+rm(GC.Data.NoSTD.2021.add, Comment.06_04.B1CloverB.B1CloverD , Comment.06_04.B1CloverD ,
+   
+   Comment.06_04.B1CloverB )
 
 str(GC.Data.NoSTD.2021)
 
@@ -2254,7 +2256,7 @@ GC.Data.NoSTD.2021[ GC.Data.NoSTD.2021$Sampling.Date == paste0("2021","-07-07") 
                       GC.Data.NoSTD.2021$BLOCK == "1" , ] 
 
 
-rm(GC.Data.NoSTD.2021.add.2)
+rm(GC.Data.NoSTD.2021.add.2 , Data.210707.Missing )
 
 
 
@@ -2679,9 +2681,13 @@ GC.Data.NoSTD.2021.4[ GC.Data.NoSTD.2021.4$Sampling.Date == paste0("2021","-07-3
                       c("Sample.Name" , "BLOCK")] <- Data.20210730.B3B4.P3[,c("Sample.Name" , "BLOCK")] ;
 
 
-GC.Data.NoSTD.2021 <-GC.Data.NoSTD.2021.4 ;
+GC.Data.NoSTD.2021 <- GC.Data.NoSTD.2021.4 ;
 
-rm(GC.Data.NoSTD.2021.4)
+###### removing temporary dataframes ##### collecting trash 
+
+rm(GC.Data.NoSTD.2021.4 , Data.20210730.B1B2 , Data.20210730.B3B4.P1 , 
+   
+   Data.20210730.B3B4.P2, Data.20210730.B3B4.P3)
 
 ### Check ###
 
@@ -2699,7 +2705,7 @@ GC.Data.NoSTD.2021[ GC.Data.NoSTD.2021$Sampling.Date == paste0("2021","-07-30") 
 
 
 
-### Re doing Sampling.Date == 2021-07-30  ; Sample.Name == B13SppAT45 ;
+### Redoing Sampling.Date == 2021-07-30  ; Sample.Name == B13SppAT45 ;
 
 # Selecting set with the conditions
 
@@ -3572,18 +3578,18 @@ str(GC.Data.NoSTD.2021)
 ###############################################################################################################
 
 
-# Working.Date <- format(Sys.time() , "%Y_%m_%d_%H_%M_%S") ;
-# 
-# write.csv(x = GC.Data.NoSTD.2021, file = paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",
-# 
-# "Current_Projects\\CCC Based Experiments\\StrategicTillage_NitrogenLosses_OrganicCoverCrops\\" ,
-# 
-# "DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\GC_data_Curated_2021",
-# 
-# Working.Date , ".csv") , row.names = F )
-# 
-# 
-# read.csv(file = paste0("FluxDataAnalysisResults\\GC_data_Curated_20212026_11_23_15_16_41.csv" ))
+Working.Date <- format(Sys.time() , "%Y_%m_%d_%H_%M_%S") ;
+
+write.csv(x = GC.Data.NoSTD.2021, file = paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",
+
+"Current_Projects\\CCC Based Experiments\\StrategicTillage_NitrogenLosses_OrganicCoverCrops\\" ,
+
+"DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\GC_data_Curated_2021",
+
+Working.Date , ".csv") , row.names = F )
+
+
+read.csv(file = paste0("FluxDataAnalysisResults\\GC_data_Curated_20212026_12_11_10_43_40.csv" ))
 
 
 
@@ -3597,3 +3603,7 @@ Data.Check
 
 plot(CO2.ppm ~ Sampling.Time , data = Data.Check )
 
+
+rm(Data.Check)
+
+ls()

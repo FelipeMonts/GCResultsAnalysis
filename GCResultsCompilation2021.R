@@ -241,11 +241,15 @@ Working.Date <- format(Sys.time() , "%Y%M%d%h%m%s") ;
 
 PeakArea.results.20210929B1B2peakareas1 <- ReadGCReportPDF2021(GCPDF.File.path = paste0("C:\\Users\\frm10\\",
                                                                  
-                                                                 "OneDrive - The Pennsylvania State University\\","Current_Projects\\CCC Based Experiments\\",
+                                                                 "OneDrive - The Pennsylvania State University\\",
                                                                  
-                                                                 "StrategicTillage_NitrogenLosses_OrganicCoverCrops\\Data\\GasChromatograph\\Alli_Felipe2021\\Results")
+                                                                 "Current_Projects\\CCC Based Experiments\\",
+                                                                 
+                                                                 "StrategicTillage_NitrogenLosses_OrganicCoverCrops\\" ,
+                                                                 
+                                                                  "Data\\GasChromatograph\\Alli_Felipe2021\\Results"),
                                         
-                                        , GCPDF.File.name = "20210929B1B2peakareas1.pdf");
+                                                                   GCPDF.File.name = "20210929B1B2peakareas1.pdf");
 
 # File "20210929B1B2peakareas1.pdf"  does not have a methane (CH4) data in the first row and that 
 # messed up the dataframe and the sapply function. To correct for it, line 1 is read separately 
@@ -313,7 +317,7 @@ str(Data.20210601)
 
 ##### Grouping all the results together
 
-PeakArea.Results.All <-rbind(PeakArea.results.0 ,PeakArea.results.20210929B1B2peakareas1,  Data.20210601 )  ;
+PeakArea.Results.All <- rbind(PeakArea.results.0 ,PeakArea.results.20210929B1B2peakareas1,  Data.20210601 )  ;
 
 
 str(PeakArea.Results.All)
