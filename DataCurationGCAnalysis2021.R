@@ -73,7 +73,7 @@ setwd(paste0( "C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\C
 #### Read data  #####
 
 
-PeakArea.results.2021 <- read.csv(file = paste0("FluxDataAnalysisResults\\GCcompiledResults_2021_2026_12_11_11_17_30.csv" ) , header = T) ;
+PeakArea.results.2021 <- read.csv(file = paste0("FluxDataAnalysisResults\\GCcompiledResults_2021_2026_12_11_12_25_26.csv" ) , header = T) ;
 
 ###############################################################################################################
 #                           
@@ -626,7 +626,7 @@ str(PeakArea.results.2021)
 
 ##### Selecting standards records  #####
 
-browser()
+# browser()
 
 
 Standards.Dataset.2021 <- PeakArea.results.2021[grep( pattern = "B" , x = PeakArea.results.2021$Sample.Name, invert = T) ,]
@@ -3270,7 +3270,7 @@ GC.Data.NoSTD.2021[ GC.Data.NoSTD.2021$Sampling.Date == paste0("2021","-09-17") 
 ###############################################################################################################
 
 
-GC.Calibration.coef <- read.csv(file = "FluxDataAnalysisResults\\Calibration_coeff2026_11_16_13_31_43.csv", header = T) ;
+GC.Calibration.coef <- read.csv(file = "FluxDataAnalysisResults\\Calibration_coeff2026_12_11_19_35_53.csv", header = T) ;
 
 str(GC.Calibration.coef)
 
@@ -3591,7 +3591,7 @@ write.csv(x = GC.Data.NoSTD.2021, file = paste0("C:\\Users\\frm10\\OneDrive - Th
 Working.Date , ".csv") , row.names = F )
 
 
-read.csv(file = paste0("FluxDataAnalysisResults\\GC_data_Curated_20212026_12_11_10_43_40.csv" ))
+read.csv(file = paste0("FluxDataAnalysisResults\\GC_data_Curated_20212026_12_11_19_42_02.csv" ))
 
 
 

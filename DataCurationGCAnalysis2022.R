@@ -70,7 +70,7 @@ setwd(paste0( "C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\C
 #### Read data  #####
 
 
-PeakArea.results.2022 <- read.csv(file = paste0("FluxDataAnalysisResults\\GCcompiledResults_2022_2026_12_11_12_20_53.csv" ) , header = T) ;
+PeakArea.results.2022 <- read.csv(file = paste0("FluxDataAnalysisResults\\GCcompiledResults_2022_2026_12_11_15_06_29.csv" ) , header = T) ;
 
 tail(PeakArea.results.2022)
 
@@ -2174,10 +2174,9 @@ GC.Data.NoSTD.2022[ GC.Data.NoSTD.2022$Sampling.Date == paste0("2022","-06-15") 
 
 "DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\",
 
-"Calibration_coeff2026_11_16_13_31_43", ".csv"), header = T )
+"Calibration_coeff2026_12_11_19_35_53", ".csv"), header = T )
 
 # ###############################################################################################################
-
 
 
 ###############################################################################################################
@@ -2190,7 +2189,7 @@ GC.Data.NoSTD.2022[ GC.Data.NoSTD.2022$Sampling.Date == paste0("2022","-06-15") 
 ###############################################################################################################
 
 
-GC.Calibration.coef <- read.csv(file = "FluxDataAnalysisResults\\Calibration_coeff2026_11_16_13_31_43.csv", header = T) ;
+GC.Calibration.coef <- read.csv(file = "FluxDataAnalysisResults\\Calibration_coeff2026_12_11_19_35_53.csv", header = T) ;
 
 str(GC.Calibration.coef)
 
@@ -2459,7 +2458,7 @@ str(GC.Data.NoSTD.2022)
 # Working.Date , ".csv"), row.names = F )
 # 
 # 
-# read.csv(file = paste0("FluxDataAnalysisResults\\GC_data_Curated_20222026_11_25_19_07_54.csv" ))
+# read.csv(file = paste0("FluxDataAnalysisResults\\GC_data_Curated_20222026_12_11_19_53_29.csv" ))
 
 
 

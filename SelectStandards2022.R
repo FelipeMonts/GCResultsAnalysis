@@ -70,7 +70,7 @@ setwd(paste0( "C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\C
 #### Read data  #####
 
 
-PeakArea.results.2022 <- read.csv(file = paste0("FluxDataAnalysisResults\\GCcompiledResults_2022_2026_12_11_12_20_53.csv" ) , header = T) ;
+PeakArea.results.2022 <- read.csv(file = paste0("FluxDataAnalysisResults\\GCcompiledResults_2022_2026_12_11_15_06_29.csv" ) , header = T) ;
 
 tail(PeakArea.results.2022)
 
@@ -130,6 +130,8 @@ names(PeakArea.results.2022)
 anyDuplicated(PeakArea.results.2022[,c(4,5,6)], MARGIN = c(1,2))
 
 anyDuplicated(PeakArea.results.2022[,c(4,5,6)], MARGIN = 0)
+
+anyNA(PeakArea.results.2022)
 
 ###############################################################################################################
 #                           

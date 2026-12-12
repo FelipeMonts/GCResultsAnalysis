@@ -1076,25 +1076,25 @@ browser()
 
 #### Read variance from 2021
 
-readLines(con = "Sigma_2021_2026_12_03_13_11_59.txt" , n = -1) 
+readLines(con = "Sigma_2022_2026_12_11_20_09_36.txt" , n = -1) 
 
-strsplit( x = readLines(con = "Sigma_2021_2026_12_03_13_11_59.txt" , n = -1) , split = "," )
+strsplit( x = readLines(con = "Sigma_2022_2026_12_11_20_09_36.txt" , n = -1) , split = "," )
 
-strsplit( x = readLines(con = "Sigma_2021_2026_12_03_13_11_59.txt" , n = -1) , split = "," )[[1]][1]
+strsplit( x = readLines(con = "Sigma_2022_2026_12_11_20_09_36.txt" , n = -1) , split = "," )[[1]][1]
 
-Sigma02.2021.CO2 <- as.double(strsplit( x = readLines(con = "Sigma_2021_2026_12_03_13_11_59.txt" , n = -1) , 
+Sigma02.2021.CO2 <- as.double(strsplit( x = readLines(con = "Sigma_2022_2026_12_11_20_09_36.txt" , n = -1) , 
                                     
                                     split = "," )[[1]][1]) ;
 
-Sigma02.n.2021.CO2 <- as.integer(strsplit( x = readLines(con = "Sigma_2021_2026_12_03_13_11_59.txt" , n = -1) , 
+Sigma02.n.2021.CO2 <- as.integer(strsplit( x = readLines(con = "Sigma_2022_2026_12_11_20_09_36.txt" , n = -1) , 
                                     
                                     split = "," )[[1]][2]) ;
 
-Sigma02.2021.N2O <- as.double(strsplit( x = readLines(con = "Sigma_2021_2026_12_03_13_11_59.txt" , n = -1) , 
+Sigma02.2021.N2O <- as.double(strsplit( x = readLines(con = "Sigma_2022_2026_12_11_20_09_36.txt" , n = -1) , 
                                         
                                         split = "," )[[1]][3]) ;
 
-Sigma02.n.2021.N2O <- as.integer(strsplit( x = readLines(con = "Sigma_2021_2026_12_03_13_11_59.txt" , n = -1) , 
+Sigma02.n.2021.N2O <- as.integer(strsplit( x = readLines(con = "Sigma_2022_2026_12_11_20_09_36.txt" , n = -1) , 
                                            
                                            split = "," )[[1]][4]) ;
 
@@ -1139,7 +1139,7 @@ Sigma02.all.N2O <- (((Sigma02.n.2021.N2O - 1) * Sigma02.2021.N2O) + ( (Sigma02.n
 # 
 #                                                  Working.Date , ".csv") , row.names = F )
 # 
-
+# 
 
 
 
@@ -1151,18 +1151,19 @@ Sigma02.all.N2O <- (((Sigma02.n.2021.N2O - 1) * Sigma02.2021.N2O) + ( (Sigma02.n
 
 
 
-read.table(file = "Gas_Series_2022_CO2_2026_12_03_15_47_01.csv", header = F, sep = ",")
+read.table(file = "Gas_Series_2022_CO2_2026_12_11_20_11_11.csv", header = F, sep = ",")
 
 
-str(read.csv(file = "Gas_Series_2022_CO2_2026_12_03_15_47_01.csv", header = T, sep = ","))
+str(read.csv(file = "Gas_Series_2022_CO2_2026_12_11_20_11_11.csv", header = T, sep = ","))
 
 
 # With RStudio, HMR in interactive mode (FollowHMR=FALSE) is not supported by the standard GUI,
 # but by the X11() GUI. Interactive mode is also supported by the standard R GUI.
 # initilalize and open a X11() graphical device
 
+browser()
 
-Gas.HRM.Results.2022.CO2 <- HMR(filename = "Gas_Series_2022_CO2_2026_12_03_15_47_01.csv", dec = "." , sep = ",", SatPct = NA,
+Gas.HRM.Results.2022.CO2 <- HMR(filename = "Gas_Series_2022_CO2_2026_12_11_20_11_11.csv", dec = "." , sep = ",", SatPct = NA,
                        
                        SatTimeMin = NA, pfvar = Sigma02.all.CO2, pfalpha = 0.05,  LR.always = T , FollowHMR = T,
                        
@@ -1184,10 +1185,10 @@ plot(Gas.HRM.Results.2022.CO2$f0)
 
 
 
-read.table(file = "Gas_Series_2022_N2O_2026_12_03_15_47_01.csv", header = F, sep = ",")
+read.table(file = "Gas_Series_2022_N2O_2026_12_11_20_11_11.csv", header = F, sep = ",")
 
 
-str(read.csv(file = "Gas_Series_2022_N2O_2026_12_03_15_47_01.csv", header = T, sep = ","))
+str(read.csv(file = "Gas_Series_2022_N2O_2026_12_11_20_11_11.csv", header = T, sep = ","))
 
 
 # With RStudio, HMR in interactive mode (FollowHMR=FALSE) is not supported by the standard GUI,
@@ -1195,7 +1196,11 @@ str(read.csv(file = "Gas_Series_2022_N2O_2026_12_03_15_47_01.csv", header = T, s
 # initilalize and open a X11() graphical device
 
 
-Gas.HRM.Results.2022.N2O <- HMR(filename = "Gas_Series_2022_N2O_2026_12_03_15_47_01.csv", dec = "." , sep = ",", SatPct = NA,
+browser()
+
+
+
+Gas.HRM.Results.2022.N2O <- HMR(filename = "Gas_Series_2022_N2O_2026_12_11_20_11_11.csv", dec = "." , sep = ",", SatPct = NA,
                                 
                                 SatTimeMin = NA, pfvar = Sigma02.all.N2O, pfalpha = 0.05,  LR.always = T , FollowHMR = T,
                                 

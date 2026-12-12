@@ -227,11 +227,12 @@ GC.standards[GC.standards$Sample.Name == 'L25',c('N2O.ppm')] <- 0.25;
 
     
 GC.standards[GC.standards$Sample.Name == '0',c('CH4.ppm', 'CO2.ppm', 'N2O.ppm')] <- 0 ;
-
+GC.standards[GC.standards$Sample.Name == 'Z0',c('CH4.ppm', 'CO2.ppm', 'N2O.ppm')] <- 0 ;
 
 ##### Check if all the standards were filled  ####
 
 anyNA(GC.standards$N2O.ppm)
+
 
 ###### There are standards that are NA in  sampling date = 2022-07-07
 
@@ -2418,13 +2419,13 @@ points(N2O ~ N2O.ppm ,  data = GC.standards.3[GC.standards.3$Sampling.Date == "2
        
        pch = 16 , 
        
-       main="N2O", 
+       main = "N2O", 
        
        col = "blue")
 
 text(x = GC.standards.3[GC.standards.3$Sampling.Date == "2022-09-27" , "N2O.ppm"] ,
      
-     y =GC.standards.3[GC.standards.3$Sampling.Date == "2022-09-27" , "N2O"] ,
+     y = GC.standards.3[GC.standards.3$Sampling.Date == "2022-09-27" , "N2O"] ,
      
      labels = GC.standards.3[GC.standards.3$Sampling.Date == "2022-09-27" , "P.ID"])
 

@@ -669,8 +669,8 @@ browser()
 # 
 # writeLines( text = paste(Sigma02.2021.CO2 , Sigma02.n.2021.CO2,
 # 
-#                          Sigma02.2021.N2O , Sigma02.n.2021.N2O, sep = ",") , 
-#             
+#                          Sigma02.2021.N2O , Sigma02.n.2021.N2O, sep = ",") ,
+# 
 #             con = paste0("Sigma_2021_",Working.Date ,".txt" )) ;
 # 
 
@@ -682,25 +682,25 @@ browser()
 
 #### Read variance from 2022
 
-readLines(con = "Sigma_2022_2026_12_03_13_07_30.txt" , n = -1) 
+readLines(con = "Sigma_2021_2026_12_11_20_03_12.txt" , n = -1) 
 
-strsplit( x = readLines(con = "Sigma_2022_2026_12_03_13_07_30.txt" , n = -1) , split = "," )
+strsplit( x = readLines(con = "Sigma_2021_2026_12_11_20_03_12.txt" , n = -1) , split = "," )
 
-strsplit( x = readLines(con = "Sigma_2022_2026_12_03_13_07_30.txt" , n = -1) , split = "," )[[1]][1]
+strsplit( x = readLines(con = "Sigma_2021_2026_12_11_20_03_12.txt" , n = -1) , split = "," )[[1]][1]
 
-Sigma02.2022.CO2 <- as.double(strsplit( x = readLines(con = "Sigma_2022_2026_12_03_13_07_30.txt" , n = -1) , 
+Sigma02.2022.CO2 <- as.double(strsplit( x = readLines(con = "Sigma_2021_2026_12_11_20_03_12.txt" , n = -1) , 
                                     
                                     split = "," )[[1]][1]) ;
 
-Sigma02.n.2022.CO2 <- as.integer(strsplit( x = readLines(con = "Sigma_2022_2026_12_03_13_07_30.txt" , n = -1) , 
+Sigma02.n.2022.CO2 <- as.integer(strsplit( x = readLines(con = "Sigma_2021_2026_12_11_20_03_12.txt" , n = -1) , 
                                        
                                        split = "," )[[1]][2]) ;
 
-Sigma02.2022.N2O <- as.double(strsplit( x = readLines(con = "Sigma_2022_2026_12_03_13_07_30.txt" , n = -1) , 
+Sigma02.2022.N2O <- as.double(strsplit( x = readLines(con = "Sigma_2021_2026_12_11_20_03_12.txt" , n = -1) , 
                                         
                                         split = "," )[[1]][3]) ;
 
-Sigma02.n.2022.N2O <- as.integer(strsplit( x = readLines(con = "Sigma_2022_2026_12_03_13_07_30.txt" , n = -1) , 
+Sigma02.n.2022.N2O <- as.integer(strsplit( x = readLines(con = "Sigma_2021_2026_12_11_20_03_12.txt" , n = -1) , 
                                            
                                            split = "," )[[1]][4]) ;
 
@@ -749,18 +749,19 @@ Sigma02.all.N2O <- (((Sigma02.n.2021.N2O - 1) * Sigma02.2021.N2O) + ( (Sigma02.n
 ###############################################################################################################
 
 
-read.table(file = "Gas_Series_2021_CO2_2026_12_04_08_39_11.csv", header = T, sep = ",")
+read.table(file = "Gas_Series_2021_CO2_2026_12_11_20_05_22.csv", header = T, sep = ",")
 
 
-str(read.csv(file = "Gas_Series_2021_CO2_2026_12_04_08_39_11.csv", header = T, sep = ","))
+str(read.csv(file = "Gas_Series_2021_CO2_2026_12_11_20_05_22.csv", header = T, sep = ","))
 
 
 # With RStudio, HMR in interactive mode (FollowHMR=FALSE) is not supported by the standard GUI,
 # but by the X11() GUI. Interactive mode is also supported by the standard R GUI.
 # initilalize and open a X11() graphical device
 
+browser()
 
-Gas.HRM.Results.2021.CO2 <- HMR(filename = "Gas_Series_2021_CO2_2026_12_04_08_39_11.csv", dec = "." , sep = ",", SatPct = NA,
+Gas.HRM.Results.2021.CO2 <- HMR(filename = "Gas_Series_2021_CO2_2026_12_11_20_05_22.csv", dec = "." , sep = ",", SatPct = NA,
                                 
                                 SatTimeMin = NA, pfvar = Sigma02.all.CO2, pfalpha = 0.05,  LR.always = T , FollowHMR = T,
                                 
@@ -782,18 +783,20 @@ plot(Gas.HRM.Results.2021.CO2$LR.f0)
 
 
 
-read.table(file = "Gas_Series_2021_N2O_2026_12_04_08_39_11.csv", header = F, sep = ",")
+read.table(file = "Gas_Series_2021_N2O_2026_12_11_20_05_22.csv", header = F, sep = ",")
 
 
-str(read.csv(file = "Gas_Series_2021_N2O_2026_12_04_08_39_11.csv", header = T, sep = ","))
+str(read.csv(file = "Gas_Series_2021_N2O_2026_12_11_20_05_22.csv", header = T, sep = ","))
 
 
 # With RStudio, HMR in interactive mode (FollowHMR=FALSE) is not supported by the standard GUI,
 # but by the X11() GUI. Interactive mode is also supported by the standard R GUI.
 # initilalize and open a X11() graphical device
 
+browser()
 
-Gas.HRM.Results.2021.N2O <- HMR(filename = "Gas_Series_2021_N2O_2026_12_04_08_39_11.csv", dec = "." , sep = ",", SatPct = NA,
+
+Gas.HRM.Results.2021.N2O <- HMR(filename = "Gas_Series_2021_N2O_2026_12_11_20_05_22.csv", dec = "." , sep = ",", SatPct = NA,
                                 
                                 SatTimeMin = NA, pfvar = Sigma02.all.N2O, pfalpha = 0.05,  LR.always = T , FollowHMR = T,
                                 

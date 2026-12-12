@@ -175,7 +175,7 @@ Chamber.Dimensions[Chamber.Dimensions$DIMENSION =="Surface.Area", c("VALUE")] <-
 #                 Read data frame with the curated data GC_data_Curated_20222026_11_20_16_46_47.csv
 ###############################################################################################################
 
-Data.2022.1 <- read.csv( file = "GC_data_Curated_20222026_11_25_19_07_54.csv" , header = T) ;
+Data.2022.1 <- read.csv( file = "GC_data_Curated_20222026_12_11_19_53_29.csv" , header = T) ;
 
 str(Data.2022.1)
 
@@ -2373,18 +2373,18 @@ str(HMR.Data.2022.All)
 
 
 
-Working.Date <- format(Sys.time() , "%Y_%m_%d_%H_%M_%S") ;
+# Working.Date <- format(Sys.time() , "%Y_%m_%d_%H_%M_%S") ;
+# 
+# write.csv(x = HMR.Data.2022.All, file = paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",
+# 
+# "Current_Projects\\CCC Based Experiments\\StrategicTillage_NitrogenLosses_OrganicCoverCrops\\" ,
+# 
+# "DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\HMR.Data.2022_",
+# 
+# Working.Date , ".csv"), row.names = F )
+# 
 
-write.csv(x = HMR.Data.2022.All, file = paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",
-
-"Current_Projects\\CCC Based Experiments\\StrategicTillage_NitrogenLosses_OrganicCoverCrops\\" ,
-
-"DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\HMR.Data.2022_",
-
-Working.Date , ".csv"), row.names = F )
-
-
-read.csv(file = paste0("FluxDataAnalysisResults\\HMR.Data.2022_2026_11_26_17_27_06..csv" ))
+read.csv(file = paste0("HMR.Data.2022_2026_12_11_19_58_22.csv" ))
 
 
 

@@ -89,7 +89,7 @@ head(C.GC.Standards.2021, 20)
 tail(C.GC.Standards.2021, 20)
 
 
-C.GC.Standards.2022 <- read.csv(file = "Standards2022_2026_12_11_13_01_19.csv" , header = T);
+C.GC.Standards.2022 <- read.csv(file = "Standards2022_2026_12_11_19_28_21.csv" , header = T);
 
 str(C.GC.Standards.2022)
 
@@ -256,9 +256,9 @@ Quantile.Reg.CO2 <- rq( CO2 ~ CO2.ppm, data = C.GC.Standards.All, tau = c(0.05 ,
 
 summary(Quantile.Reg.CO2)
 
-plot(NULL, xlim = range(C.GC.Standards.All$CO2.ppm),
+plot(NULL, xlim = range(C.GC.Standards.All$CO2.ppm , na.rm = T),
      
-     ylim = range(C.GC.Standards.All$CO2),
+     ylim = range(C.GC.Standards.All$CO2, na.rm = T),
      
      main = "CO2", xlab = "CO2" , ylab = "CO2.ppm" ) ;
 
@@ -379,7 +379,7 @@ C.GC.Standards.All[which(is.na(C.GC.Standards.All$N2O)) , c("Sample.Name" , "CH4
 
 
 
-plot(NULL, xlim = range(C.GC.Standards.All$N2O.ppm),
+plot(NULL, xlim = range(C.GC.Standards.All$N2O.ppm , na.rm = T),
      
      ylim = range(C.GC.Standards.All$N2O, na.rm = T),
      
@@ -493,6 +493,26 @@ str(OLS.regression.CO2)
 plot(OLS.regression.CO2$fitted.values, OLS.regression.CO2$residuals)
 
 plot(C.GC.Standards.All$CO2.ppm , OLS.regression.CO2$residuals ) 
+
+anyNA(C.GC.Standards.All$CO2.ppm)
+
+which(is.na(C.GC.Standards.All$CO2.ppm))
+
+C.GC.Standards.All[which(is.na(C.GC.Standards.All$CO2.ppm)) ,]
+
+##### There is something wrong with the plot above C.GC.Standards.All$CO2.ppm is longer than
+
+##### OLS.regression.CO2$residuals ???
+
+
+
+
+
+dim(C.GC.Standards.All) 
+
+length(OLS.regression.CO2$residuals)
+
+
 
 ##### it seems that the residuals grow as the level of CO2 increases. Heteroscedasticity.  Try log transformation
 

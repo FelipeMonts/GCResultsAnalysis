@@ -260,7 +260,7 @@ for (i in seq(1,length(File.List.directory))){
 
 PeakArea.Results.All <- PeakArea.results.0 ;
 
-
+# browser()
 
 ###############################################################################################################
 
