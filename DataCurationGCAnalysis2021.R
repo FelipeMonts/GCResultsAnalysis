@@ -595,6 +595,8 @@ rm(PeakArea.results.2021.6, PeakArea.results.2021.Repeated, PeakArea.results.202
 
 PeakArea.results.2021[PeakArea.results.2021$Sampling.Date == "2021-10-27",]
 
+browser()
+
 # #################################################################################################################
 # 
 # ###### working on the standards, I noticed that there was a misspelling on the name of the file with the data,
@@ -805,7 +807,6 @@ str(GC.Data.NoSTD.2021)
 
 Data.2021_07_02 <- GC.Data.NoSTD.2021[GC.Data.NoSTD.2021$Sampling.Date == "2021-07-02" , ]
 
-
 Data.2021_07_02[which(duplicated(Data.2021_07_02$Sample.Name)),]
 
 which(duplicated(GC.Data.NoSTD.2021[GC.Data.NoSTD.2021$Sampling.Date == "2021-07-02", "Sample.Name"] ))
@@ -814,6 +815,10 @@ which(duplicated(GC.Data.NoSTD.2021[GC.Data.NoSTD.2021$Sampling.Date == "2021-07
 Data.2021_07_02.B2 <- Data.2021_07_02[Data.2021_07_02$BLOCK == 2 ,]
 
 dim(Data.2021_07_02.B2)
+
+Data.2021_07_02.B2 <- Data.2021_07_02.B2[order(Data.2021_07_02.B2$CoverCrop , Data.2021_07_02.B2$Treatment , 
+                                               
+                                               Data.2021_07_02.B2$Sampling.Time) ,]
 
 
 Data.2021_07_02.B2.20210702B1B2peakareas <- Data.2021_07_02.B2[Data.2021_07_02.B2$File == "20210702B1B2peakareas.pdf" ,]
@@ -3286,7 +3291,7 @@ browser()
 
 # ###############################################################################################################
 # 
-#                      Calibration equation for CO2
+#                      Calibration equation for CO2 (check updated version on the Dataframe GC.Calibration.coef)
 # 
 # ###############################################################################################################
 # 
@@ -3580,18 +3585,18 @@ str(GC.Data.NoSTD.2021)
 ###############################################################################################################
 
 
-Working.Date <- format(Sys.time() , "%Y_%m_%d_%H_%M_%S") ;
-
-write.csv(x = GC.Data.NoSTD.2021, file = paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",
-
-"Current_Projects\\CCC Based Experiments\\StrategicTillage_NitrogenLosses_OrganicCoverCrops\\" ,
-
-"DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\GC_data_Curated_2021",
-
-Working.Date , ".csv") , row.names = F )
-
-
-read.csv(file = paste0("FluxDataAnalysisResults\\GC_data_Curated_20212026_12_11_19_42_02.csv" ))
+# Working.Date <- format(Sys.time() , "%Y_%m_%d_%H_%M_%S") ;
+# 
+# write.csv(x = GC.Data.NoSTD.2021, file = paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",
+# 
+# "Current_Projects\\CCC Based Experiments\\StrategicTillage_NitrogenLosses_OrganicCoverCrops\\" ,
+# 
+# "DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\GC_data_Curated_2021",
+# 
+# Working.Date , ".csv") , row.names = F )
+# 
+# 
+# read.csv(file = paste0("FluxDataAnalysisResults\\GC_data_Curated_20212026_12_14_11_53_22.csv" ))
 
 
 
@@ -3600,10 +3605,19 @@ read.csv(file = paste0("FluxDataAnalysisResults\\GC_data_Curated_20212026_12_11_
 Data.Check <- GC.Data.NoSTD.2021[GC.Data.NoSTD.2021$Sampling.Date == "2021-08-19" & GC.Data.NoSTD.2021$BLOCK == 2 &
                      
                      GC.Data.NoSTD.2021$CoverCrop == "Clover" & GC.Data.NoSTD.2021$Treatment == "A" ,] ;
-Data.Check
+
+str(Data.Check)
 
 
 plot(CO2.ppm ~ Sampling.Time , data = Data.Check )
+
+Data.Check <- GC.Data.NoSTD.2021[GC.Data.NoSTD.2021$Sampling.Date == "2021-07-02" & 
+                                   
+                                   GC.Data.NoSTD.2021$BLOCK == 2 ,]
+
+plot(CO2.ppm ~ Sampling.Time , data = Data.Check )
+
+anyNA(Data.Check$CO2.ppm)
 
 
 rm(Data.Check)

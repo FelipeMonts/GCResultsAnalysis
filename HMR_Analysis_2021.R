@@ -89,9 +89,9 @@ getwd()
 #                           load the working data from GCAnalysis 
 ###############################################################################################################
 
-read.csv(file = "C:\\Users\\frm10\\Results\\HMR.Data.2021_2026_11_26_17_17_56.csv", header = T) ;
+read.csv(file = "HMR.Data.2021_2026_12_14_12_04_50.csv", header = T) ;
 
-HMR.Data.2021 <- read.csv(file = "C:\\Users\\frm10\\Results\\HMR.Data.2021_2026_11_26_17_17_56.csv", header = T) ;
+HMR.Data.2021 <- read.csv(file = "HMR.Data.2021_2026_12_14_12_04_50.csv", header = T) ;
 
 str(HMR.Data.2021)
 
@@ -159,7 +159,7 @@ Chamber.Dimensions
 str(HMR.Data.2021)
 
 
-###### Need to create name for the sample series that will be used in the HMR package
+###### Create name for the sample series that will be used in the HMR package
 
 
 HMR.Data.2021$HMR.Series <- paste0( HMR.Data.2021$Sampling.Date, "_", HMR.Data.2021$BLOCK , "_" , 
@@ -184,7 +184,9 @@ tail(Gas.Series.2021)
 
 
 
-head(Gas.Series.2021)   ### Need to order the series 
+#####  Order the series so sampling time are coherent with the series 
+
+head(Gas.Series.2021)   
 
 Gas.Series.2021 <- Gas.Series.2021[order(Gas.Series.2021$Series,Gas.Series.2021$"Sampling.Time.min" ),]
 
@@ -205,6 +207,9 @@ Gas.Series.2021[233:391,]
 
 
 browser()
+
+
+##### Separate series for CO2 and N2O ########
 
 Gas.Series.2021.N2O <- subset( x = Gas.Series.2021 , select = -c(CO2.mg.m3)) ;
 
@@ -793,8 +798,6 @@ str(read.csv(file = "Gas_Series_2021_N2O_2026_12_11_20_05_22.csv", header = T, s
 # but by the X11() GUI. Interactive mode is also supported by the standard R GUI.
 # initilalize and open a X11() graphical device
 
-browser()
-
 
 Gas.HRM.Results.2021.N2O <- HMR(filename = "Gas_Series_2021_N2O_2026_12_11_20_05_22.csv", dec = "." , sep = ",", SatPct = NA,
                                 
@@ -812,7 +815,7 @@ browser()
 
 ###############################################################################################################
 #                           
-#                                     Check HMR results
+#                                     Check HMR results CO2
 #
 ###############################################################################################################
 
@@ -826,11 +829,13 @@ unique(Gas.HRM.Results.2021.CO2$Warning)
 # [1] "None"                                    "Standard error could not be computed"   
 # [3] "Data error"                              "No residual degrees of freedom with n=3"
 
+Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Warning == "Data error" , ]
+
 Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Warning == "No residual degrees of freedom with n=3" , ]
 
 Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Warning == "Standard error could not be computed" , ]
 
-Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Warning == "Data error" , ]
+
 
 str(Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Warning == "Data error" , ])
 
@@ -840,18 +845,44 @@ Data.error.2021.CO2 <- Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Warning
 # [5] "2021-07-02_2_Clover_A" "2021-07-02_2_Clover_B" "2021-07-02_2_Clover_C" "2021-07-02_2_Clover_D"
 # [9] "2021-07-02_2_Trit_A"   "2021-07-02_2_Trit_B"   "2021-07-02_2_Trit_C" 
 
-Gas.Series.2021.CO2[ Gas.Series.2021.CO2$Series == "2021-07-02_2_3Spp_A"  , ] ;
+############### "checking Series with Data error"   and add comments ##########
+
+Gas.HRM.Results.2021.CO2$Coment.FM <- "None" ;
+
+head(Gas.HRM.Results.2021.CO2)
+
+#### "2021-06-01_1_3Spp_B"   
+
+Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-06-01_1_3Spp_B" , c("Sampling.Time.min" , "CO2.mg.m3" ) ]
+
+plot(CO2.mg.m3 ~ Sampling.Time.min ,
+     
+     data = Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-06-01_1_3Spp_B" , c("Sampling.Time.min" , "CO2.mg.m3" ) ])
+
+#### Add comet to the flux data #
+
+Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-06-01_1_3Spp_B" , c("Coment.FM" ) ] <- "Only two data points in this series" ;
+
+Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-06-01_1_3Spp_B" , ]
+
+### "2021-07-02_2_3Spp_A" bad data ? #### 
 
 
-Gas.Series.2021.CO2.Data.error <- Gas.Series.2021.CO2[ Gas.Series.2021.CO2$Series %in% Data.error.2021.CO2 , ] ;
+Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-07-02_2_3Spp_A" , c("Sampling.Time.min" , "CO2.mg.m3" ) ]
 
-### Need to order the series ####
+plot(CO2.mg.m3 ~ Sampling.Time.min , 
+     
+     data = Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-07-02_2_3Spp_A" , 
+                                
+                                c("Sampling.Time.min" , "CO2.mg.m3" ) ] )
 
-sort(as.factor(Gas.Series.2021.CO2.Data.error$Series))
+### "2021-07-02_2_3Spp_B" 
 
-Gas.Series.2021.CO2.Data.error <- Gas.Series.2021.CO2.Data.error[order(Gas.Series.2021.CO2.Data.error$Series,
-                                                                       
-                                                                       Gas.Series.2021.CO2.Data.error$Sampling.Time.min ),] ;
+Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-07-02_2_3Spp_B" , c("Sampling.Time.min" , "CO2.mg.m3" ) ]
+
+
+
+
 
 ###############################################################################################################
 #                           
