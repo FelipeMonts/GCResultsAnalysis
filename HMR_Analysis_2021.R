@@ -833,7 +833,7 @@ Data.error.2021.CO2 <- Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Warning
 
 ############### "checking Series with Data error"   and add comments ##########
 
-Gas.HRM.Results.2021.CO2$Coment.FM <- "None" ;
+Gas.HRM.Results.2021.CO2$Coment.FM.CO2 <- "None" ;
 
 
 head(Gas.HRM.Results.2021.CO2)
@@ -852,7 +852,7 @@ plot(N2O.mg.m3 ~ Sampling.Time.min ,
 
 #### Add coment to the flux data #
 
-Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-06-01_1_3Spp_B" , c("Coment.FM" ) ] <- "Only two data points in this series" ;
+Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-06-01_1_3Spp_B" , c("Coment.FM.CO2" ) ] <- "Only two data points in this series" ;
 
 Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-06-01_1_3Spp_B" , ]
 
@@ -874,7 +874,7 @@ plot(N2O.mg.m3 ~ Sampling.Time.min ,
 
 
 
-Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_3Spp_A" , c("Coment.FM" ) ] <- "Data Point at T 15 is off" ;
+Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_3Spp_A" , c("Coment.FM.CO2" ) ] <- "Data Point at T 15 is off" ;
 
 
 
@@ -893,7 +893,7 @@ plot(N2O.mg.m3 ~ Sampling.Time.min ,
      
      data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-02_2_3Spp_B" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
 
-Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_3Spp_B" , c("Coment.FM" ) ] <- "Bad Data" ;
+Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_3Spp_B" , c("Coment.FM.CO2" ) ] <- "Bad Data" ;
 
 
 
@@ -914,7 +914,7 @@ plot(N2O.mg.m3 ~ Sampling.Time.min ,
      data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-02_2_3Spp_C" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
 
 
-Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_3Spp_C" , c("Coment.FM" ) ] <- "Data OK Use linear" ;
+Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_3Spp_C" , c("Coment.FM.CO2" ) ] <- "Data OK Use linear" ;
 
 
 
@@ -933,7 +933,7 @@ plot(N2O.mg.m3 ~ Sampling.Time.min ,
      data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-02_2_Clover_A" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
 
 
-Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_Clover_A" , c("Coment.FM" ) ] <- "Data OK Use linear" ;
+Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_Clover_A" , c("Coment.FM.CO2" ) ] <- "Data OK Use linear" ;
 
 
 
@@ -953,7 +953,7 @@ plot(N2O.mg.m3 ~ Sampling.Time.min ,
      data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-02_2_Clover_B" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
 
 
-Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_Clover_B" , c("Coment.FM" ) ] <- "Data OK Use linear" ;
+Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_Clover_B" , c("Coment.FM.CO2" ) ] <- "Data OK Use linear" ;
 
 
 ### "2021-07-02_2_Clover_C"
@@ -971,7 +971,7 @@ plot(N2O.mg.m3 ~ Sampling.Time.min ,
      data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-02_2_Clover_C" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
 
 
-Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_Clover_C" , c("Coment.FM" ) ] <- "Data OK Use linear" ;
+Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_Clover_C" , c("Coment.FM.CO2" ) ] <- "Data OK Use linear" ;
 
 
 ### "2021-07-02_2_Clover_D"
@@ -989,7 +989,7 @@ plot(N2O.mg.m3 ~ Sampling.Time.min ,
      data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-02_2_Clover_D" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
 
 
-Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_Clover_D" , c("Coment.FM" ) ] <- "Bad Data" ;
+Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_Clover_D" , c("Coment.FM.CO2" ) ] <- "Bad Data" ;
 
 
 ### "2021-07-02_2_Trit_A" 
@@ -1007,7 +1007,7 @@ plot(N2O.mg.m3 ~ Sampling.Time.min ,
      data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-02_2_Trit_A" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
 
 
-Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_Trit_A" , c("Coment.FM" ) ] <- "Data OK Use linear" ;
+Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_Trit_A" , c("Coment.FM.CO2" ) ] <- "Data OK Use linear" ;
 
 
 ### "2021-07-02_2_Trit_B"
@@ -1025,7 +1025,7 @@ plot(N2O.mg.m3 ~ Sampling.Time.min ,
      data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-02_2_Trit_B" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
 
 
-Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_Trit_B" , c("Coment.FM" ) ] <- "Data OK Use linear" ;
+Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_Trit_B" , c("Coment.FM.CO2" ) ] <- "Data OK Use linear" ;
 
 
 
@@ -1044,7 +1044,7 @@ plot(N2O.mg.m3 ~ Sampling.Time.min ,
      data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-02_2_Trit_C" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
 
 
-Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_Trit_C" , c("Coment.FM" ) ] <- "Data OK Use linear" ;
+Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_Trit_C" , c("Coment.FM.CO2" ) ] <- "Data OK Use linear" ;
 
 
 ###############################################################################################################
@@ -1077,7 +1077,7 @@ plot(N2O.mg.m3 ~ Sampling.Time.min ,
      data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-05-28_1_Trit_B" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
 
 
-Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-05-28_1_Trit_B" , c("Coment.FM" ) ] <- "Data OK Use linear" ;
+Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-05-28_1_Trit_B" , c("Coment.FM.CO2" ) ] <- "Data OK Use linear" ;
 
 
 ### "2021-06-01_3_Clover_A"
@@ -1095,7 +1095,7 @@ plot(N2O.mg.m3 ~ Sampling.Time.min ,
      data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-06-01_3_Clover_A" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
 
 
-Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-06-01_3_Clover_A" , c("Coment.FM" ) ] <- "Data OK Use linear" ;
+Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-06-01_3_Clover_A" , c("Coment.FM.CO2" ) ] <- "Data OK Use linear" ;
 
 
 
@@ -1114,7 +1114,7 @@ plot(N2O.mg.m3 ~ Sampling.Time.min ,
      data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-06-21_1_3Spp_B" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
 
 
-Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-06-21_1_3Spp_B" , c("Coment.FM" ) ] <- "Data OK Use linear" ;
+Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-06-21_1_3Spp_B" , c("Coment.FM.CO2" ) ] <- "Data OK Use linear" ;
 
 
 
@@ -1133,7 +1133,7 @@ plot(N2O.mg.m3 ~ Sampling.Time.min ,
      data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-06-23_2_Trit_A" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
 
 
-Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-06-23_2_Trit_A" , c("Coment.FM" ) ] <- "Bad Data" ;
+Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-06-23_2_Trit_A" , c("Coment.FM.CO2" ) ] <- "Bad Data" ;
 
 
 ### "2021-07-07_3_3Spp_A"
@@ -1151,7 +1151,7 @@ plot(N2O.mg.m3 ~ Sampling.Time.min ,
      data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-07_3_3Spp_A" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
 
 
-Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-07_3_3Spp_A" , c("Coment.FM" ) ] <- "Bad Data" ;
+Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-07_3_3Spp_A" , c("Coment.FM.CO2" ) ] <- "Bad Data" ;
 
 
 
@@ -1170,7 +1170,7 @@ plot(N2O.mg.m3 ~ Sampling.Time.min ,
      data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-20_3_Clover_C" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
 
 
-Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-20_3_Clover_C" , c("Coment.FM" ) ] <- "Data OK Use linear" ;
+Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-20_3_Clover_C" , c("Coment.FM.CO2" ) ] <- "Data OK Use linear" ;
 
 
 ### "2021-08-05_2_Trit_A"
@@ -1188,7 +1188,7 @@ plot(N2O.mg.m3 ~ Sampling.Time.min ,
      data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-08-05_2_Trit_A" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
 
 
-Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-08-05_2_Trit_A" , c("Coment.FM" ) ] <- "Data OK Use linear" ;
+Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-08-05_2_Trit_A" , c("Coment.FM.CO2" ) ] <- "Data OK Use linear" ;
 
 
 ### "2021-08-19_2_Trit_B"
@@ -1206,14 +1206,14 @@ plot(N2O.mg.m3 ~ Sampling.Time.min ,
      data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-08-19_2_Trit_B" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
 
 
-Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-08-19_2_Trit_B" , c("Coment.FM" ) ] <- "Data OK Use linear" ;
+Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-08-19_2_Trit_B" , c("Coment.FM.CO2" ) ] <- "Data OK Use linear" ;
 
 
 
 
 ###############################################################################################################
 #                           
-#                   Check HMR results with "No residual degrees of freedom with n=3" Warning and add comments 
+#                   Check CO2 HMR results with "No residual degrees of freedom with n=3" Warning and add comments 
 #
 ###############################################################################################################
 
@@ -1255,14 +1255,14 @@ rm(i)
 
 ##### Series with bad data #####
 
-Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_3_Trit_B" , c("Coment.FM" ) ] <- "Bad Data" ;
+Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_3_Trit_B" , c("Coment.FM.CO2" ) ] <- "Bad Data" ;
 
 
 
 
 ###############################################################################################################
 #                           
-#                   Check HMR results with Prefilter "Noise" 
+#                   Check CO2 HMR results with Prefilter "Noise" 
 #
 ###############################################################################################################
 
@@ -1303,7 +1303,7 @@ rm(j)
 
 ###############################################################################################################
 #                           
-#                   Check HMR results with LR.Warning ""Data error"" 
+#                   Check CO2 HMR results with LR.Warning ""Data error"" 
 #
 ###############################################################################################################
 
@@ -1330,7 +1330,7 @@ plot(N2O.mg.m3 ~ Sampling.Time.min ,
                                 c("Sampling.Time.min" , "N2O.mg.m3" ) ] , main = "2021-09-17_4_3Spp_B")
 
 
-Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-09-17_4_3Spp_B" , c("Coment.FM" ) ] <- "Data OK Use linear" ;
+Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-09-17_4_3Spp_B" , c("Coment.FM.CO2" ) ] <- "Data OK Use linear" ;
 
 
 
@@ -1392,6 +1392,10 @@ unique(Gas.HRM.Results.2021.N2O$Warning)
 #
 ###############################################################################################################
 
+Gas.HRM.Results.2021.N2O$Coment.FM.N2O <- "None" ;
+
+
+
 Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Warning == "Data error", "Series"]
 
 # [1] "2021-06-01_1_3Spp_B"   "2021-07-02_2_3Spp_A"   "2021-07-02_2_3Spp_B"   "2021-07-02_2_3Spp_C"  
@@ -1403,7 +1407,9 @@ Data.error.2021.N2O <- Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Warning
 
 ### check which series has already inspected when doing CO2 HRM  
 
-which(!Data.error.2021.N2O %in% Data.error.2021.CO2)
+identical(Data.error.2021.N2O , Data.error.2021.CO2 )
+
+# [1] TRUE
 
 #### All N2O HMR results with "Data error" Warnings are the same as the CO2 HMR results with "Data error" Warnings
 
@@ -1444,14 +1450,103 @@ plot(CO2.mg.m3 ~ Sampling.Time.min ,
                                 
                                 c("Sampling.Time.min" , "CO2.mg.m3" ) ], main = "2021-06-29_2_Clover_C" )
 
-##### Data point T45 in this series is clearly wrong. use linear without T 45
 
-
-#k = Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Warning == "Data error", "Series"][1]
-
-for (k in Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Warning == "Data error", "Series"]) {
+Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Series == "2021-06-29_2_Clover_C", "Coment.FM.N2O"] <- 
   
-  Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == k , c("Sampling.Time.min" , "N2O.mg.m3" ) ]
+  "Data point T45 in this series is clearly wrong. use linear without T 45" ;
+
+
+
+###############################################################################################################
+#                           
+#                   Check N2O HMR results with "No residual degrees of freedom with n=3" Warning and add comments 
+#
+###############################################################################################################
+
+Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Warning == "No residual degrees of freedom with n=3" , ]
+
+Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Warning == "No residual degrees of freedom with n=3" ,"Series"]
+
+# [1] "2021-06-01_2_3Spp_A"   "2021-06-01_3_Trit_A"   "2021-06-01_4_Clover_C" "2021-06-01_4_Trit_B"  
+# [5] "2021-06-21_3_Trit_C"   "2021-06-29_2_Clover_B" "2021-06-29_2_Trit_A"   "2021-06-29_3_Clover_A"
+# [9] "2021-07-02_1_Clover_C" "2021-07-20_4_Trit_A"   "2021-09-02_2_Clover_C"
+
+
+### check which series has already inspected when doing CO2 HRM 
+
+identical(Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Warning == "No residual degrees of freedom with n=3" ,"Series"],
+          
+          Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Warning == "No residual degrees of freedom with n=3" ,"Series"])
+
+# [1] FALSE
+
+which(!Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Warning == "No residual degrees of freedom with n=3" ,"Series"] %in%
+        
+        Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Warning == "No residual degrees of freedom with n=3" ,"Series"])
+
+
+Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Warning == "No residual degrees of freedom with n=3" ,"Series"][11] 
+
+### "2021-09-02_2_Clover_C" ###
+
+
+Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-09-02_2_Clover_C", c("Sampling.Time.min" , "N2O.mg.m3" ) ]
+
+plot(N2O.mg.m3 ~ Sampling.Time.min , 
+     
+     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-09-02_2_Clover_C" , 
+                                
+                                c("Sampling.Time.min" , "N2O.mg.m3" ) ], main = "2021-09-02_2_Clover_C" )
+
+plot(CO2.mg.m3 ~ Sampling.Time.min , 
+     
+     data = Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-09-02_2_Clover_C" , 
+                                
+                                c("Sampling.Time.min" , "CO2.mg.m3" ) ], main = "2021-09-02_2_Clover_C" )
+
+
+Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Series == "2021-09-02_2_Clover_C", "Coment.FM.N2O"] <- 
+  
+  "Data ony tree points, OK, Use linear" ;
+
+
+
+
+###############################################################################################################
+#                           
+#                   Check N2O HMR results with Prefilter "Noise" 
+#
+###############################################################################################################
+
+unique(Gas.HRM.Results.2021.N2O$Prefilter) 
+
+# [1] "Signal" "Noise"  "None"
+
+Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Prefilter == "Noise",]
+
+Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Prefilter == "Noise", "Series"]
+
+
+### check which series has already inspected when doing CO2 HRM  
+
+
+which(Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Prefilter == "Noise", "Series"] %in%
+        
+        Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Prefilter == "Noise", "Series"])
+
+
+which(!Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Prefilter == "Noise", "Series"] %in%
+        
+        Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Prefilter == "Noise", "Series"])
+
+######## Many many series ########
+
+
+#k = Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Prefilter == "Noise", "Series"][1]
+
+for (k in Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Prefilter == "Noise", "Series"]) {
+  
+ print(Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == k , c("Series" ,"Sampling.Time.min" , "N2O.mg.m3" ) ])
   
   plot(N2O.mg.m3 ~ Sampling.Time.min , 
        
@@ -1461,120 +1556,110 @@ for (k in Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Warning == "Data err
   
   plot(CO2.mg.m3 ~ Sampling.Time.min ,
        
-       data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == k, 
+       data = Gas.Series.2021.CO2[Gas.Series.2021.N2O$Series == k, 
                                   
-                                  c("Sampling.Time.min" , "N2O.mg.m3" ) ] , main = k)
+                                  c("Sampling.Time.min" , "CO2.mg.m3" ) ] , main = k)
+  
+  browser()
   
 }
 
 rm(k)
 
+# l = "2021-06-04_1_Trit_A"
+
+### Series that might not be noise #####
+
+for (l in c("2021-06-04_1_Trit_A" , "2021-06-21_3_Trit_B" , "2021-06-23_3_Clover_B" , "2021-06-23_3_Trit_C" ,
+            
+            "2021-06-29_1_Clover_D" , "2021-06-29_3_Trit_A" , "2021-06-29_3_Trit_B" , "2021-06-29_3_Trit_C",
+            
+            "2021-07-07_3_Clover_C" , "2021-07-30_1_3Spp_B" , "2021-07-30_2_Trit_B" , "2021-08-05_1_Clover_B" ,
+            
+            "2021-08-05_1_Clover_C" , "2021-08-05_2_Clover_A" ,"2021-08-05_3_3Spp_C" , "2021-08-05_4_Clover_A",
+            
+            "2021-08-12_4_3Spp_B" , "2021-09-17_3_3Spp_C")){
+  
+  print(Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == l , c("Series" ,"Sampling.Time.min" , "N2O.mg.m3" ) ])
+  
+  plot(CO2.mg.m3 ~ Sampling.Time.min ,
+       
+       data = Gas.Series.2021.CO2[Gas.Series.2021.N2O$Series == l, 
+                                  
+                                  c("Sampling.Time.min" , "CO2.mg.m3" ) ] , main = l)
+  
+  plot(N2O.mg.m3 ~ Sampling.Time.min , 
+       
+       data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == l , 
+                                  
+                                  c("Sampling.Time.min" , "N2O.mg.m3" ) ], main = l )
+  
+  
+  browser()
+
+}
+ rm(l)
+  
+#### all the series are correctly categorized as noise ####
 
 
 ###############################################################################################################
 #                           
-#                               Writing out data series for Data error
+#                   Check N2O HMR results with LR.Warning "Data error" 
 #
 ###############################################################################################################
 
+unique(Gas.HRM.Results.2021.N2O$LR.Warning)
 
-Working.Date <- format(Sys.time() , "%Y_%m_%d_%H_%M_%S") ;
+# [1] "None"       "Data error" "C0<=0"
 
-write.csv(x = Gas.Series.2021.CO2.Data.error,
+Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$LR.Warning == "C0<=0",]
 
-          file = paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",
+Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$LR.Warning == "C0<=0","Series"]
 
-"Current_Projects\\CCC Based Experiments\\StrategicTillage_NitrogenLosses_OrganicCoverCrops\\" ,
+# [1] "2021-06-04_1_3Spp_C"   "2021-06-04_1_Clover_A" "2021-06-14_1_Clover_A" "2021-06-14_1_Clover_C"
+# [5] "2021-06-14_3_Clover_B" "2021-06-14_4_Trit_C"   "2021-07-02_4_Clover_A" "2021-07-02_4_Clover_D"
+# [9] "2021-07-15_1_Clover_B" "2021-07-15_4_Clover_D"
 
-"DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\Data_error_2021_CO2","_",
-
-Working.Date , ".csv") , row.names = F )
-
-
-read.csv(file = "Data_error_2021_CO2_2026_12_07_13_26_29.csv" )
+### check which series has already inspected when doing CO2 HRM 
 
 
-Gas.HRM.Results.2021.CO2.Data.error <- HMR(filename = "Data_error_2021_CO2_2026_12_07_13_26_29.csv", dec = "." , sep = ",", SatPct = NA,
-                                           
-                                           SatTimeMin = NA, pfvar = Sigma02.all.CO2, pfalpha = 0.05,  LR.always = T , FollowHMR = F,
-                                           
-                                           IfNoValidHMR = 'LR', IfNoFlux = 'No flux',  IfNoSignal = 'No flux') ;
+which(Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$LR.Warning == "C0<=0","Series"] %in%
+  
+  Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$LR.Warning == "C0<=0","Series"])
 
+### None of the series was identified in the CO2 HMR 
 
+# m = "2021-06-04_1_3Spp_C"
 
+for (m in Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$LR.Warning == "C0<=0","Series"]) {
+  
+  print(Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == m , c("Series" ,"Sampling.Time.min" , "N2O.mg.m3" ) ])
+  
+  
+  plot(CO2.mg.m3 ~ Sampling.Time.min ,
+       
+       data = Gas.Series.2021.CO2[Gas.Series.2021.N2O$Series == m, 
+                                  
+                                  c("Sampling.Time.min" , "CO2.mg.m3" ) ] , main = m)
+  
+  plot(N2O.mg.m3 ~ Sampling.Time.min , 
+       
+       data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == m , 
+                                  
+                                  c("Sampling.Time.min" , "N2O.mg.m3" ) ], main = m )
+  
+  browser()
+  
+}
 
-unique(Gas.HRM.Results.2021.CO2$Prefilter)
-
-# "Signal" "None"   "Noise" 
-
-unique(Gas.HRM.Results.2021.CO2$Method)
-
-# "HMR"     "LR"      "None"    "No flux"
-
-
-unique(Gas.HRM.Results.2021.CO2$LR.Warning)
-
-# "None"       "Data error" "C0<=0" 
-
-
-
-
-
-
-
-######## Results that have errors  #########
-
-str(Gas.HRM.Results[Gas.HRM.Results$Warning == "Data error" ,]) ;
-
-
-Gas.HRM.Results[Gas.HRM.Results$Warning == "Data error" , c("Series")] ;
-
-
-###############################################################################################################
-#                   Calculate flux of records with Warning "Data error" 
-#                   using manual option of the  HMR package
-###############################################################################################################
-
-Gas.HRM.Results.Error <- Gas.HRM.Results[Gas.HRM.Results$Warning == "Data error" , c("Series")]  ;
-
-Gas.Series.HMR.Error <- unique(Gas.Series.HMR[Gas.Series.HMR$Series %in% Gas.HRM.Results.Error, ]) ;
-
-str(Gas.Series.HMR.Error)
-
-unique(Gas.Series.HMR.Error$Series)
-
-length(unique(Gas.Series.HMR.Error$Series))
-
-
-
-write.table(x = Gas.Series.HMR.Error , sep = ";", dec = "." , 
-            
-            file = paste0(Gas,"_" , Year , "_Series_Error.csv"), row.names = F)  ;
-
-read.table(file = paste0(Gas,"_" , Year , "_Series_Error.csv"), header = T, sep = ";")
-
-
-
-
-Gas.HRM.Results.Error <- HMR(filename = paste0(Gas,"_" , Year , "_Series_Error.csv") , sep = ";" , dec = "." , SatPct = NA,
-                             SatTimeMin = NA, pfvar = Sigma02.all, pfalpha = 0.05,  LR.always = T , FollowHMR = F,
-                             IfNoValidHMR = 'LR', IfNoFlux = 'No flux',  IfNoSignal = 'No flux') ;
-
-str(Gas.HRM.Results)
-
-#series that need revision:
-#
-
-
-
-
-
+### No issues with the Check N2O HMR results with LR.Warning "Data error"
 
 
 
 ###############################################################################################################
 #
-#  Add the fluxes to complete the database for analysis
+#                   Add the fluxes to complete the database for analysis
 #    
 ###############################################################################################################
 str(GC.Data.NoSTD)
