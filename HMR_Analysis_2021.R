@@ -17,7 +17,7 @@
 #
 # Updated on 2023 by :
 #
-#Pullens, Johannes Wilhelmus Maria, Diego Abalos, Søren O. Petersen, and Asger R. Pedersen. 
+# Pullens, Johannes Wilhelmus Maria, Diego Abalos, Søren O. Petersen, and Asger R. Pedersen. 
 #
 # “Identifying Criteria for Greenhouse Gas Flux Estimation with Automatic and Manual Chambers: 
 
@@ -726,18 +726,18 @@ Sigma02.all.N2O <- (((Sigma02.n.2021.N2O - 1) * Sigma02.2021.N2O) + ( (Sigma02.n
 #
 ###############################################################################################################
 
-# Pfvar.2021 <- data.frame(CO2 = Sigma02.all.CO2 , N2O = Sigma02.all.N2O ) ;
-# 
-# Working.Date <- format(Sys.time() , "%Y_%m_%d_%H_%M_%S") ;
-# 
-# write.csv(x = Pfvar.2021, file = paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",
-# 
-# "Current_Projects\\CCC Based Experiments\\StrategicTillage_NitrogenLosses_OrganicCoverCrops\\" ,
-# 
-# "DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\Pfvar.2021","_",
-# 
-# Working.Date , ".csv") , row.names = F ) ;
-# 
+Pfvar.2021 <- data.frame(CO2 = Sigma02.all.CO2 , N2O = Sigma02.all.N2O ) ;
+
+Working.Date <- format(Sys.time() , "%Y_%m_%d_%H_%M_%S") ;
+
+write.csv(x = Pfvar.2021, file = paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",
+
+"Current_Projects\\CCC Based Experiments\\StrategicTillage_NitrogenLosses_OrganicCoverCrops\\" ,
+
+"DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\Pfvar.2021","_",
+
+Working.Date , ".csv") , row.names = F ) ;
+
 
 
 ###############################################################################################################
@@ -798,7 +798,7 @@ plot(Gas.HRM.Results.2021.CO2$LR.f0)
 
 ###############################################################################################################
 #                           
-#                                     Check HMR results 
+#                                     Check CO2 HMR results 
 #
 ###############################################################################################################
 
@@ -814,7 +814,7 @@ unique(Gas.HRM.Results.2021.CO2$Warning)
 
 ###############################################################################################################
 #                           
-#                   Check HMR results with "Data error" Warning and add comments 
+#                   Check CO2 HMR results with "Data error" Warning and add comments 
 #
 ###############################################################################################################
 
@@ -1251,7 +1251,7 @@ for (i in n3)  {
   
   
 }
-
+rm(i)
 
 ##### Series with bad data #####
 
@@ -1296,6 +1296,7 @@ for (j in Noise)  {
   
 }
 
+rm(j)
 ##### Data with noise prefilter has no flux or bad data ####
 
 
@@ -1337,11 +1338,11 @@ browser()
 
 
 
+
+
 ###############################################################################################################
 #                          Calculate N2O flux with the HMR package
 ###############################################################################################################
-
-
 
 
 
@@ -1369,6 +1370,58 @@ plot(Gas.HRM.Results.2021.N2O$LR.f0)
 
 
 browser()
+
+###############################################################################################################
+#                           
+#                                     Check N2O HMR results 
+#
+###############################################################################################################
+
+
+str(Gas.HRM.Results.2021.N2O)
+
+unique(Gas.HRM.Results.2021.N2O$Warning) 
+
+# [1] "None"                                    "Standard error could not be computed"   
+# [3] "Data error"                              "No residual degrees of freedom with n=3"
+
+
+###############################################################################################################
+#                           
+#                   Check N2O HMR results with "Data error" Warning and add comments 
+#
+###############################################################################################################
+
+Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Warning == "Data error", "Series"]
+
+# [1] "2021-06-01_1_3Spp_B"   "2021-07-02_2_3Spp_A"   "2021-07-02_2_3Spp_B"   "2021-07-02_2_3Spp_C"  
+# [5] "2021-07-02_2_Clover_A" "2021-07-02_2_Clover_B" "2021-07-02_2_Clover_C" "2021-07-02_2_Clover_D"
+# [9] "2021-07-02_2_Trit_A"   "2021-07-02_2_Trit_B"   "2021-07-02_2_Trit_C"
+
+str(Gas.Series.2021.N2O)
+
+#k = Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Warning == "Data error", "Series"][1]
+
+for (k in Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Warning == "Data error", "Series"]) {
+  
+  Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == k , c("Sampling.Time.min" , "N2O.mg.m3" ) ]
+  
+  plot(N2O.mg.m3 ~ Sampling.Time.min , 
+       
+       data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == k , 
+                                  
+                                  c("Sampling.Time.min" , "N2O.mg.m3" ) ], main = k )
+  
+  plot(CO2.mg.m3 ~ Sampling.Time.min ,
+       
+       data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == k, 
+                                  
+                                  c("Sampling.Time.min" , "N2O.mg.m3" ) ] , main = k)
+  
+}
+
+rm(k)
+
 
 
 ###############################################################################################################
