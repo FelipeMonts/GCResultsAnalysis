@@ -1049,7 +1049,7 @@ Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_Trit_C
 
 ###############################################################################################################
 #                           
-#                   Check HMR results with "Standard error could not be computed" Warning and add comments 
+#                   Check CO2 HMR results with "Standard error could not be computed" Warning and add comments 
 #
 ###############################################################################################################
 
@@ -1398,7 +1398,54 @@ Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Warning == "Data error", "Seri
 # [5] "2021-07-02_2_Clover_A" "2021-07-02_2_Clover_B" "2021-07-02_2_Clover_C" "2021-07-02_2_Clover_D"
 # [9] "2021-07-02_2_Trit_A"   "2021-07-02_2_Trit_B"   "2021-07-02_2_Trit_C"
 
-str(Gas.Series.2021.N2O)
+Data.error.2021.N2O <- Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Warning == "Data error", "Series"] ;
+
+
+### check which series has already inspected when doing CO2 HRM  
+
+which(!Data.error.2021.N2O %in% Data.error.2021.CO2)
+
+#### All N2O HMR results with "Data error" Warnings are the same as the CO2 HMR results with "Data error" Warnings
+
+
+
+###############################################################################################################
+#                           
+#                   Check N2O HMR results with "Standard error could not be computed" Warning and add comments 
+#
+###############################################################################################################
+
+Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Warning == "Standard error could not be computed" , ]
+
+Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Warning == "Standard error could not be computed" ,"Series"]
+
+# [1] "2021-06-29_2_Clover_C"
+
+### check which series has already inspected when doing CO2 HRM  
+
+c("2021-06-29_2_Clover_C") %in% 
+  
+  Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Warning == "Standard error could not be computed" , "Series" ]
+
+
+### "2021-06-29_2_Clover_C" is not in CO2 HRM
+
+Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-06-29_2_Clover_C", c("Sampling.Time.min" , "N2O.mg.m3" ) ]
+
+plot(N2O.mg.m3 ~ Sampling.Time.min , 
+     
+     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-06-29_2_Clover_C" , 
+                                
+                                c("Sampling.Time.min" , "N2O.mg.m3" ) ], main = "2021-06-29_2_Clover_C" )
+
+plot(CO2.mg.m3 ~ Sampling.Time.min , 
+     
+     data = Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-06-29_2_Clover_C" , 
+                                
+                                c("Sampling.Time.min" , "CO2.mg.m3" ) ], main = "2021-06-29_2_Clover_C" )
+
+##### Data point T45 in this series is clearly wrong. use linear without T 45
+
 
 #k = Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Warning == "Data error", "Series"][1]
 
