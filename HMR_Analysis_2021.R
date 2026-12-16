@@ -710,17 +710,17 @@ Sigma02.all.N2O <- (((Sigma02.n.2021.N2O - 1) * Sigma02.2021.N2O) + ( (Sigma02.n
 #
 ###############################################################################################################
 
-Pfvar.2021 <- data.frame(CO2 = Sigma02.all.CO2 , N2O = Sigma02.all.N2O ) ;
-
-Working.Date <- format(Sys.time() , "%Y_%m_%d_%H_%M_%S") ;
-
-write.csv(x = Pfvar.2021, file = paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",
-
-"Current_Projects\\CCC Based Experiments\\StrategicTillage_NitrogenLosses_OrganicCoverCrops\\" ,
-
-"DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\Pfvar.2021","_",
-
-Working.Date , ".csv") , row.names = F ) ;
+# Pfvar.2021 <- data.frame(CO2 = Sigma02.all.CO2 , N2O = Sigma02.all.N2O ) ;
+# 
+# Working.Date <- format(Sys.time() , "%Y_%m_%d_%H_%M_%S") ;
+# 
+# write.csv(x = Pfvar.2021, file = paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",
+# 
+# "Current_Projects\\CCC Based Experiments\\StrategicTillage_NitrogenLosses_OrganicCoverCrops\\" ,
+# 
+# "DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\Pfvar.2021","_",
+# 
+# Working.Date , ".csv") , row.names = F ) ;
 
 
 
@@ -838,11 +838,15 @@ Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-06-01_1_3Spp_B" , c("Sam
 
 plot(CO2.mg.m3 ~ Sampling.Time.min ,
      
-     data = Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-06-01_1_3Spp_B" , c("Sampling.Time.min" , "CO2.mg.m3" ) ])
+     data = Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-06-01_1_3Spp_B" , c("Sampling.Time.min" , "CO2.mg.m3" ) ],
+     
+     main = "2021-06-01_1_3Spp_B")
 
 plot(N2O.mg.m3 ~ Sampling.Time.min ,
      
-     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-06-01_1_3Spp_B" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
+     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-06-01_1_3Spp_B" , c("Sampling.Time.min" , "N2O.mg.m3" ) ],
+     
+     main = "2021-06-01_1_3Spp_B")
 
 #### Add coment to the flux data #
 
@@ -860,11 +864,13 @@ plot(CO2.mg.m3 ~ Sampling.Time.min ,
      
      data = Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-07-02_2_3Spp_A" , 
                                 
-                                c("Sampling.Time.min" , "CO2.mg.m3" ) ] )
+                                c("Sampling.Time.min" , "CO2.mg.m3" ) ] , main = "2021-07-02_2_3Spp_A" )
 
 plot(N2O.mg.m3 ~ Sampling.Time.min ,
      
-     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-02_2_3Spp_A" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
+     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-02_2_3Spp_A" , 
+                                
+                                c("Sampling.Time.min" , "N2O.mg.m3" ) ] , main = "2021-07-02_2_3Spp_A" )
 
 
 
@@ -881,11 +887,13 @@ plot(CO2.mg.m3 ~ Sampling.Time.min ,
      
      data = Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-07-02_2_3Spp_B" , 
                                 
-                                c("Sampling.Time.min" , "CO2.mg.m3" ) ] )
+                                c("Sampling.Time.min" , "CO2.mg.m3" ) ] , main = "2021-07-02_2_3Spp_B" )
 
 plot(N2O.mg.m3 ~ Sampling.Time.min ,
      
-     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-02_2_3Spp_B" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
+     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-02_2_3Spp_B" , 
+                                
+                                c("Sampling.Time.min" , "N2O.mg.m3" ) ] , main = "2021-07-02_2_3Spp_B" )
 
 Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_3Spp_B" , c("Coment.FM.CO2" ) ] <- "Bad Data" ;
 
@@ -901,11 +909,13 @@ plot(CO2.mg.m3 ~ Sampling.Time.min ,
      
      data = Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-07-02_2_3Spp_C" , 
                                 
-                                c("Sampling.Time.min" , "CO2.mg.m3" ) ] )
+                                c("Sampling.Time.min" , "CO2.mg.m3" ) ] , main = "2021-07-02_2_3Spp_C" )
 
 plot(N2O.mg.m3 ~ Sampling.Time.min ,
      
-     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-02_2_3Spp_C" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
+     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-02_2_3Spp_C" , 
+                                
+                                c("Sampling.Time.min" , "N2O.mg.m3" ) ], main = "2021-07-02_2_3Spp_C" )
 
 
 Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_3Spp_C" , c("Coment.FM.CO2" ) ] <- "Data OK Use linear" ;
@@ -920,11 +930,13 @@ plot(CO2.mg.m3 ~ Sampling.Time.min ,
      
      data = Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-07-02_2_Clover_A" , 
                                 
-                                c("Sampling.Time.min" , "CO2.mg.m3" ) ] )
+                                c("Sampling.Time.min" , "CO2.mg.m3" ) ] , main = "2021-07-02_2_Clover_A" )
 
 plot(N2O.mg.m3 ~ Sampling.Time.min ,
      
-     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-02_2_Clover_A" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
+     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-02_2_Clover_A" , 
+                                
+                                c("Sampling.Time.min" , "N2O.mg.m3" ) ] , main = "2021-07-02_2_Clover_A" )
 
 
 Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_Clover_A" , c("Coment.FM.CO2" ) ] <- "Data OK Use linear" ;
@@ -940,11 +952,13 @@ plot(CO2.mg.m3 ~ Sampling.Time.min ,
      
      data = Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-07-02_2_Clover_B" , 
                                 
-                                c("Sampling.Time.min" , "CO2.mg.m3" ) ] )
+                                c("Sampling.Time.min" , "CO2.mg.m3" ) ] , main = "2021-07-02_2_Clover_B" )
 
 plot(N2O.mg.m3 ~ Sampling.Time.min ,
      
-     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-02_2_Clover_B" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
+     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-02_2_Clover_B" , 
+                                
+                                c("Sampling.Time.min" , "N2O.mg.m3" ) ], main = "2021-07-02_2_Clover_B" )
 
 
 Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_Clover_B" , c("Coment.FM.CO2" ) ] <- "Data OK Use linear" ;
@@ -958,11 +972,13 @@ plot(CO2.mg.m3 ~ Sampling.Time.min ,
      
      data = Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-07-02_2_Clover_C" , 
                                 
-                                c("Sampling.Time.min" , "CO2.mg.m3" ) ] )
+                                c("Sampling.Time.min" , "CO2.mg.m3" ) ] , main = "2021-07-02_2_Clover_C" )
 
 plot(N2O.mg.m3 ~ Sampling.Time.min ,
      
-     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-02_2_Clover_C" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
+     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-02_2_Clover_C" , 
+                                
+                                c("Sampling.Time.min" , "N2O.mg.m3" ) ], main = "2021-07-02_2_Clover_C" )
 
 
 Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_Clover_C" , c("Coment.FM.CO2" ) ] <- "Data OK Use linear" ;
@@ -976,11 +992,13 @@ plot(CO2.mg.m3 ~ Sampling.Time.min ,
      
      data = Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-07-02_2_Clover_D" , 
                                 
-                                c("Sampling.Time.min" , "CO2.mg.m3" ) ] )
+                                c("Sampling.Time.min" , "CO2.mg.m3" ) ] , main = "2021-07-02_2_Clover_D" )
 
 plot(N2O.mg.m3 ~ Sampling.Time.min ,
      
-     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-02_2_Clover_D" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
+     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-02_2_Clover_D" , 
+                                
+                                c("Sampling.Time.min" , "N2O.mg.m3" ) ], main = "2021-07-02_2_Clover_D" )
 
 
 Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_Clover_D" , c("Coment.FM.CO2" ) ] <- "Bad Data" ;
@@ -994,11 +1012,13 @@ plot(CO2.mg.m3 ~ Sampling.Time.min ,
      
      data = Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-07-02_2_Trit_A" , 
                                 
-                                c("Sampling.Time.min" , "CO2.mg.m3" ) ] )
+                                c("Sampling.Time.min" , "CO2.mg.m3" ) ] , main = "2021-07-02_2_Trit_A" )
 
 plot(N2O.mg.m3 ~ Sampling.Time.min ,
      
-     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-02_2_Trit_A" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
+     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-02_2_Trit_A" ,
+                                
+                                c("Sampling.Time.min" , "N2O.mg.m3" ) ], main = "2021-07-02_2_Trit_A" )
 
 
 Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_Trit_A" , c("Coment.FM.CO2" ) ] <- "Data OK Use linear" ;
@@ -1012,11 +1032,13 @@ plot(CO2.mg.m3 ~ Sampling.Time.min ,
      
      data = Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-07-02_2_Trit_B" , 
                                 
-                                c("Sampling.Time.min" , "CO2.mg.m3" ) ] )
+                                c("Sampling.Time.min" , "CO2.mg.m3" ) ] , main = "2021-07-02_2_Trit_B" )
 
 plot(N2O.mg.m3 ~ Sampling.Time.min ,
      
-     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-02_2_Trit_B" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
+     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-02_2_Trit_B" , 
+                                
+                                c("Sampling.Time.min" , "N2O.mg.m3" ) ], main = "2021-07-02_2_Trit_B" )
 
 
 Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_Trit_B" , c("Coment.FM.CO2" ) ] <- "Data OK Use linear" ;
@@ -1031,12 +1053,13 @@ plot(CO2.mg.m3 ~ Sampling.Time.min ,
      
      data = Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-07-02_2_Trit_C" , 
                                 
-                                c("Sampling.Time.min" , "CO2.mg.m3" ) ] )
+                                c("Sampling.Time.min" , "CO2.mg.m3" ) ] , main = "2021-07-02_2_Trit_C" )
 
 plot(N2O.mg.m3 ~ Sampling.Time.min ,
      
-     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-02_2_Trit_C" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
-
+     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-07-02_2_Trit_C" , 
+                                
+                                c("Sampling.Time.min" , "N2O.mg.m3" ) ], main = "2021-07-02_2_Trit_C" )
 
 Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_2_Trit_C" , c("Coment.FM.CO2" ) ] <- "Data OK Use linear" ;
 
@@ -1441,7 +1464,7 @@ for (m in HRM.Results.2021.CO2.Manual) {
   
   Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == m , "Manual.LR.f0"] <-
     
-    coefficients(Manual.LR.f0)[2]) ;
+    coefficients(Manual.LR.f0)[2] ;
 
 
 
@@ -1526,7 +1549,7 @@ unique(Gas.HRM.Results.2021.N2O$Warning)
 Gas.HRM.Results.2021.N2O$Coment.FM.N2O <- "None" ;
 
 
-Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Warning == "Data error"]
+Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Warning == "Data error" , ]
 
 # [1] "2021-06-01_1_3Spp_B"   "2021-07-02_2_3Spp_A"   "2021-07-02_2_3Spp_B"   "2021-07-02_2_3Spp_C"  
 # [5] "2021-07-02_2_Clover_A" "2021-07-02_2_Clover_B" "2021-07-02_2_Clover_C" "2021-07-02_2_Clover_D"
@@ -1656,6 +1679,8 @@ Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Series == "2021-06-29_2_Clover
   coefficients(Manual.LR.f0)[2] ;
 
 Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Series == "2021-06-29_2_Clover_C", "Coment.FM.N2O"]
+
+rm(Series.2021_06_29_2_Clover_C)
     
    
 ###############################################################################################################
@@ -1835,6 +1860,8 @@ for (m in Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$LR.Warning == "C0<=0
   
 }
 
+rm(m)
+
 ### No issues with the Check N2O HMR results with LR.Warning "Data error" ####
 
 
@@ -1904,16 +1931,93 @@ Gas.HRM.Results.2021.N2O$Manual.LR.f0
 
 
 
-
-
 ###############################################################################################################
 #
-#                   Complete the database for analysis
+#                   Put together the database for analysis 
 #    
 ###############################################################################################################
 
-str(Gas.HRM.Results.2021.)
+str(Gas.HRM.Results.2021.CO2)
 
 
+which(is.na(Gas.HRM.Results.2021.CO2$LR.f0))
+
+Gas.HRM.Results.2021.CO2[which(is.na(Gas.HRM.Results.2021.CO2$LR.f0)) , ]
+
+Gas.HRM.Results.2021.CO2[which(is.na(Gas.HRM.Results.2021.CO2$LR.f0)) , "Series"]
+
+
+
+plot(Gas.HRM.Results.2021.CO2$LR.f0, col = "blue")
+
+max(Gas.HRM.Results.2021.CO2$LR.f0 , na.rm = T)
+
+which(Gas.HRM.Results.2021.CO2$LR.f0 == max(Gas.HRM.Results.2021.CO2$LR.f0 , na.rm = T))
+
+# [1] 324
+
+
+Gas.HRM.Results.2021.CO2[324 , ]
+
+Gas.HRM.Results.2021.N2O[324 , ]
+
+h = "2021-07-02_4_Clover_D" 
+
+Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == h , c("Series" , "Sampling.Time.min" , "N2O.mg.m3" ) ]
+
+Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == h , c("Series" , "Sampling.Time.min" , "CO2.mg.m3" ) ]
+
+plot(N2O.mg.m3 ~ Sampling.Time.min,
+     
+     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == h , c("Sampling.Time.min" , "N2O.mg.m3" ) ],
+     
+     main = h)
+
+Manual.LR.f0.N2O <- lm(N2O.mg.m3 ~ Sampling.Time.min, 
+                   
+                   data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == h , c("Sampling.Time.min" , "N2O.mg.m3" ) ],) ;
+
+Manual.LR.f0.N2O
+
+
+
+abline(coef = coefficients(Manual.LR.f0.N2O))
+
+text.y <- mean(Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == h,"N2O.mg.m3" ]) ;
+
+text( x = 15 , y = text.y,  labels = paste(signif(coefficients(Manual.LR.f0.N2O)[1],4), 
+                                           
+                                           signif(coefficients(Manual.LR.f0.N2O)[2],4), sep = " + "  ))
+
+
+plot(CO2.mg.m3 ~ Sampling.Time.min,
+     
+     data = Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == h , c("Sampling.Time.min" , "CO2.mg.m3" ) ],
+     
+     main = h)
+
+Manual.LR.f0.CO2 <- lm(CO2.mg.m3 ~ Sampling.Time.min, 
+                   
+                   data = Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == h , c("Sampling.Time.min" , "CO2.mg.m3" ) ]) ;
+
+Chamber.Dimensions
+
+coefficients(Manual.LR.f0.CO2 )[2] * (Chamber.Dimensions[Chamber.Dimensions == "Volume" , "VALUE.m"] /
+                                        
+                                        Chamber.Dimensions[Chamber.Dimensions == "Surface.Area" , "VALUE.m"])
+
+abline(coef = coefficients(Manual.LR.f0.CO2 ))
+
+text.y <- mean(Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == h,"CO2.mg.m3" ]) ;
+
+text( x = 15 , y = text.y,  labels = paste(signif(coefficients(Manual.LR.f0.CO2 )[1],4), 
+                                           
+                                           signif(coefficients(Manual.LR.f0.CO2 )[2],4), sep = " + "  ))
+
+
+
+merge()
+
+HRM.Results.2021 <-
 
 
