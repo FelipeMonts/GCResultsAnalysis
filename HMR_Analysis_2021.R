@@ -68,22 +68,6 @@ setwd("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\Current_P
 
 getwd()
 
-###############################################################################################################
-#                           Select the N2O Sampling year
-###############################################################################################################
-
-# Year = 2021
-
-# Year = 2022
-
-####### GAS  HMR analysis ############
-
-# Gas = "CO2"
-# 
-# Gas = "N2O"
-# 
-# Gas = "CH4"
-
 
 ###############################################################################################################
 #                           load the working data from GCAnalysis 
@@ -785,16 +769,26 @@ str(read.csv(file = "Gas_Series_2021_CO2_2026_12_11_20_05_22.csv", header = T, s
 
 browser()
 
-Gas.HRM.Results.2021.CO2 <- HMR(filename = "Gas_Series_2021_CO2_2026_12_11_20_05_22.csv", dec = "." , sep = ",", SatPct = NA,
-                                
-                                SatTimeMin = NA, pfvar = Sigma02.all.CO2, pfalpha = 0.05,  LR.always = T , FollowHMR = T,
-                                
-                                IfNoValidHMR = 'LR', IfNoFlux = 'No flux',  IfNoSignal = 'No flux') ;
+# Gas.HRM.Results.2021.CO2 <- HMR(filename = "Gas_Series_2021_CO2_2026_12_11_20_05_22.csv", dec = "." , sep = ",", SatPct = NA,
+# 
+#                                 SatTimeMin = NA, pfvar = Sigma02.all.CO2, pfalpha = 0.05,  LR.always = T , FollowHMR = T,
+# 
+#                                 IfNoValidHMR = 'LR', IfNoFlux = 'No flux',  IfNoSignal = 'No flux') ;
+# 
+# # Results are written in the csv file named HRM - "Series data file name"
+
+read.table(file = "HMR - Gas_Series_2021_CO2_2026_12_11_20_05_22.csv", header = T, sep = ",")
+
+
+str(read.csv(file = "HMR - Gas_Series_2021_CO2_2026_12_11_20_05_22.csv", header = T, sep = ","))
+
+
+Gas.HRM.Results.2021.CO2 <- read.table(file = "HMR - Gas_Series_2021_CO2_2026_12_11_20_05_22.csv", header = T, sep = ",") ;
 
 str(Gas.HRM.Results.2021.CO2)
 
-
 plot(Gas.HRM.Results.2021.CO2$LR.f0)
+
 
 ###############################################################################################################
 #                           
@@ -852,7 +846,7 @@ plot(N2O.mg.m3 ~ Sampling.Time.min ,
 
 #### Add coment to the flux data #
 
-Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-06-01_1_3Spp_B" , c("Coment.FM.CO2" ) ] <- "Only two data points in this series" ;
+Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-06-01_1_3Spp_B" , c("Coment.FM.CO2" ) ] <- "Bad Data" ;
 
 Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-06-01_1_3Spp_B" , ]
 
@@ -1338,6 +1332,64 @@ browser()
 
 
 
+###############################################################################################################
+#                           
+#                                 Complete CO2 HMR Results 
+#
+###############################################################################################################
+
+str(Gas.HRM.Results.2021.CO2)
+
+Gas.HRM.Results.2021.CO2$Coment.FM.CO2
+
+which(!Gas.HRM.Results.2021.CO2$Coment.FM.CO2 == "None")
+
+Gas.HRM.Results.2021.CO2[which(!Gas.HRM.Results.2021.CO2$Coment.FM.CO2 == "None") , ]
+
+Gas.HRM.Results.2021.CO2[which(!Gas.HRM.Results.2021.CO2$Coment.FM.CO2 == "None") , c("Series" , "Warning" ,"Coment.FM.CO2") ]
+
+# Series                                 Warning                       Coment.FM.CO2
+# 9     2021-05-28_1_Trit_B    Standard error could not be computed                  Data OK Use linear
+# 22    2021-06-01_1_3Spp_B                              Data error Only two data points in this series
+# 44  2021-06-01_3_Clover_A    Standard error could not be computed                  Data OK Use linear
+# 180   2021-06-21_1_3Spp_B    Standard error could not be computed                  Data OK Use linear
+# 234   2021-06-23_2_Trit_A    Standard error could not be computed                            Bad Data
+# 305   2021-07-02_2_3Spp_A                              Data error           Data Point at T 15 is off
+# 306   2021-07-02_2_3Spp_B                              Data error                            Bad Data
+# 307   2021-07-02_2_3Spp_C                              Data error                  Data OK Use linear
+# 308 2021-07-02_2_Clover_A                              Data error                  Data OK Use linear
+# 309 2021-07-02_2_Clover_B                              Data error                  Data OK Use linear
+# 310 2021-07-02_2_Clover_C                              Data error                  Data OK Use linear
+# 311 2021-07-02_2_Clover_D                              Data error                            Bad Data
+# 312   2021-07-02_2_Trit_A                              Data error                  Data OK Use linear
+# 313   2021-07-02_2_Trit_B                              Data error                  Data OK Use linear
+# 314   2021-07-02_2_Trit_C                              Data error                  Data OK Use linear
+# 322   2021-07-02_3_Trit_B No residual degrees of freedom with n=3                            Bad Data
+# 334   2021-07-07_3_3Spp_A    Standard error could not be computed                            Bad Data
+# 419 2021-07-20_3_Clover_C    Standard error could not be computed                  Data OK Use linear
+# 490   2021-08-05_2_Trit_A    Standard error could not be computed                  Data OK Use linear
+# 571   2021-08-19_2_Trit_B    Standard error could not be computed                  Data OK Use linear
+# 664   2021-09-17_4_3Spp_B                                    None                  Data OK Use linear
+
+# browser
+# #### Series to be removed for "Bad Data"
+# 
+# # # Gas.HRM.Results.2021.CO2.R1 <- Gas.HRM.Results.2021.CO2[!Gas.HRM.Results.2021.CO2$Coment.FM.CO2 == "Bad Data"
+# # # 
+# #                                                           "Bad Data", ] ;
+#                                                           
+# # Gas.HRM.Results.2021.CO2 <- Gas.HRM.Results.2021.CO2.R1 ; 
+# # 
+# # rm(Gas.HRM.Results.2021.CO2.R1 )
+# # 
+# #### check ###
+# 
+# Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$
+#                            
+#                            "Bad Data", "Series"]
+
+#### Series that need to be calculated manually ####                                                     
+
 
 
 ###############################################################################################################
@@ -1357,11 +1409,17 @@ str(read.csv(file = "Gas_Series_2021_N2O_2026_12_11_20_05_22.csv", header = T, s
 # initilalize and open a X11() graphical device
 
 
-Gas.HRM.Results.2021.N2O <- HMR(filename = "Gas_Series_2021_N2O_2026_12_11_20_05_22.csv", dec = "." , sep = ",", SatPct = NA,
-                                
-                                SatTimeMin = NA, pfvar = Sigma02.all.N2O, pfalpha = 0.05,  LR.always = T , FollowHMR = T,
-                                
-                                IfNoValidHMR = 'LR', IfNoFlux = 'No flux',  IfNoSignal = 'No flux') ;
+# Gas.HRM.Results.2021.N2O <- HMR(filename = "Gas_Series_2021_N2O_2026_12_11_20_05_22.csv", dec = "." , sep = ",", SatPct = NA,
+# 
+#                                 SatTimeMin = NA, pfvar = Sigma02.all.N2O, pfalpha = 0.05,  LR.always = T , FollowHMR = T,
+# 
+#                                 IfNoValidHMR = 'LR', IfNoFlux = 'No flux',  IfNoSignal = 'No flux') ;
+
+# Results are written in the csv file named HRM - "Series data file name"
+
+read.table(file = "HMR - Gas_Series_2021_N2O_2026_12_11_20_05_22.csv", header = T, sep = ",")
+
+Gas.HRM.Results.2021.N2O <- read.table(file = "HMR - Gas_Series_2021_N2O_2026_12_11_20_05_22.csv", header = T, sep = ",")
 
 str(Gas.HRM.Results.2021.N2O)
 
@@ -1560,7 +1618,7 @@ for (k in Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Prefilter == "Noise"
                                   
                                   c("Sampling.Time.min" , "CO2.mg.m3" ) ] , main = k)
   
-  browser()
+#  browser()
   
 }
 
@@ -1595,7 +1653,7 @@ for (l in c("2021-06-04_1_Trit_A" , "2021-06-21_3_Trit_B" , "2021-06-23_3_Clover
                                   c("Sampling.Time.min" , "N2O.mg.m3" ) ], main = l )
   
   
-  browser()
+#  browser()
 
 }
  rm(l)
@@ -1653,52 +1711,17 @@ for (m in Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$LR.Warning == "C0<=0
   
 }
 
-### No issues with the Check N2O HMR results with LR.Warning "Data error"
-
+### No issues with the Check N2O HMR results with LR.Warning "Data error" ####
 
 
 ###############################################################################################################
 #
-#                   Add the fluxes to complete the database for analysis
+#                   Complete the database for analysis
 #    
 ###############################################################################################################
-str(GC.Data.NoSTD)
 
-str(Gas.HRM.Results)
-
-GC.Data.NoSTD$Series
-
-Flux.Data <- merge(GC.Data.NoSTD, Gas.HRM.Results, by = "Series") ;
-
-str(Flux.Data)
-
-######## Test for the merge operation ######
-
-str(Flux.Data[Flux.Data$Warning== "Data error" ,])
-
-Flux.Data[Flux.Data$Warning == "Data error" , c("Series")]
-
-str(Gas.HRM.Results)
-
-unique(Flux.Data[Flux.Data$Warning == "Data error" , c("Series")])
-
-unique(Flux.Data[!Flux.Data$Warning == "Data error" , c("Series")])
-
-Gas.HRM.Results[Gas.HRM.Results$Warning == "Data error" , c("Series")]
-
-unique(Gas.HRM.Results[Gas.HRM.Results$Warning == "Data error" , c("Series")])
-
-unique(Gas.HRM.Results[!Gas.HRM.Results$Warning == "Data error" , c("Series")])
-
-Flux.Data[Flux.Data$Series == "20220901_3_Trit_C" , c("f0")]
-
-Gas.HRM.Results[Gas.HRM.Results$Series ==  "20220901_3_Trit_C" , c("f0")]
+str(Gas.HRM.Results.2021.)
 
 
-Gas.HRM.Results[is.na(Gas.HRM.Results$Series),]
 
-Flux.Data[is.na(Flux.Data$Series),]
-
-
-save.image(file = paste0(Gas,"_HMR_Analysis_" , Year, ".RData"))
 
