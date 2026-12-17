@@ -1270,7 +1270,9 @@ for (i in n3)  {
 }
 rm(i)
 
-##### Series with bad data #####
+
+
+##### Series with bad data: only "2021-07-02_3_Trit_B"  #####
 
 Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-07-02_3_Trit_B" , c("Coment.FM.CO2" ) ] <- "Bad Data" ;
 
@@ -1314,6 +1316,7 @@ for (j in Noise)  {
 }
 
 rm(j)
+
 ##### Data with noise prefilter has no flux or bad data ####
 
 
@@ -1437,7 +1440,7 @@ Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Coment.FM.CO2 == "Data OK Use 
 HRM.Results.2021.CO2.Manual <- Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Coment.FM.CO2 ==
                                                           
                                                           "Data OK Use linear" , "Series" ] ;
-#m = HRM.Results.2021.CO2.Manual[1]
+# m = HRM.Results.2021.CO2.Manual[1]
 
 for (m in HRM.Results.2021.CO2.Manual) {
   
@@ -1449,26 +1452,36 @@ for (m in HRM.Results.2021.CO2.Manual) {
        
        main = m)
   
-  Manual.LR.f0 <- lm(CO2.mg.m3 ~ Sampling.Time.min, 
+  Manual.LR <- lm(CO2.mg.m3 ~ Sampling.Time.min, 
      
      data = Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == m , c("Sampling.Time.min" , "CO2.mg.m3" ) ]) ;
   
-  abline(coef = coefficients(Manual.LR.f0 ))
+  abline(coef = coefficients(Manual.LR ))
   
   text.y <- mean(Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == m,"CO2.mg.m3" ]) ;
   
-  text( x = 15 , y = text.y,  labels = paste(round(coefficients(Manual.LR.f0 )[1]) , 
+  text( x = 15 , y = text.y,  labels = paste0(round(coefficients(Manual.LR )[1]) , " + " , 
                                                
-                                               round(coefficients(Manual.LR.f0 )[2]), sep = " + "  ))
+                                               round(coefficients(Manual.LR )[2]), " => ", 
+                                              
+                                               signif(coefficients(Manual.LR )[2] * 
+                                                      
+                                                      (Chamber.Dimensions[Chamber.Dimensions$DIMENSION == "Volume" , "VALUE.m"] / 
+                                                       
+                                                       Chamber.Dimensions[Chamber.Dimensions$DIMENSION == "Surface.Area" , "VALUE.m"]),4)))
+                                              
+                                            
   
-  
-  Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == m , "Manual.LR.f0"] <-
+  Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == m , "Manual.LR.f0"] <- 
     
-    coefficients(Manual.LR.f0)[2] ;
+    coefficients(Manual.LR )[2] * (Chamber.Dimensions[Chamber.Dimensions$DIMENSION == "Volume" , "VALUE.m"] / 
+                                     
+                                     Chamber.Dimensions[Chamber.Dimensions$DIMENSION == "Surface.Area" , "VALUE.m"])
+  
+    
+    
 
-
-
- rm(Manual.LR.f0 , text.y )
+ rm(Manual.LR , text.y )
 
 }
 
@@ -1661,26 +1674,37 @@ plot(N2O.mg.m3 ~ Sampling.Time.min,
      
      main = "2021-06-29_2_Clover_C")
 
-Manual.LR.f0 <- lm(N2O.mg.m3 ~ Sampling.Time.min, 
+Manual.LR <- lm(N2O.mg.m3 ~ Sampling.Time.min, 
                    
                    data = Series.2021_06_29_2_Clover_C) ;
 
-abline(coef = coefficients(Manual.LR.f0 ))
+abline(coef = coefficients(Manual.LR ))
 
 text.y <- mean(Series.2021_06_29_2_Clover_C$N2O.mg.m3) ;
 
-text( x = 5 , y = text.y ,  labels = paste(signif(coefficients(Manual.LR.f0 )[1],4) , 
-                                           
-                                           signif(coefficients(Manual.LR.f0 )[2],4), sep = " + " ) )
+text( x = 5 , y = text.y , labels = paste0(signif(coefficients(Manual.LR )[1],4) , " + " , 
+                                                     
+                                                     signif(coefficients(Manual.LR )[2],4), " => ", 
+                                                     
+                                                     signif(coefficients(Manual.LR )[2] * 
+                                                              
+                                                              (Chamber.Dimensions[Chamber.Dimensions$DIMENSION == "Volume" , "VALUE.m"] / 
+                                                                 
+                                                                 Chamber.Dimensions[Chamber.Dimensions$DIMENSION == "Surface.Area" , "VALUE.m"]),4)))
 
 
-Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Series == "2021-06-29_2_Clover_C", "Manual.LR.f0"] <-
+Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Series == "2021-06-29_2_Clover_C", "Manual.LR.f0"] <- 
   
-  coefficients(Manual.LR.f0)[2] ;
+  coefficients(Manual.LR )[2] * (Chamber.Dimensions[Chamber.Dimensions$DIMENSION == "Volume" , "VALUE.m"] / 
+                                   
+                                   Chamber.Dimensions[Chamber.Dimensions$DIMENSION == "Surface.Area" , "VALUE.m"]) ;
+  
+  
+  
 
 Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Series == "2021-06-29_2_Clover_C", "Coment.FM.N2O"]
 
-rm(Series.2021_06_29_2_Clover_C)
+rm(Series.2021_06_29_2_Clover_C, Manual.LR)
     
    
 ###############################################################################################################
@@ -1856,7 +1880,7 @@ for (m in Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$LR.Warning == "C0<=0
                                   
                                   c("Sampling.Time.min" , "N2O.mg.m3" ) ], main = m )
   
-  browser()
+#  browser()
   
 }
 
@@ -1890,7 +1914,7 @@ Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Coment.FM.N2O == "Data OK Use 
 HRM.Results.2021.N2O.Manual <- Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Coment.FM.N2O ==
                                                           
                                                           "Data OK Use linear" , "Series" ] ;
-# n = HRM.Results.2021.N2O.Manual[1]
+n = HRM.Results.2021.N2O.Manual[1]
 
 for (n in HRM.Results.2021.N2O.Manual) {
   
@@ -1900,28 +1924,38 @@ for (n in HRM.Results.2021.N2O.Manual) {
        
        data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == n , c("Sampling.Time.min" , "N2O.mg.m3" ) ],
        
-       main = m)
+       main = n)
   
-  Manual.LR.f0 <- lm(N2O.mg.m3 ~ Sampling.Time.min, 
+  Manual.LR <- lm(N2O.mg.m3 ~ Sampling.Time.min, 
                      
                      data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == n , c("Sampling.Time.min" , "N2O.mg.m3" ) ]) ;
   
-  abline(coef = coefficients(Manual.LR.f0 ))
+  abline(coef = coefficients(Manual.LR ))
   
   text.y <- mean(Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == n,"N2O.mg.m3" ]) ;
   
-  text( x = 15 , y = text.y,  labels = paste(signif(coefficients(Manual.LR.f0 )[1],4), 
-                                             
-                                             signif(coefficients(Manual.LR.f0 )[2],4), sep = " + "  ))
+  text( x = 15 , y = text.y,  labels = paste0(signif(coefficients(Manual.LR )[1] ,4) , " + " , 
+                                              
+                                              signif(coefficients(Manual.LR )[2] ,4), " => ", 
+                                              
+                                              signif(coefficients(Manual.LR )[2] * 
+                                                       
+                                                       (Chamber.Dimensions[Chamber.Dimensions$DIMENSION == "Volume" , "VALUE.m"] / 
+                                                          
+                                                          Chamber.Dimensions[Chamber.Dimensions$DIMENSION == "Surface.Area" , "VALUE.m"]),4)))
   
   
-  Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Series == n , "Manual.LR.f0"] <-
+  Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Series == n , "Manual.LR.f0"] <- coefficients(Manual.LR )[2] * 
     
-    coefficients(Manual.LR.f0)[2] ;
+    (Chamber.Dimensions[Chamber.Dimensions$DIMENSION == "Volume" , "VALUE.m"] / 
+       
+       Chamber.Dimensions[Chamber.Dimensions$DIMENSION == "Surface.Area" , "VALUE.m"]) ;
+    
+    
 
 
 
-rm(Manual.LR.f0 , text.y )
+rm(Manual.LR , text.y )
 
 }
 
@@ -1944,80 +1978,25 @@ which(is.na(Gas.HRM.Results.2021.CO2$LR.f0))
 
 Gas.HRM.Results.2021.CO2[which(is.na(Gas.HRM.Results.2021.CO2$LR.f0)) , ]
 
-Gas.HRM.Results.2021.CO2[which(is.na(Gas.HRM.Results.2021.CO2$LR.f0)) , "Series"]
+Gas.HRM.Results.2021.CO2[which(!is.na(Gas.HRM.Results.2021.CO2$Manual.LR.f0)) , ]
 
-
+str(Gas.HRM.Results.2021.N2O)
 
 plot(Gas.HRM.Results.2021.CO2$LR.f0, col = "blue")
 
-max(Gas.HRM.Results.2021.CO2$LR.f0 , na.rm = T)
+points(Gas.HRM.Results.2021.CO2$Manual.LR.f0, col = "red")
 
-which(Gas.HRM.Results.2021.CO2$LR.f0 == max(Gas.HRM.Results.2021.CO2$LR.f0 , na.rm = T))
+which(is.na(Gas.HRM.Results.2021.N2O$LR.f0))
 
-# [1] 324
+Gas.HRM.Results.2021.N2O[which(is.na(Gas.HRM.Results.2021.N2O$LR.f0)) , ]
 
+Gas.HRM.Results.2021.N2O[which(!is.na(Gas.HRM.Results.2021.N2O$Manual.LR.f0)) , ]
 
-Gas.HRM.Results.2021.CO2[324 , ]
+plot(Gas.HRM.Results.2021.N2O$LR.f0, col = "blue")
 
-Gas.HRM.Results.2021.N2O[324 , ]
-
-h = "2021-07-02_4_Clover_D" 
-
-Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == h , c("Series" , "Sampling.Time.min" , "N2O.mg.m3" ) ]
-
-Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == h , c("Series" , "Sampling.Time.min" , "CO2.mg.m3" ) ]
-
-plot(N2O.mg.m3 ~ Sampling.Time.min,
-     
-     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == h , c("Sampling.Time.min" , "N2O.mg.m3" ) ],
-     
-     main = h)
-
-Manual.LR.f0.N2O <- lm(N2O.mg.m3 ~ Sampling.Time.min, 
-                   
-                   data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == h , c("Sampling.Time.min" , "N2O.mg.m3" ) ],) ;
-
-Manual.LR.f0.N2O
+points(Gas.HRM.Results.2021.N2O$Manual.LR.f0, col = "red")
 
 
 
-abline(coef = coefficients(Manual.LR.f0.N2O))
-
-text.y <- mean(Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == h,"N2O.mg.m3" ]) ;
-
-text( x = 15 , y = text.y,  labels = paste(signif(coefficients(Manual.LR.f0.N2O)[1],4), 
-                                           
-                                           signif(coefficients(Manual.LR.f0.N2O)[2],4), sep = " + "  ))
-
-
-plot(CO2.mg.m3 ~ Sampling.Time.min,
-     
-     data = Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == h , c("Sampling.Time.min" , "CO2.mg.m3" ) ],
-     
-     main = h)
-
-Manual.LR.f0.CO2 <- lm(CO2.mg.m3 ~ Sampling.Time.min, 
-                   
-                   data = Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == h , c("Sampling.Time.min" , "CO2.mg.m3" ) ]) ;
-
-Chamber.Dimensions
-
-coefficients(Manual.LR.f0.CO2 )[2] * (Chamber.Dimensions[Chamber.Dimensions == "Volume" , "VALUE.m"] /
-                                        
-                                        Chamber.Dimensions[Chamber.Dimensions == "Surface.Area" , "VALUE.m"])
-
-abline(coef = coefficients(Manual.LR.f0.CO2 ))
-
-text.y <- mean(Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == h,"CO2.mg.m3" ]) ;
-
-text( x = 15 , y = text.y,  labels = paste(signif(coefficients(Manual.LR.f0.CO2 )[1],4), 
-                                           
-                                           signif(coefficients(Manual.LR.f0.CO2 )[2],4), sep = " + "  ))
-
-
-
-merge()
-
-HRM.Results.2021 <-
 
 
