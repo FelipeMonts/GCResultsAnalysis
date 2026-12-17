@@ -2128,7 +2128,7 @@ anyNA(N2O.Flux.2021$Flux.N2O.mg.min.m2)
 
 
 
-N2O.Flux.2021$Flux.N.kg.day.ha <- N2O.Flux.2021$Flux.N2O.mg.min.m2 * (14.0067 / 44.0128) * 
+N2O.Flux.2021$Flux.N.g.day.ha <- N2O.Flux.2021$Flux.N2O.mg.min.m2 * (14.0067 / 44.0128) * 
   
   (24*60/1) * (10000/1) * (1 / 1000) ;
 
@@ -2142,13 +2142,29 @@ plot(N2O.Flux.2021$Flux.N.g.day.ha)
 #    
 ###############################################################################################################
 
-merge(CO2.Flux.2021[ , c("Series" , "Flux.C.mg.h.m2" , "Flux.C.kg.day.ha" )] , 
+Flux.Data.2021 <- merge(CO2.Flux.2021[ , c("Series" , "Flux.CO2.mg.min.m2" , "Flux.C.kg.day.ha" )] , 
       
-      N2O.Flux.2021[,c("Series" , "Flux.N.mg.h.m2" , "Flux.N.kg.day.ha" )]] , by = "Series")
+      N2O.Flux.2021[,c("Series" , "Flux.N2O.mg.min.m2" , "Flux.N.g.day.ha" )] , by = "Series") ;
 
 
 
+##############################################################################################################
+#                           
+#                                         Write 2021 flux Data 
+#
+###############################################################################################################
 
+
+# 
+# Working.Date <- format(Sys.time() , "%Y_%m_%d_%H_%M_%S") ;
+# 
+# write.csv(x = Flux.Data.2021, file = paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",
+# 
+# "Current_Projects\\CCC Based Experiments\\StrategicTillage_NitrogenLosses_OrganicCoverCrops\\" ,
+# 
+# "DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\Flux_Data_2021","_",
+# 
+# Working.Date , ".csv") , row.names = F ) ;
 
 
 
