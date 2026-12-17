@@ -1967,9 +1967,10 @@ Gas.HRM.Results.2021.N2O$Manual.LR.f0
 
 ###############################################################################################################
 #
-#                   Put together the database for analysis 
+#                                      Check CO2 Flux Data
 #    
 ###############################################################################################################
+
 
 str(Gas.HRM.Results.2021.CO2)
 
@@ -1986,6 +1987,80 @@ plot(Gas.HRM.Results.2021.CO2$LR.f0, col = "blue")
 
 points(Gas.HRM.Results.2021.CO2$Manual.LR.f0, col = "red")
 
+
+####### Select Flux Columns CO2 #######
+
+names(Gas.HRM.Results.2021.CO2)
+
+# [1] "Series"          "f0"              "f0.se"           "f0.p"            "f0.lo95"        
+# [6] "f0.up95"         "Method"          "Warning"         "Prefilter"       "Prefilter.p"    
+# [11] "SatCrit.Warning" "LR.f0"           "LR.f0.se"        "LR.f0.p"         "LR.f0.lo95"     
+# [16] "LR.f0.up95"      "LR.Warning"      "Coment.FM.CO2"   "Manual.LR.f0"  
+
+
+CO2.Flux.2021 <- Gas.HRM.Results.2021.CO2[ , c("Series" , "LR.f0" , "Manual.LR.f0" , "Prefilter" , "Coment.FM.CO2" )] ;
+
+CO2.Flux.2021$Flux.CO2.mg.min.m2 <- CO2.Flux.2021$LR.f0 ;
+
+#### Prefilter noise is 0 flux ####
+
+CO2.Flux.2021[CO2.Flux.2021$Prefilter == "Noise" , "Flux.CO2.mg.min.m2" ] <- 0 ;
+
+#### check data with Comment.FM.CO2 ####
+
+CO2.Flux.2021[!CO2.Flux.2021$Coment.FM.CO2 == "None",]
+
+CO2.Flux.2021[which(is.na(CO2.Flux.2021$LR.f0)),]
+
+CO2.Flux.2021[which(is.na(CO2.Flux.2021$LR.f0)), "Flux.CO2.mg.min.m2" ] <- CO2.Flux.2021[which(is.na(CO2.Flux.2021$LR.f0)), "Manual.LR.f0" ] ;
+
+
+CO2.Flux.2021[CO2.Flux.2021$Coment.FM.CO2 == "Data OK Use linear",]
+
+CO2.Flux.2021[CO2.Flux.2021$Coment.FM.CO2 == "Data OK Use linear" , "Flux.CO2.mg.min.m2"] <- 
+  
+  CO2.Flux.2021[CO2.Flux.2021$Coment.FM.CO2 == "Data OK Use linear","Manual.LR.f0" ] ;
+
+#### Check for NA ####
+
+anyNA(CO2.Flux.2021$Flux.CO2.mg.min.m2)
+
+###############################################################################################################
+# 
+#        Convert to kg CO2-C /ha / d 
+# 
+# mg CO2 / (min*m2)
+# 
+# C/CO2 = (12.0107 / 44.0095)
+# 
+# mi/h = (24*60/1)
+# 
+# m2/ha = (10000/1)
+# 
+# kg/mg = (1 / 10e6)
+# 
+###############################################################################################################
+
+
+CO2.Flux.2021$Flux.C.kg.day.ha <- CO2.Flux.2021$Flux.CO2.mg.min.m2 * (12.0107 / 44.0095) * 
+  
+  (24*60/1) * (10000/1) * (1 / 10e6) ;
+  
+  
+plot(CO2.Flux.2021$Flux.C.kg.day.ha)
+
+
+
+
+###############################################################################################################
+#
+#                                      Check N2O Flux Data
+#    
+###############################################################################################################
+
+
+str(Gas.HRM.Results.2021.N2O)
+
 which(is.na(Gas.HRM.Results.2021.N2O$LR.f0))
 
 Gas.HRM.Results.2021.N2O[which(is.na(Gas.HRM.Results.2021.N2O$LR.f0)) , ]
@@ -1995,6 +2070,95 @@ Gas.HRM.Results.2021.N2O[which(!is.na(Gas.HRM.Results.2021.N2O$Manual.LR.f0)) , 
 plot(Gas.HRM.Results.2021.N2O$LR.f0, col = "blue")
 
 points(Gas.HRM.Results.2021.N2O$Manual.LR.f0, col = "red")
+
+
+####### Selec Flux Columns N2O #######
+
+names(Gas.HRM.Results.2021.N2O)
+
+# [1] "Series"          "f0"              "f0.se"           "f0.p"            "f0.lo95"        
+# [6] "f0.up95"         "Method"          "Warning"         "Prefilter"       "Prefilter.p"    
+# [11] "SatCrit.Warning" "LR.f0"           "LR.f0.se"        "LR.f0.p"         "LR.f0.lo95"     
+# [16] "LR.f0.up95"      "LR.Warning"      "Coment.FM.N2O"   "Manual.LR.f0"   
+
+
+N2O.Flux.2021 <- Gas.HRM.Results.2021.N2O[ , c("Series" , "LR.f0" , "Manual.LR.f0" , "Prefilter" , "Coment.FM.N2O" )] ;
+
+N2O.Flux.2021$Flux.N2O.mg.min.m2 <- N2O.Flux.2021$LR.f0 ;
+
+#### Prefilter noise is 0 flux ####
+
+N2O.Flux.2021[N2O.Flux.2021$Prefilter == "Noise" , "Flux.N2O.mg.min.m2" ] <- 0 ;
+
+#### check data with Comment.FM.N2O ####
+
+N2O.Flux.2021[!N2O.Flux.2021$Coment.FM.N2O == "None",]
+
+N2O.Flux.2021[which(is.na(N2O.Flux.2021$LR.f0)),]
+
+N2O.Flux.2021[which(is.na(N2O.Flux.2021$LR.f0)), "Flux.N2O.mg.min.m2" ] <- N2O.Flux.2021[which(is.na(N2O.Flux.2021$LR.f0)), "Manual.LR.f0" ] ;
+
+
+N2O.Flux.2021[N2O.Flux.2021$Coment.FM.N2O == "Data OK Use linear",]
+
+N2O.Flux.2021[N2O.Flux.2021$Coment.FM.N2O == "Data OK Use linear" , "Flux.N2O.mg.min.m2"] <- 
+  
+  N2O.Flux.2021[N2O.Flux.2021$Coment.FM.N2O == "Data OK Use linear","Manual.LR.f0" ] ;
+
+#### Check for NA ####
+
+anyNA(N2O.Flux.2021$Flux.N2O.mg.min.m2)
+
+
+###############################################################################################################
+# 
+#        Convert to kg N2O-N /ha / d 
+# 
+# mg N2O / (min*m2)
+# 
+# N/N2O = (14.0067 / 44.0128)
+# 
+# mi/h = (24*60/1)
+# 
+# m2/ha = (10000/1)
+# 
+# g/mg = (1 / 1000)
+# 
+###############################################################################################################
+
+
+
+N2O.Flux.2021$Flux.N.kg.day.ha <- N2O.Flux.2021$Flux.N2O.mg.min.m2 * (14.0067 / 44.0128) * 
+  
+  (24*60/1) * (10000/1) * (1 / 1000) ;
+
+plot(N2O.Flux.2021$Flux.N.g.day.ha)
+
+
+
+###############################################################################################################
+#
+#                   Put together the database for analysis 
+#    
+###############################################################################################################
+
+merge(CO2.Flux.2021[ , c("Series" , "Flux.C.mg.h.m2" , "Flux.C.kg.day.ha" )] , 
+      
+      N2O.Flux.2021[,c("Series" , "Flux.N.mg.h.m2" , "Flux.N.kg.day.ha" )]] , by = "Series")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
