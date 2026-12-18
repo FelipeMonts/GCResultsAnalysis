@@ -64,7 +64,11 @@ library(lattice)
 
 # readClipboard() 
 
-setwd("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\Current_Projects\\CCC Based Experiments\\StrategicTillage_NitrogenLosses_OrganicCoverCrops\\DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults")
+setwd(paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",
+
+"Current_Projects\\CCC Based Experiments\\StrategicTillage_NitrogenLosses_OrganicCoverCrops\\",
+
+"DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults"))
 
 getwd()
 
@@ -89,13 +93,15 @@ getwd()
 #                           load the working data from GCANalysis 
 ###############################################################################################################
 
-read.csv(file = "C:\\Users\\frm10\\Results\\HMR.Data.2022_2026_11_26_17_27_06.csv", header = T) ;
+read.csv(file ="HMR.Data.2022_2026_12_11_19_58_22.csv", header = T) ;
 
-HMR.Data.2022 <- read.csv(file = "C:\\Users\\frm10\\Results\\HMR.Data.2022_2026_11_26_17_27_06.csv", header = T) ;
+HMR.Data.2022 <- read.csv(file = "HMR.Data.2022_2026_12_11_19_58_22.csv", header = T) ;
 
 str(HMR.Data.2022)
 
-HMR.Data.2022
+HMR.Data.2022[HMR.Data.2022$Sampling.Date == "2022-07-07" & HMR.Data.2022$BLOCK == 3 &
+                
+                HMR.Data.2022$CoverCrop == "Clover" & HMR.Data.2022$Treatment == "C",]
 
 
 ###############################################################################################################
