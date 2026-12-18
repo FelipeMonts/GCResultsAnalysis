@@ -1080,42 +1080,7 @@ browser()
 # 
 ###################################################
 
-#### Read variance from 2021
-
-readLines(con = "Sigma_2022_2026_12_11_20_09_36.txt" , n = -1) 
-
-strsplit( x = readLines(con = "Sigma_2022_2026_12_11_20_09_36.txt" , n = -1) , split = "," )
-
-strsplit( x = readLines(con = "Sigma_2022_2026_12_11_20_09_36.txt" , n = -1) , split = "," )[[1]][1]
-
-Sigma02.2021.CO2 <- as.double(strsplit( x = readLines(con = "Sigma_2022_2026_12_11_20_09_36.txt" , n = -1) , 
-                                    
-                                    split = "," )[[1]][1]) ;
-
-Sigma02.n.2021.CO2 <- as.integer(strsplit( x = readLines(con = "Sigma_2022_2026_12_11_20_09_36.txt" , n = -1) , 
-                                    
-                                    split = "," )[[1]][2]) ;
-
-Sigma02.2021.N2O <- as.double(strsplit( x = readLines(con = "Sigma_2022_2026_12_11_20_09_36.txt" , n = -1) , 
-                                        
-                                        split = "," )[[1]][3]) ;
-
-Sigma02.n.2021.N2O <- as.integer(strsplit( x = readLines(con = "Sigma_2022_2026_12_11_20_09_36.txt" , n = -1) , 
-                                           
-                                           split = "," )[[1]][4]) ;
-
-
-
-
-Sigma02.all.CO2 <- (((Sigma02.n.2021.CO2 - 1) * Sigma02.2021.CO2) + ( (Sigma02.n.2022.CO2 - 1) * Sigma02.2022.CO2 )) /
-  
-  (Sigma02.n.2021.CO2 + Sigma02.n.2022.CO2 - 2) ;
-
-
-
-Sigma02.all.N2O <- (((Sigma02.n.2021.N2O - 1) * Sigma02.2021.N2O) + ( (Sigma02.n.2022.N2O - 1) * Sigma02.2022.N2O )) /
-  
-  (Sigma02.n.2021.N2O + Sigma02.n.2022.N2O - 2) ;
+#### Read Pfvar from HMR_Analysis_2021.R
 
 
 ###############################################################################################################
@@ -1155,12 +1120,19 @@ Sigma02.all.N2O <- (((Sigma02.n.2021.N2O - 1) * Sigma02.2021.N2O) + ( (Sigma02.n
 
 
 
-
-
 read.table(file = "Gas_Series_2022_CO2_2026_12_11_20_11_11.csv", header = F, sep = ",")
 
 
 str(read.csv(file = "Gas_Series_2022_CO2_2026_12_11_20_11_11.csv", header = T, sep = ","))
+
+read.table(file = "Pfvar_2026_12_17_20_54_35.csv", header = T, sep = ",")
+
+Pfvar <- read.table(file = "Pfvar_2026_12_17_20_54_35.csv", header = T, sep = ",")
+
+Pfvar$CO2
+
+Pfvar$N2O
+
 
 
 # With RStudio, HMR in interactive mode (FollowHMR=FALSE) is not supported by the standard GUI,
@@ -1169,16 +1141,121 @@ str(read.csv(file = "Gas_Series_2022_CO2_2026_12_11_20_11_11.csv", header = T, s
 
 browser()
 
-Gas.HRM.Results.2022.CO2 <- HMR(filename = "Gas_Series_2022_CO2_2026_12_11_20_11_11.csv", dec = "." , sep = ",", SatPct = NA,
-                       
-                       SatTimeMin = NA, pfvar = Sigma02.all.CO2, pfalpha = 0.05,  LR.always = T , FollowHMR = T,
-                       
-                       IfNoValidHMR = 'LR', IfNoFlux = 'No flux',  IfNoSignal = 'No flux') ;
+# Gas.HRM.Results.2022.CO2 <- HMR(filename = "Gas_Series_2022_CO2_2026_12_11_20_11_11.csv", dec = "." , sep = ",", SatPct = NA,
+#                        
+#                        SatTimeMin = NA, pfvar = Pfvar$CO2, pfalpha = 0.05,  LR.always = T , FollowHMR = T,
+#                        
+#                        IfNoValidHMR = 'LR', IfNoFlux = 'No flux',  IfNoSignal = 'No flux') ;
+# 
+# # Results are written in the csv file named HRM - "Series data file name"
+
+Gas.HRM.Results.2022.CO2 <- read.table(file = "HMR - Gas_Series_2022_CO2_2026_12_11_20_11_11.csv", header = T, sep = ",") ;
+
+Gas.HRM.Results.2022.CO2[which(is.na(Gas.HRM.Results.2022.CO2$Series)),]
+
 
 str(Gas.HRM.Results.2022.CO2)
 
 
 plot(Gas.HRM.Results.2022.CO2$f0)
+
+
+
+
+###############################################################################################################
+#                           
+#                                     Check CO2 HMR results 
+#
+###############################################################################################################
+
+str(Gas.HRM.Results.2022.CO2)
+
+#### Check NA ####
+
+anyNA(Gas.HRM.Results.2022.CO2$LR.f0)
+
+which(is.na(Gas.HRM.Results.2022.CO2$LR.f0))
+
+Gas.HRM.Results.2022.CO2[which(is.na(Gas.HRM.Results.2022.CO2$LR.f0)) ,]
+
+### All NA are due to "Data error" warning ###
+
+unique(Gas.HRM.Results.2022.CO2$Warning) 
+
+
+###############################################################################################################
+#                           
+#                   Check CO2 HMR results with "Data error" Warning and add comments 
+#
+###############################################################################################################
+
+
+Gas.HRM.Results.2022.CO2[Gas.HRM.Results.2022.CO2$Warning == "Data error" , ]
+
+str(Gas.HRM.Results.2022.CO2[Gas.HRM.Results.2022.CO2$Warning == "Data error" , ])
+
+Data.error.2022.CO2 <- Gas.HRM.Results.2022.CO2[Gas.HRM.Results.2022.CO2$Warning == "Data error" , "Series"]  ;
+
+# [1] "2022-06-15_4_3Spp_A"   "2022-06-15_4_3Spp_B"   "2022-06-15_4_3Spp_C"   "2022-06-15_4_Clover_A"
+# [5] "2022-06-15_4_Clover_B" "2022-06-15_4_Clover_D" "2022-06-15_4_Trit_A"   "2022-06-15_4_Trit_B"  
+# [9] "2022-06-15_4_Trit_C"   "2022-06-29_3_Trit_A" 
+
+
+############### "checking Series with Data error"   and add comments ##########
+
+Gas.HRM.Results.2022.CO2$Coment.FM.CO2 <- "None" ;
+
+
+head(Gas.HRM.Results.2022.CO2)
+
+#### "2022-06-15_4_3Spp_A"   
+
+Gas.Series.2022.CO2[Gas.Series.2022.CO2$Series == "2022-06-15_4_3Spp_A" , c("Sampling.Time.min" , "CO2.mg.m3" ) ]
+
+plot(CO2.mg.m3 ~ Sampling.Time.min ,
+     
+     data = Gas.Series.2022.CO2[Gas.Series.2022.CO2$Series == "2022-06-15_4_3Spp_A" , c("Sampling.Time.min" , "CO2.mg.m3" ) ],
+     
+     main = "2022-06-15_4_3Spp_A")
+
+plot(N2O.mg.m3 ~ Sampling.Time.min ,
+     
+     data = Gas.Series.2022.N2O[Gas.Series.2022.N2O$Series == "2022-06-15_4_3Spp_A" , c("Sampling.Time.min" , "N2O.mg.m3" ) ],
+     
+     main = "2022-06-15_4_3Spp_A")
+
+browser()
+
+###### This series has duplicate data. Most of 2022-06-15_4 has duplicated data 2022-06-15_4
+
+#### 2022-06-15_4 has two GC analysis data . Need to check !
+
+#### Add coment to the flux data #
+
+# Gas.HRM.Results.2022.CO2[Gas.HRM.Results.2022.CO2$Series == "2022-06-15_4_3Spp_A" , c("Coment.FM.CO2" ) ] <- "Bad Data" ;
+# 
+# Gas.HRM.Results.2022.CO2[Gas.HRM.Results.2022.CO2$Series == "2022-06-15_4_3Spp_A" , ]
+
+
+#### "2022-06-29_3_Trit_A"   
+
+Gas.Series.2022.CO2[Gas.Series.2022.CO2$Series == "2022-06-29_3_Trit_A" , c("Sampling.Time.min" , "CO2.mg.m3" ) ]
+
+plot(CO2.mg.m3 ~ Sampling.Time.min ,
+     
+     data = Gas.Series.2022.CO2[Gas.Series.2022.CO2$Series == "2022-06-29_3_Trit_A" , c("Sampling.Time.min" , "CO2.mg.m3" ) ],
+     
+     main = "2022-06-29_3_Trit_A")
+
+plot(N2O.mg.m3 ~ Sampling.Time.min ,
+     
+     data = Gas.Series.2022.N2O[Gas.Series.2022.N2O$Series == "2022-06-29_3_Trit_A" , c("Sampling.Time.min" , "N2O.mg.m3" ) ],
+     
+     main = "2022-06-29_3_Trit_A")
+
+###### This series has duplicate data. Most of 2022-06-15_4 has duplicated data 2022-06-15_4
+
+
 
 
 
@@ -1208,7 +1285,7 @@ browser()
 
 Gas.HRM.Results.2022.N2O <- HMR(filename = "Gas_Series_2022_N2O_2026_12_11_20_11_11.csv", dec = "." , sep = ",", SatPct = NA,
                                 
-                                SatTimeMin = NA, pfvar = Sigma02.all.N2O, pfalpha = 0.05,  LR.always = T , FollowHMR = T,
+                                SatTimeMin = NA, pfvar = Pfvar$N2O, pfalpha = 0.05,  LR.always = T , FollowHMR = T,
                                 
                                 IfNoValidHMR = 'LR', IfNoFlux = 'No flux',  IfNoSignal = 'No flux') ;
 

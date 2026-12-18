@@ -815,14 +815,6 @@ Gas.HRM.Results.2021.CO2[which(is.na(Gas.HRM.Results.2021.CO2$LR.f0)) ,]
 ### All NA are due to "Data error" warning ###
 
 
-#### Check negative fluxes #####
-
-Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$LR.f0 < 0, ]
-
-
-
-
-
 unique(Gas.HRM.Results.2021.CO2$Warning) 
 
 # [1] "None"                                    "Standard error could not be computed"   
@@ -853,6 +845,7 @@ Gas.HRM.Results.2021.CO2$Coment.FM.CO2 <- "None" ;
 
 
 head(Gas.HRM.Results.2021.CO2)
+
 
 #### "2021-06-01_1_3Spp_B"   
 
