@@ -2071,10 +2071,7 @@ tail(Data.2022.GC.Notes[Data.2022.GC.Notes$Sampling.Date == "2022-06-15" ,] , 20
 ###### Sampling.Date == "2022-06-15" & BLOCK == 2 
 ###### B2 was not processed
 
-###### Sampling.Date == "2022-09-10" & BLOCK == 4 
-###### B4 was already processed on 08 15 22
-
-###### Nothing to change, leave B2 data as is, Remove notes ########
+######  Remove notes ########
 
 Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-06-15" & Data.2022.GC$BLOCK == 2  , 
              
@@ -2084,10 +2081,109 @@ Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-06-15" & Data.2022.GC$BLOCK == 
              
              "Note.GC"] <- NA ;
 
-##### check ######
 
 
-###### Nothing to change, leave B4 data as is, Remove notes ########
+###### Sampling.Date == "2022-06-15" & BLOCK == 4 
+###### B4 was already processed on 08 15 22
+
+str(Data.2022.1)
+
+
+Data.2022.1[Data.2022.1$Sampling.Date == "2022-06-15" & Data.2022.1$BLOCK == 4 , c("Note.GC" , "AnalysisName" )]
+
+
+unique(Data.2022.1[Data.2022.1$Sampling.Date == "2022-06-15" & Data.2022.1$BLOCK == 4 ,  "AnalysisName" ])
+
+# [1] "SummaryGCN2O_20220615_B3B4.pdf" "Sumary20220615_B2B4.pdf" 
+# 
+##### Data have the results of two analysis 
+
+Data.2022.1[Data.2022.1$Sampling.Date == "2022-06-15" & Data.2022.1$BLOCK == 4 & 
+              
+              Data.2022.1$AnalysisName == "SummaryGCN2O_20220615_B3B4.pdf" ,]
+
+
+Data.SummaryGCN2O_20220615_B3B4 <- Data.2022.1[Data.2022.1$Sampling.Date == "2022-06-15" & Data.2022.1$BLOCK == 4 & 
+                                                 
+                                                 Data.2022.1$AnalysisName == "SummaryGCN2O_20220615_B3B4.pdf" ,] ;
+
+Data.2022.1[Data.2022.1$Sampling.Date == "2022-06-15" & Data.2022.1$BLOCK == 4 & 
+              
+              Data.2022.1$AnalysisName == "Sumary20220615_B2B4.pdf" ,]
+
+
+Data.Sumary20220615_B2B4 <- Data.2022.1[Data.2022.1$Sampling.Date == "2022-06-15" & Data.2022.1$BLOCK == 4 & 
+                                          
+                                          Data.2022.1$AnalysisName == "Sumary20220615_B2B4.pdf" ,] ;
+
+
+plot(CO2.mg.m3 ~ Sampling.Time , data = Data.SummaryGCN2O_20220615_B3B4 , col = "blue")
+
+points(CO2.mg.m3 ~ Sampling.Time , data = Data.Sumary20220615_B2B4 , col = "red")
+
+text( x = 10 , y = 9000 , labels = "Data.SummaryGCN2O_20220615_B3B4" , col = "blue" )
+
+text( x = 10 , y = 8000 , labels = "Data.Sumary20220615_B2B4" , col = "red" )
+
+
+plot(N2O.mg.m3 ~ Sampling.Time , data = Data.SummaryGCN2O_20220615_B3B4 , col = "blue")
+
+points(N2O.mg.m3 ~ Sampling.Time , data = Data.Sumary20220615_B2B4 , col = "red")
+
+text( x = 10 , y = 9000 , labels = "Data.SummaryGCN2O_20220615_B3B4" , col = "blue" )
+
+text( x = 10 , y = 8000 , labels = "Data.Sumary20220615_B2B4" , col = "red" )
+
+
+##### data from "Data.SummaryGCN2O_20220615_B3B4" is consistently higher. 
+
+##### Keep it and remove data from "Data.Sumary20220615_B2B4"
+
+str(Data.2022.1$ID) # 1807
+
+
+str(Data.2022.GC$ID) # 1786
+
+str(Data.Sumary20220615_B2B4$ID) # 40 
+
+#### Check ID's #####
+
+Data.2022.1[Data.2022.1$Sampling.Date == "2022-06-15" & Data.2022.1$BLOCK == 4 , "ID"] 
+
+Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-06-15" & Data.2022.GC$BLOCK == 4 , "ID"]
+
+which(!Data.2022.1[Data.2022.1$Sampling.Date == "2022-06-15" & Data.2022.1$BLOCK == 4 , "ID"] %in%
+        
+        Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-06-15" & Data.2022.GC$BLOCK == 4 , "ID"])
+
+Data.2022.GC[Data.2022.GC$ID %in% Data.Sumary20220615_B2B4$ID, ]
+
+
+Data.2022.GC <- Data.2022.GC[!Data.2022.GC$ID %in% Data.Sumary20220615_B2B4$ID ,] ;
+
+str(Data.2022.GC$ID)
+
+rm(Data.Sumary20220615_B2B4 , Data.SummaryGCN2O_20220615_B3B4 )
+
+
+#### Check ####
+
+Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-06-15" & Data.2022.GC$BLOCK == 4 & 
+               
+               Data.2022.GC$CoverCrop == "Trit" & Data.2022.GC$Treatment == "B" , ]
+
+
+Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-06-15" & Data.2022.GC$BLOCK == 4 & 
+               
+               Data.2022.GC$CoverCrop == "Clover" & Data.2022.GC$Treatment == "D" , ]
+
+
+Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-06-15" & Data.2022.GC$BLOCK == 4 & 
+               
+               Data.2022.GC$CoverCrop == "3Spp" & Data.2022.GC$Treatment == "A" , ]
+
+
+######  Remove notes ########
 
 Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-06-15" & Data.2022.GC$BLOCK == 4  ,]
 
@@ -2190,7 +2286,7 @@ Data.2022.GC.Notes[Data.2022.GC.Notes$Sampling.Date == "2022-06-29" ,]
 ###### The sequence was interrupted because of a potential power out. 
 # It was interrupted at vial 12.Sample B3TritBT45 was lost when the GC was aborted. 
 # The complete sequence was restarted and therefore the second set of results 
-# samples through 12 B3TritBT45 should be discarded.
+# samples through 12 B3TritAT45 should be discarded.
 
 
 Data.2022.GC.Notes[Data.2022.GC.Notes$Sampling.Date == "2022-06-29" & 
@@ -2266,12 +2362,82 @@ text( x = Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-06-29" & Data.2022.GC
 
 Second.Series.ID <- c( 728 , 730 , 731 );
 
+
+##### During HMR analysis data for "2022-06-29_3_Trit_A" was found repeated. Check it ####
+
+plot( x = Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-06-29" & Data.2022.GC$BLOCK == 3 &
+                         
+                         Data.2022.GC$CoverCrop == "Trit" & Data.2022.GC$Treatment == "A" , "Sampling.Time"],
+      
+      
+      y = Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-06-29" & Data.2022.GC$BLOCK == 3 &
+                         
+                         Data.2022.GC$CoverCrop == "Trit" & Data.2022.GC$Treatment == "A" , "CO2.mg.m3"],
+      
+      main = "CO2" ,
+      
+      col = "blue") ;
+
+text( x = Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-06-29" & Data.2022.GC$BLOCK == 3 &
+                         
+                         Data.2022.GC$CoverCrop == "Trit" & Data.2022.GC$Treatment == "A" , "Sampling.Time"],
+      
+      
+      y = Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-06-29" & Data.2022.GC$BLOCK == 3 &
+                         
+                         Data.2022.GC$CoverCrop == "Trit" & Data.2022.GC$Treatment == "A" , "CO2.mg.m3"],
+      
+      labels = Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-06-29" & Data.2022.GC$BLOCK == 3 &
+                              
+                              Data.2022.GC$CoverCrop == "Trit" & Data.2022.GC$Treatment == "A" , "ID"],
+      pos = 3) ;
+
+
+
+
+plot( x = Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-06-29" & Data.2022.GC$BLOCK == 3 &
+                         
+                         Data.2022.GC$CoverCrop == "Trit" & Data.2022.GC$Treatment == "A" , "Sampling.Time"],
+      
+      
+      y = Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-06-29" & Data.2022.GC$BLOCK == 3 &
+                         
+                         Data.2022.GC$CoverCrop == "Trit" & Data.2022.GC$Treatment == "A" , "N2O.mg.m3"],
+      
+      main = "N2O" ,
+      
+      col = "blue") ;
+
+text( x = Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-06-29" & Data.2022.GC$BLOCK == 3 &
+                         
+                         Data.2022.GC$CoverCrop == "Trit" & Data.2022.GC$Treatment == "A" , "Sampling.Time"],
+      
+      
+      y = Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-06-29" & Data.2022.GC$BLOCK == 3 &
+                         
+                         Data.2022.GC$CoverCrop == "Trit" & Data.2022.GC$Treatment == "A" , "N2O.mg.m3"],
+      
+      labels = Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-06-29" & Data.2022.GC$BLOCK == 3 &
+                              
+                              Data.2022.GC$CoverCrop == "Trit" & Data.2022.GC$Treatment == "A" , "ID"],
+      pos = 3) ;
+
+
+######### First series IDs c( 724 , 725 , 726 , 727)  #####################
+
+
+######### Second series IDs c( 769 , 769 , 791 , 797)  #####################
+
+Second.Series.ID <- c(728 , 730 , 731 , 769 , 780 , 791 , 797) 
+
 ################ Initialize  data frame of data to be removed Data.Remove.GC.2022 #########
 
 Data.Remove.GC.2022 <- Data.2022.GC[Data.2022.GC$ID %in% Second.Series.ID , ] ;
 
 
 rm(Second.Series.ID)
+
+
 
 ###############################################################################################################
 
@@ -2340,6 +2506,18 @@ Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-09-27" &
 
 ###############################################################################################################
 
+##############################################################################################################
+#                           Check for duplicates and repeated measures
+###############################################################################################################
+
+##### 2022-06-15 block 4 had repeated measures. This was detected during the HMR analysis
+
+
+Data.2022_06_15_4 <- Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-06-15" &  Data.2022.GC$BLOCK == 4  , ] ;
+
+
+
+
 
 unique(Data.2022.GC.Notes$Sampling.Date)
 
@@ -2364,6 +2542,38 @@ HMR.Data.2022.All[which(HMR.Data.2022.All$Field.Notes == "YES"),]
 str(HMR.Data.2022.All)
 
 
+
+plot( x = HMR.Data.2022.All[HMR.Data.2022.All$Sampling.Date == "2022-06-29" & HMR.Data.2022.All$BLOCK == 3 &
+                         
+                              HMR.Data.2022.All$CoverCrop == "Trit" & HMR.Data.2022.All$Treatment == "A" , "Sampling.Time"],
+      
+      
+      y = HMR.Data.2022.All[HMR.Data.2022.All$Sampling.Date == "2022-06-29" & HMR.Data.2022.All$BLOCK == 3 &
+                         
+                              HMR.Data.2022.All$CoverCrop == "Trit" & HMR.Data.2022.All$Treatment == "A" , "CO2.mg.m3"],
+      
+      main = "CO2" ,
+      
+      col = "blue") ;
+
+
+plot( x = HMR.Data.2022.All[HMR.Data.2022.All$Sampling.Date == "2022-06-29" & HMR.Data.2022.All$BLOCK == 3 &
+                              
+                              HMR.Data.2022.All$CoverCrop == "Trit" & HMR.Data.2022.All$Treatment == "A" , "Sampling.Time"],
+      
+      
+      y = HMR.Data.2022.All[HMR.Data.2022.All$Sampling.Date == "2022-06-29" & HMR.Data.2022.All$BLOCK == 3 &
+                              
+                              HMR.Data.2022.All$CoverCrop == "Trit" & HMR.Data.2022.All$Treatment == "A" , "N2O.mg.m3"],
+      
+      main = "N2O" ,
+      
+      col = "blue") ;
+
+
+
+
+
 ###############################################################################################################
 #                           
 #                               Writing HMR.Data.2022
@@ -2384,7 +2594,7 @@ str(HMR.Data.2022.All)
 # Working.Date , ".csv"), row.names = F )
 # 
 
-read.csv(file = paste0("HMR.Data.2022_2026_12_11_19_58_22.csv" ))
+read.csv(file = paste0("HMR.Data.2022_2026_12_18_16_37_24.csv" ))
 
 
 

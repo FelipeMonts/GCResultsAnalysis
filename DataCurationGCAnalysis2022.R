@@ -2463,16 +2463,6 @@ str(GC.Data.NoSTD.2022)
 
 
 
-
-# write.table(x = Test.data.HMR.CO2.1, sep = ";", dec = "." ,file = "TEST_DATA.csv", row.names = F)
-
-
-
-# save.image(file = paste0("FluxDataAnalysisResults\\GCAnalysis" , Year , ".RData"))
-
-
-
-
 ############## Checking Data ################
 
 Data.Check <- GC.Data.NoSTD.2022[GC.Data.NoSTD.2022$Sampling.Date == "2022-10-05" & GC.Data.NoSTD.2022$BLOCK == 3 &
