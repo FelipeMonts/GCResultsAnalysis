@@ -777,13 +777,10 @@ browser()
 # 
 # # Results are written in the csv file named HRM - "Series data file name"
 
-read.table(file = "HMR - Gas_Series_2021_CO2_2026_12_11_20_05_22.csv", header = T, sep = ",")
-
-
-str(read.csv(file = "HMR - Gas_Series_2021_CO2_2026_12_11_20_05_22.csv", header = T, sep = ","))
-
 
 Gas.HRM.Results.2021.CO2 <- read.table(file = "HMR - Gas_Series_2021_CO2_2026_12_11_20_05_22.csv", header = T, sep = ",") ;
+
+Gas.HRM.Results.2021.CO2[which(is.na(Gas.HRM.Results.2021.CO2$Series)),]
 
 str(Gas.HRM.Results.2021.CO2)
 
@@ -796,8 +793,24 @@ plot(Gas.HRM.Results.2021.CO2$LR.f0)
 #
 ###############################################################################################################
 
-
 str(Gas.HRM.Results.2021.CO2)
+
+#### Check NA ####
+
+anyNA(Gas.HRM.Results.2021.CO2$LR.f0)
+
+which(is.na(Gas.HRM.Results.2021.CO2$LR.f0))
+
+Gas.HRM.Results.2021.CO2[which(is.na(Gas.HRM.Results.2021.CO2$LR.f0)) ,]
+
+### All NA are due to "Data error" warning ###
+
+
+#### Check negative fluxes #####
+
+Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$LR.f0 < 0, ]
+
+
 
 
 
@@ -1366,8 +1379,6 @@ browser()
 
 str(Gas.HRM.Results.2021.CO2)
 
-Gas.HRM.Results.2021.CO2$Coment.FM.CO2
-
 which(!Gas.HRM.Results.2021.CO2$Coment.FM.CO2 == "None", )
 
 Gas.HRM.Results.2021.CO2[which(!Gas.HRM.Results.2021.CO2$Coment.FM.CO2 == "None") , ]
@@ -1433,7 +1444,10 @@ Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Warning == "Bad Data", "Series
 
 ### Add Column for Manual Calculation ###
 
+Gas.HRM.Results.2021.CO2[which(is.na(Gas.HRM.Results.2021.CO2$LR.f0)) , ]
+
 Gas.HRM.Results.2021.CO2$Manual.LR.f0 <- NA ;
+
 
 Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Coment.FM.CO2 == "Data OK Use linear" , "Series" ]
 
@@ -1498,6 +1512,7 @@ Gas.HRM.Results.2021.CO2[!Gas.HRM.Results.2021.CO2$Coment.FM.CO2 == "None" &
                            !Gas.HRM.Results.2021.CO2$Coment.FM.CO2 == "Data OK Use linear" ,
                          
                          "Series" ]
+
 
 browser()
 
@@ -1981,11 +1996,11 @@ Gas.HRM.Results.2021.CO2[which(is.na(Gas.HRM.Results.2021.CO2$LR.f0)) , ]
 
 Gas.HRM.Results.2021.CO2[which(!is.na(Gas.HRM.Results.2021.CO2$Manual.LR.f0)) , ]
 
-str(Gas.HRM.Results.2021.N2O)
 
 plot(Gas.HRM.Results.2021.CO2$LR.f0, col = "blue")
 
 points(Gas.HRM.Results.2021.CO2$Manual.LR.f0, col = "red")
+
 
 
 ####### Select Flux Columns CO2 #######
@@ -2004,7 +2019,7 @@ CO2.Flux.2021$Flux.CO2.mg.min.m2 <- CO2.Flux.2021$LR.f0 ;
 
 #### Prefilter noise is 0 flux ####
 
-CO2.Flux.2021[CO2.Flux.2021$Prefilter == "Noise" , "Flux.CO2.mg.min.m2" ] <- 0 ;
+CO2.Flux.2021[CO2.Flux.2021$Prefilter == "Noise" , "Flux.CO2.mg.min.m2" ] <- NA;
 
 #### check data with Comment.FM.CO2 ####
 
@@ -2024,6 +2039,184 @@ CO2.Flux.2021[CO2.Flux.2021$Coment.FM.CO2 == "Data OK Use linear" , "Flux.CO2.mg
 #### Check for NA ####
 
 anyNA(CO2.Flux.2021$Flux.CO2.mg.min.m2)
+
+which(is.na(CO2.Flux.2021$Flux.CO2.mg.min.m2))
+
+
+#### Check for negative fluxes #####
+
+CO2.Flux.2021[which(CO2.Flux.2021$Flux.CO2.mg.min.m2 < 0) , "Series" ]
+
+# [1] "2021-06-21_2_Clover_A" "2021-08-05_3_Clover_D" "2021-09-02_4_3Spp_A"   "2021-09-29_2_Clover_D"
+# [5] "2021-09-29_2_Trit_B"   "2021-09-29_3_Clover_A" "2021-09-29_3_Trit_A"  
+
+
+####  "2021-06-21_2_Clover_A" #####
+
+Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-06-21_2_Clover_A" , c("Sampling.Time.min" , "CO2.mg.m3" ) ]
+
+plot(CO2.mg.m3 ~ Sampling.Time.min , 
+     
+     data = Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-06-21_2_Clover_A" , 
+                                
+                                c("Sampling.Time.min" , "CO2.mg.m3" ) ] )
+
+plot(N2O.mg.m3 ~ Sampling.Time.min ,
+     
+     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-06-21_2_Clover_A" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
+
+#### Bad data  ###
+
+str(CO2.Flux.2021)
+
+CO2.Flux.2021[CO2.Flux.2021$Series == "2021-06-21_2_Clover_A" , c("Flux.CO2.mg.min.m2" ) ] <- NA ;
+
+
+####  "2021-08-05_3_Clover_D" #####
+
+Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-08-05_3_Clover_D" , c("Sampling.Time.min" , "CO2.mg.m3" ) ]
+
+plot(CO2.mg.m3 ~ Sampling.Time.min , 
+     
+     data = Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-08-05_3_Clover_D" , 
+                                
+                                c("Sampling.Time.min" , "CO2.mg.m3" ) ] )
+
+plot(N2O.mg.m3 ~ Sampling.Time.min ,
+     
+     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-08-05_3_Clover_D" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
+
+#### Bad data  ###
+
+str(CO2.Flux.2021)
+
+CO2.Flux.2021[CO2.Flux.2021$Series == "2021-08-05_3_Clover_D" , c("Flux.CO2.mg.min.m2" ) ] <- NA ;
+
+
+####  "2021-09-02_4_3Spp_A" #####
+
+Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-09-02_4_3Spp_A" , c("Sampling.Time.min" , "CO2.mg.m3" ) ]
+
+plot(CO2.mg.m3 ~ Sampling.Time.min , 
+     
+     data = Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-09-02_4_3Spp_A" , 
+                                
+                                c("Sampling.Time.min" , "CO2.mg.m3" ) ] )
+
+plot(N2O.mg.m3 ~ Sampling.Time.min ,
+     
+     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-09-02_4_3Spp_A" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
+
+#### Bad data  ###
+
+str(CO2.Flux.2021)
+
+CO2.Flux.2021[CO2.Flux.2021$Series == "2021-09-02_4_3Spp_A" , c("Flux.CO2.mg.min.m2" ) ] <- NA ;
+
+
+####  "2021-09-29_2_Clover_D" #####
+
+Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-09-29_2_Clover_D" , c("Sampling.Time.min" , "CO2.mg.m3" ) ]
+
+plot(CO2.mg.m3 ~ Sampling.Time.min , 
+     
+     data = Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-09-29_2_Clover_D" , 
+                                
+                                c("Sampling.Time.min" , "CO2.mg.m3" ) ] )
+
+plot(N2O.mg.m3 ~ Sampling.Time.min ,
+     
+     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-09-29_2_Clover_D" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
+
+#### Bad data ###
+
+str(CO2.Flux.2021)
+
+CO2.Flux.2021[CO2.Flux.2021$Series == "2021-09-29_2_Clover_D" , c("Flux.CO2.mg.min.m2" ) ] <- NA ;
+
+
+####  "2021-09-29_2_Trit_B" #####
+
+Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-09-29_2_Trit_B" , c("Sampling.Time.min" , "CO2.mg.m3" ) ]
+
+plot(CO2.mg.m3 ~ Sampling.Time.min , 
+     
+     data = Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-09-29_2_Trit_B" , 
+                                
+                                c("Sampling.Time.min" , "CO2.mg.m3" ) ] )
+
+plot(N2O.mg.m3 ~ Sampling.Time.min ,
+     
+     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-09-29_2_Trit_B" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
+
+#### Bad data  ###
+
+str(CO2.Flux.2021)
+
+CO2.Flux.2021[CO2.Flux.2021$Series == "2021-09-29_2_Trit_B" , c("Flux.CO2.mg.min.m2" ) ] <- NA ;
+
+
+####  "2021-09-29_3_Clover_A" #####
+
+Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-09-29_3_Clover_A" , c("Sampling.Time.min" , "CO2.mg.m3" ) ]
+
+plot(CO2.mg.m3 ~ Sampling.Time.min , 
+     
+     data = Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-09-29_3_Clover_A" , 
+                                
+                                c("Sampling.Time.min" , "CO2.mg.m3" ) ] )
+
+plot(N2O.mg.m3 ~ Sampling.Time.min ,
+     
+     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-09-29_3_Clover_A" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
+
+#### Bad data ###
+
+str(CO2.Flux.2021)
+
+CO2.Flux.2021[CO2.Flux.2021$Series == "2021-09-29_3_Clover_A" , c("Flux.CO2.mg.min.m2" ) ] <- NA ;
+
+
+
+####  "2021-09-29_3_Trit_A" #####
+
+Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-09-29_3_Trit_A" , c("Sampling.Time.min" , "CO2.mg.m3" ) ]
+
+plot(CO2.mg.m3 ~ Sampling.Time.min , 
+     
+     data = Gas.Series.2021.CO2[Gas.Series.2021.CO2$Series == "2021-09-29_3_Trit_A" , 
+                                
+                                c("Sampling.Time.min" , "CO2.mg.m3" ) ] )
+
+plot(N2O.mg.m3 ~ Sampling.Time.min ,
+     
+     data = Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == "2021-09-29_3_Trit_A" , c("Sampling.Time.min" , "N2O.mg.m3" ) ])
+
+#### Bad data ###
+
+str(CO2.Flux.2021)
+
+CO2.Flux.2021[CO2.Flux.2021$Series == "2021-09-29_3_Trit_A" , c("Flux.CO2.mg.min.m2" ) ] <- NA ;
+
+#### remove bad data ####
+
+which(is.na(CO2.Flux.2021$Flux.CO2.mg.min.m2))
+
+CO2.Flux.2021[which(!is.na(CO2.Flux.2021$Flux.CO2.mg.min.m2)) ,]
+
+
+CO2.Flux.2021.R1 <- CO2.Flux.2021[which(!is.na(CO2.Flux.2021$Flux.CO2.mg.min.m2)) ,] ; 
+
+
+CO2.Flux.2021 <- CO2.Flux.2021.R1 ;
+
+rm(CO2.Flux.2021.R1)
+
+anyNA(CO2.Flux.2021$Flux.CO2.mg.min.m2)
+
+plot(CO2.Flux.2021$Flux.CO2.mg.min.m2)
+
+
 
 ###############################################################################################################
 # 
@@ -2060,6 +2253,24 @@ plot(CO2.Flux.2021$Flux.C.kg.day.ha)
 
 
 str(Gas.HRM.Results.2021.N2O)
+
+
+###### Keep only series in which CO2 flux data is ok ###
+
+str(CO2.Flux.2021$Series)
+
+str(Gas.HRM.Results.2021.N2O$Series)
+
+Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Series %in% CO2.Flux.2021$Series, "Series"]
+
+
+Gas.HRM.Results.2021.N2O.R1 <- Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$Series %in% CO2.Flux.2021$Series, ] ;
+
+
+Gas.HRM.Results.2021.N2O <- Gas.HRM.Results.2021.N2O.R1 ;
+
+rm(Gas.HRM.Results.2021.N2O.R1)
+
 
 which(is.na(Gas.HRM.Results.2021.N2O$LR.f0))
 
@@ -2146,7 +2357,7 @@ Flux.Data.2021 <- merge(CO2.Flux.2021[ , c("Series" , "Flux.CO2.mg.min.m2" , "Fl
       
       N2O.Flux.2021[,c("Series" , "Flux.N2O.mg.min.m2" , "Flux.N.g.day.ha" )] , by = "Series") ;
 
-
+str(Flux.Data.2021)
 
 ##############################################################################################################
 #                           
