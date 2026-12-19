@@ -93,15 +93,19 @@ getwd()
 #                           load the working data from GCANalysis 
 ###############################################################################################################
 
-read.csv(file ="HMR.Data.2022_2026_12_11_19_58_22.csv", header = T) ;
+read.csv(file ="HMR.Data.2022_2026_12_18_20_00_14.csv", header = T) ;
 
-HMR.Data.2022 <- read.csv(file = "HMR.Data.2022_2026_12_11_19_58_22.csv", header = T) ;
+HMR.Data.2022 <- read.csv(file = "HMR.Data.2022_2026_12_18_20_00_14.csv", header = T) ;
 
 str(HMR.Data.2022)
 
 HMR.Data.2022[HMR.Data.2022$Sampling.Date == "2022-07-07" & HMR.Data.2022$BLOCK == 3 &
                 
                 HMR.Data.2022$CoverCrop == "Clover" & HMR.Data.2022$Treatment == "C",]
+
+HMR.Data.2022[HMR.Data.2022$Sampling.Date == "2022-06-15" & HMR.Data.2022$BLOCK == 4 &
+                
+                HMR.Data.2022$CoverCrop == "Clover" & HMR.Data.2022$Treatment == "D",]
 
 
 ###############################################################################################################
@@ -1110,7 +1114,7 @@ browser()
 # 
 #                                                  Working.Date , ".csv") , row.names = F )
 # 
-# 
+
 
 
 
@@ -1120,10 +1124,10 @@ browser()
 
 
 
-read.table(file = "Gas_Series_2022_CO2_2026_12_11_20_11_11.csv", header = F, sep = ",")
+read.table(file = "Gas_Series_2022_CO2_2026_12_18_20_04_30.csv", header = F, sep = ",")
 
 
-str(read.csv(file = "Gas_Series_2022_CO2_2026_12_11_20_11_11.csv", header = T, sep = ","))
+str(read.csv(file = "Gas_Series_2022_CO2_2026_12_18_20_04_30.csv", header = T, sep = ","))
 
 read.table(file = "Pfvar_2026_12_17_20_54_35.csv", header = T, sep = ",")
 
@@ -1141,15 +1145,15 @@ Pfvar$N2O
 
 browser()
 
-# Gas.HRM.Results.2022.CO2 <- HMR(filename = "Gas_Series_2022_CO2_2026_12_11_20_11_11.csv", dec = "." , sep = ",", SatPct = NA,
-#                        
+# Gas.HRM.Results.2022.CO2 <- HMR(filename = "Gas_Series_2022_CO2_2026_12_18_20_04_30.csv", dec = "." , sep = ",", SatPct = NA,
+# 
 #                        SatTimeMin = NA, pfvar = Pfvar$CO2, pfalpha = 0.05,  LR.always = T , FollowHMR = T,
-#                        
+# 
 #                        IfNoValidHMR = 'LR', IfNoFlux = 'No flux',  IfNoSignal = 'No flux') ;
 # 
 # # Results are written in the csv file named HRM - "Series data file name"
 
-Gas.HRM.Results.2022.CO2 <- read.table(file = "HMR - Gas_Series_2022_CO2_2026_12_11_20_11_11.csv", header = T, sep = ",") ;
+Gas.HRM.Results.2022.CO2 <- read.table(file = "HMR - Gas_Series_2022_CO2_2026_12_18_20_04_30.csv", header = T, sep = ",") ;
 
 Gas.HRM.Results.2022.CO2[which(is.na(Gas.HRM.Results.2022.CO2$Series)),]
 
@@ -1157,7 +1161,7 @@ Gas.HRM.Results.2022.CO2[which(is.na(Gas.HRM.Results.2022.CO2$Series)),]
 str(Gas.HRM.Results.2022.CO2)
 
 
-plot(Gas.HRM.Results.2022.CO2$f0)
+plot(Gas.HRM.Results.2022.CO2$LR.f0)
 
 
 
@@ -1194,66 +1198,6 @@ Gas.HRM.Results.2022.CO2[Gas.HRM.Results.2022.CO2$Warning == "Data error" , ]
 
 str(Gas.HRM.Results.2022.CO2[Gas.HRM.Results.2022.CO2$Warning == "Data error" , ])
 
-Data.error.2022.CO2 <- Gas.HRM.Results.2022.CO2[Gas.HRM.Results.2022.CO2$Warning == "Data error" , "Series"]  ;
-
-# [1] "2022-06-15_4_3Spp_A"   "2022-06-15_4_3Spp_B"   "2022-06-15_4_3Spp_C"   "2022-06-15_4_Clover_A"
-# [5] "2022-06-15_4_Clover_B" "2022-06-15_4_Clover_D" "2022-06-15_4_Trit_A"   "2022-06-15_4_Trit_B"  
-# [9] "2022-06-15_4_Trit_C"   "2022-06-29_3_Trit_A" 
-
-
-############### "checking Series with Data error"   and add comments ##########
-
-Gas.HRM.Results.2022.CO2$Coment.FM.CO2 <- "None" ;
-
-
-head(Gas.HRM.Results.2022.CO2)
-
-#### "2022-06-15_4_3Spp_A"   
-
-Gas.Series.2022.CO2[Gas.Series.2022.CO2$Series == "2022-06-15_4_3Spp_A" , c("Sampling.Time.min" , "CO2.mg.m3" ) ]
-
-plot(CO2.mg.m3 ~ Sampling.Time.min ,
-     
-     data = Gas.Series.2022.CO2[Gas.Series.2022.CO2$Series == "2022-06-15_4_3Spp_A" , c("Sampling.Time.min" , "CO2.mg.m3" ) ],
-     
-     main = "2022-06-15_4_3Spp_A")
-
-plot(N2O.mg.m3 ~ Sampling.Time.min ,
-     
-     data = Gas.Series.2022.N2O[Gas.Series.2022.N2O$Series == "2022-06-15_4_3Spp_A" , c("Sampling.Time.min" , "N2O.mg.m3" ) ],
-     
-     main = "2022-06-15_4_3Spp_A")
-
-browser()
-
-###### This series has duplicate data. Most of 2022-06-15_4 has duplicated data 2022-06-15_4
-
-#### 2022-06-15_4 has two GC analysis data . Need to check !
-
-#### Add coment to the flux data #
-
-# Gas.HRM.Results.2022.CO2[Gas.HRM.Results.2022.CO2$Series == "2022-06-15_4_3Spp_A" , c("Coment.FM.CO2" ) ] <- "Bad Data" ;
-# 
-# Gas.HRM.Results.2022.CO2[Gas.HRM.Results.2022.CO2$Series == "2022-06-15_4_3Spp_A" , ]
-
-
-#### "2022-06-29_3_Trit_A"   
-
-Gas.Series.2022.CO2[Gas.Series.2022.CO2$Series == "2022-06-29_3_Trit_A" , c("Sampling.Time.min" , "CO2.mg.m3" ) ]
-
-plot(CO2.mg.m3 ~ Sampling.Time.min ,
-     
-     data = Gas.Series.2022.CO2[Gas.Series.2022.CO2$Series == "2022-06-29_3_Trit_A" , c("Sampling.Time.min" , "CO2.mg.m3" ) ],
-     
-     main = "2022-06-29_3_Trit_A")
-
-plot(N2O.mg.m3 ~ Sampling.Time.min ,
-     
-     data = Gas.Series.2022.N2O[Gas.Series.2022.N2O$Series == "2022-06-29_3_Trit_A" , c("Sampling.Time.min" , "N2O.mg.m3" ) ],
-     
-     main = "2022-06-29_3_Trit_A")
-
-###### This series has duplicate data. Most of 2022-06-15_4 has duplicated data 2022-06-15_4
 
 
 
@@ -1268,10 +1212,10 @@ plot(N2O.mg.m3 ~ Sampling.Time.min ,
 
 
 
-read.table(file = "Gas_Series_2022_N2O_2026_12_11_20_11_11.csv", header = F, sep = ",")
+read.table(file = "Gas_Series_2022_N2O_2026_12_18_20_04_30.csv", header = F, sep = ",")
 
 
-str(read.csv(file = "Gas_Series_2022_N2O_2026_12_11_20_11_11.csv", header = T, sep = ","))
+str(read.csv(file = "Gas_Series_2022_N2O_2026_12_18_20_04_30.csv", header = T, sep = ","))
 
 
 # With RStudio, HMR in interactive mode (FollowHMR=FALSE) is not supported by the standard GUI,
@@ -1283,11 +1227,27 @@ browser()
 
 
 
-Gas.HRM.Results.2022.N2O <- HMR(filename = "Gas_Series_2022_N2O_2026_12_11_20_11_11.csv", dec = "." , sep = ",", SatPct = NA,
-                                
-                                SatTimeMin = NA, pfvar = Pfvar$N2O, pfalpha = 0.05,  LR.always = T , FollowHMR = T,
-                                
-                                IfNoValidHMR = 'LR', IfNoFlux = 'No flux',  IfNoSignal = 'No flux') ;
+# Gas.HRM.Results.2022.N2O <- HMR(filename = "Gas_Series_2022_N2O_2026_12_18_20_04_30.csv", dec = "." , sep = ",", SatPct = NA,
+#
+#                                 SatTimeMin = NA, pfvar = Pfvar$N2O, pfalpha = 0.05,  LR.always = T , FollowHMR = T,
+#
+#                                 IfNoValidHMR = 'LR', IfNoFlux = 'No flux',  IfNoSignal = 'No flux') ;
+#
+# # # # Results are written in the csv file named HRM - "Series data file name"
+
+
+Gas.HRM.Results.2022.N2O <- read.table(file = "HMR - Gas_Series_2022_N2O_2026_12_18_20_04_30.csv", header = T, sep = ",") ;
+
+Gas.HRM.Results.2022.N2O[which(is.na(Gas.HRM.Results.2022.N2O$Series)),]
+
+
+str(Gas.HRM.Results.2022.N2O)
+
+
+plot(Gas.HRM.Results.2022.N2O$LR.f0)
+
+
+
 
 str(Gas.HRM.Results.2022.N2O)
 
@@ -1296,99 +1256,4 @@ plot(Gas.HRM.Results.2022.N2O$f0)
 
 
 browser()
-
-######## Results that have errors  #########
-
-str(Gas.HRM.Results[Gas.HRM.Results$Warning == "Data error" ,]) ;
-
-
-Gas.HRM.Results[Gas.HRM.Results$Warning == "Data error" , c("Series")] ;
-
-
-###############################################################################################################
-#                   Calculate flux of records with Warning "Data error" 
-#                   using the manual option of the  HMR package
-###############################################################################################################
-
-Gas.HRM.Results.Error <- Gas.HRM.Results[Gas.HRM.Results$Warning == "Data error" , c("Series")]  ;
-
-Gas.Series.HMR.Error <- unique(Gas.Series.HMR[Gas.Series.HMR$Series %in% Gas.HRM.Results.Error, ]) ;
-
-str(Gas.Series.HMR.Error)
-
-unique(Gas.Series.HMR.Error$Series)
-
-length(unique(Gas.Series.HMR.Error$Series))
-
-
-
-write.table(x = Gas.Series.HMR.Error , sep = ";", dec = "." , 
-            
-            file = paste0(Gas,"_" , Year , "_Series_Error.csv"), row.names = F)  ;
-
-read.table(file = paste0(Gas,"_" , Year , "_Series_Error.csv"), header = T, sep = ";")
-
-
-
-
-Gas.HRM.Results.Error <- HMR(filename = paste0(Gas,"_" , Year , "_Series_Error.csv") , sep = ";" , dec = "." , SatPct = NA,
-                             SatTimeMin = NA, pfvar = Sigma02.all, pfalpha = 0.05,  LR.always = T , FollowHMR = F,
-                             IfNoValidHMR = 'LR', IfNoFlux = 'No flux',  IfNoSignal = 'No flux') ;
-
-str(Gas.HRM.Results)
-
-#series that need revision:
-#
-
-
-
-
-
-
-
-
-###############################################################################################################
-#
-#  Add the fluxes to complete the database for analysis
-#    
-###############################################################################################################
-str(GC.Data.NoSTD)
-
-str(Gas.HRM.Results)
-
-GC.Data.NoSTD$Series
-
-Flux.Data <- merge(GC.Data.NoSTD, Gas.HRM.Results, by = "Series") ;
-
-str(Flux.Data)
-
-######## Test for the merge operation ######
-
-str(Flux.Data[Flux.Data$Warning== "Data error" ,])
-
-Flux.Data[Flux.Data$Warning == "Data error" , c("Series")]
-
-str(Gas.HRM.Results)
-
-unique(Flux.Data[Flux.Data$Warning == "Data error" , c("Series")])
-
-unique(Flux.Data[!Flux.Data$Warning == "Data error" , c("Series")])
-
-Gas.HRM.Results[Gas.HRM.Results$Warning == "Data error" , c("Series")]
-
-unique(Gas.HRM.Results[Gas.HRM.Results$Warning == "Data error" , c("Series")])
-
-unique(Gas.HRM.Results[!Gas.HRM.Results$Warning == "Data error" , c("Series")])
-
-Flux.Data[Flux.Data$Series == "20220901_3_Trit_C" , c("f0")]
-
-Gas.HRM.Results[Gas.HRM.Results$Series ==  "20220901_3_Trit_C" , c("f0")]
-
-
-Gas.HRM.Results[is.na(Gas.HRM.Results$Series),]
-
-Flux.Data[is.na(Flux.Data$Series),]
-
-
-save.image(file = paste0(Gas,"_HMR_Analysis_" , Year, ".RData"))
 

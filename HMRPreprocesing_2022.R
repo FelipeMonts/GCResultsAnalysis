@@ -119,11 +119,13 @@ getwd()
 
 
 
-Chamber.Dimensions<-data.frame(DIMENSION=c("Length", "Width" , "Height", "Volume" , "Surface.Area"),UNITS = c(rep("cm",3), "1000 x cm3 or L" , "m2"), VALUE=c(52.705, 32.385, 10.16, 9999, 9999));
+Chamber.Dimensions <- data.frame(DIMENSION = c("Length", "Width" , "Height", "Volume" , "Surface.Area"), 
+                                 
+                                 UNITS = c(rep("cm",3), "1000 x cm3 or L" , "m2"), VALUE = c(52.705, 32.385, 10.16, 9999, 9999));
 
-Chamber.Dimensions[Chamber.Dimensions$DIMENSION =="Volume", c("VALUE")] <- Chamber.Dimensions[1,3]*Chamber.Dimensions[2,3]*Chamber.Dimensions[3,3] / 1000 ;
+Chamber.Dimensions[Chamber.Dimensions$DIMENSION == "Volume", c("VALUE")] <- Chamber.Dimensions[1,3]*Chamber.Dimensions[2,3]*Chamber.Dimensions[3,3] / 1000 ;
 
-Chamber.Dimensions[Chamber.Dimensions$DIMENSION =="Surface.Area", c("VALUE")] <- Chamber.Dimensions[1,3]*Chamber.Dimensions[2,3] / 10000;
+Chamber.Dimensions[Chamber.Dimensions$DIMENSION == "Surface.Area", c("VALUE")] <- Chamber.Dimensions[1,3]*Chamber.Dimensions[2,3] / 10000;
 
 
 
@@ -905,7 +907,7 @@ Data.2022[Data.2022$Sampling.Date == "2022-06-09" & Data.2022$BLOCK == 4 &
 
 
 ###############################################################################################################
-
+ browser()
 
 
 unique(Notes.2022$Sampling.Date)
@@ -2008,14 +2010,20 @@ Notes.2022[Notes.2022$Sampling.Date == "2022-10-05" ,]
 
 Data.Remove.2022
 
-HMR.Data.2022 <- Data.2022[!Data.2022$ID %in% Data.Remove.2022$ID ,] ;
+Data.2022[Data.2022$Sampling.Date == "2022-06-15" & Data.2022$BLOCK == 4 & Data.2022$CoverCrop == "Clover" &
+            
+            Data.2022$Treatment == "C" , ]
+
+Data.2022 <- Data.2022[!Data.2022$ID %in% Data.Remove.2022$ID ,] ;
 
 
-HMR.Data.2022[which(HMR.Data.2022$Field.Notes == "YES"),] 
+Data.2022[which(Data.2022$Field.Notes == "YES"),] 
 
-str(HMR.Data.2022)
+str(Data.Remove.2022$ID) # 21
 
+str(Data.2022.1$ID) # 1807
 
+str(Data.2022$ID) # 1786
 
 ###############################################################################################################
 #                           Data with GC notes 
@@ -2043,7 +2051,7 @@ Data.Remove.2022
 Data.2022.GC <- Data.2022.GC.1[!Data.2022.GC.1$ID %in% Data.Remove.2022$ID ,] ;
 
 
-str(Data.2022.GC)
+str(Data.2022.GC$ID)
 
 
 ###############################################################################################################
@@ -2081,7 +2089,7 @@ Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-06-15" & Data.2022.GC$BLOCK == 
              
              "Note.GC"] <- NA ;
 
-
+browser()
 
 ###### Sampling.Date == "2022-06-15" & BLOCK == 4 
 ###### B4 was already processed on 08 15 22
@@ -2510,13 +2518,20 @@ Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-09-27" &
 #                           Check for duplicates and repeated measures
 ###############################################################################################################
 
-##### 2022-06-15 block 4 had repeated measures. This was detected during the HMR analysis
+##### 2022-06-15 block 4 had repeated measures. This was detected during the HMR analysis. Check they are removed
 
 
-Data.2022_06_15_4 <- Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-06-15" &  Data.2022.GC$BLOCK == 4  , ] ;
+Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-06-15" &  Data.2022.GC$BLOCK == 4  & 
+               
+               Data.2022.GC$CoverCrop == "Clover", ] ;
 
+Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-06-15" &  Data.2022.GC$BLOCK == 4  & 
+               
+               Data.2022.GC$CoverCrop == "Trit", ] ;
 
-
+Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-06-15" &  Data.2022.GC$BLOCK == 4  & 
+               
+               Data.2022.GC$CoverCrop == "3Spp", ] ;
 
 
 unique(Data.2022.GC.Notes$Sampling.Date)
@@ -2528,43 +2543,46 @@ unique(Data.2022.GC.Notes$Sampling.Date)
 
 Data.Remove.GC.2022
 
-str(Data.Remove.GC.2022)
+str(Data.2022.GC$ID)
 
-str(HMR.Data.2022)
+str(Data.Remove.GC.2022$ID)
 
-HMR.Data.2022.All <- HMR.Data.2022[!HMR.Data.2022$ID %in% Data.Remove.GC.2022$ID ,] ;
+Data.2022.GC[Data.2022.GC$ID %in% Data.Remove.GC.2022$ID, ]
+
+Data.2022.GC <- Data.2022.GC[!Data.2022.GC$ID %in% Data.Remove.GC.2022$ID, ] ;
+
+str(Data.2022.GC$ID) # 1743
+
+Data.2022.GC[which(Data.2022.GC$GC.Notes == "YES"),]
+
+Data.2022.GC[which(Data.2022.GC$Field.Notes == "YES"),]
+
+str(Data.2022.GC)
 
 
-HMR.Data.2022.All[which(HMR.Data.2022.All$GC.Notes == "YES"),]
 
-HMR.Data.2022.All[which(HMR.Data.2022.All$Field.Notes == "YES"),]
-
-str(HMR.Data.2022.All)
-
-
-
-plot( x = HMR.Data.2022.All[HMR.Data.2022.All$Sampling.Date == "2022-06-29" & HMR.Data.2022.All$BLOCK == 3 &
+plot( x = Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-06-29" & Data.2022.GC$BLOCK == 3 &
                          
-                              HMR.Data.2022.All$CoverCrop == "Trit" & HMR.Data.2022.All$Treatment == "A" , "Sampling.Time"],
+                         Data.2022.GC$CoverCrop == "Trit" & Data.2022.GC$Treatment == "A" , "Sampling.Time"],
       
       
-      y = HMR.Data.2022.All[HMR.Data.2022.All$Sampling.Date == "2022-06-29" & HMR.Data.2022.All$BLOCK == 3 &
+      y = Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-06-29" & Data.2022.GC$BLOCK == 3 &
                          
-                              HMR.Data.2022.All$CoverCrop == "Trit" & HMR.Data.2022.All$Treatment == "A" , "CO2.mg.m3"],
+                         Data.2022.GC$CoverCrop == "Trit" & Data.2022.GC$Treatment == "A" , "CO2.mg.m3"],
       
       main = "CO2" ,
       
       col = "blue") ;
 
 
-plot( x = HMR.Data.2022.All[HMR.Data.2022.All$Sampling.Date == "2022-06-29" & HMR.Data.2022.All$BLOCK == 3 &
+plot( x = Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-06-29" & Data.2022.GC$BLOCK == 3 &
                               
-                              HMR.Data.2022.All$CoverCrop == "Trit" & HMR.Data.2022.All$Treatment == "A" , "Sampling.Time"],
+                         Data.2022.GC$CoverCrop == "Trit" & Data.2022.GC$Treatment == "A" , "Sampling.Time"],
       
       
-      y = HMR.Data.2022.All[HMR.Data.2022.All$Sampling.Date == "2022-06-29" & HMR.Data.2022.All$BLOCK == 3 &
+      y = Data.2022.GC[Data.2022.GC$Sampling.Date == "2022-06-29" & Data.2022.GC$BLOCK == 3 &
                               
-                              HMR.Data.2022.All$CoverCrop == "Trit" & HMR.Data.2022.All$Treatment == "A" , "N2O.mg.m3"],
+                         Data.2022.GC$CoverCrop == "Trit" & Data.2022.GC$Treatment == "A" , "N2O.mg.m3"],
       
       main = "N2O" ,
       
@@ -2585,7 +2603,7 @@ plot( x = HMR.Data.2022.All[HMR.Data.2022.All$Sampling.Date == "2022-06-29" & HM
 
 # Working.Date <- format(Sys.time() , "%Y_%m_%d_%H_%M_%S") ;
 # 
-# write.csv(x = HMR.Data.2022.All, file = paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",
+# write.csv(x = Data.2022.GC, file = paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",
 # 
 # "Current_Projects\\CCC Based Experiments\\StrategicTillage_NitrogenLosses_OrganicCoverCrops\\" ,
 # 
@@ -2593,8 +2611,8 @@ plot( x = HMR.Data.2022.All[HMR.Data.2022.All$Sampling.Date == "2022-06-29" & HM
 # 
 # Working.Date , ".csv"), row.names = F )
 # 
-
-read.csv(file = paste0("HMR.Data.2022_2026_12_18_16_37_24.csv" ))
+# 
+# read.csv(file = paste0("HMR.Data.2022_2026_12_18_20_00_14.csv" ))
 
 
 
