@@ -2027,7 +2027,7 @@ CO2.Flux.2021$Flux.CO2.mg.min.m2 <- CO2.Flux.2021$LR.f0 ;
 
 #### Prefilter noise is 0 flux ####
 
-CO2.Flux.2021[CO2.Flux.2021$Prefilter == "Noise" , "Flux.CO2.mg.min.m2" ] <- NA;
+CO2.Flux.2021[CO2.Flux.2021$Prefilter == "Noise" , "Flux.CO2.mg.min.m2" ] <- 0;
 
 #### check data with Comment.FM.CO2 ####
 

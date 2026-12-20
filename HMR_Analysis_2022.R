@@ -1739,7 +1739,7 @@ text( x = 15 , y = text.y,  labels = paste0(round(coefficients(Manual.LR )[1]) ,
 
 
 
-Gas.HRM.Results.2022.N2O[Gas.HRM.Results.2022.N2O$Series == "2022-06-23_1_Trit_C" , "Manual.LR.f0"] <- 
+Gas.HRM.Results.2022.CO2[Gas.HRM.Results.2022.CO2$Series == "2022-06-23_1_Trit_C" , "Manual.LR.f0"] <- 
   
   coefficients(Manual.LR )[2] * (Chamber.Dimensions[Chamber.Dimensions$DIMENSION == "Volume" , "VALUE.m"] / 
                                    
@@ -2060,6 +2060,22 @@ plot(N2O.mg.m3 ~ Sampling.Time.min ,
 
 ###############################################################################################################
 #                           
+#                   Check N2O HMR for negative fluxes 
+#
+###############################################################################################################
+
+
+Gas.HRM.Results.2022.N2O[which(Gas.HRM.Results.2022.N2O$LR.f0 < 0 ),]
+
+#### All negative values are very close to 0 ###
+
+plot(Gas.HRM.Results.2022.N2O[which(Gas.HRM.Results.2022.N2O$LR.f0 < 0 ) , "LR.f0"])
+
+
+Gas.HRM.Results.2022.N2O[which(Gas.HRM.Results.2022.N2O$LR.f0 < 0 ), "LR.f0"] <- 0 ;
+
+###############################################################################################################
+#                           
 #                                 Complete N2O HMR Results 
 #
 ###############################################################################################################
@@ -2080,6 +2096,141 @@ Gas.HRM.Results.2022.N2O[which(!Gas.HRM.Results.2022.N2O$Coment.FM.N2O == "None"
 ###############################################################################################################
 #
 #                                      Check CO2 Flux Data
+#    
+###############################################################################################################
+
+
+str(Gas.HRM.Results.2022.CO2)
+
+
+which(is.na(Gas.HRM.Results.2022.CO2$LR.f0))
+
+Gas.HRM.Results.2022.CO2[which(is.na(Gas.HRM.Results.2022.CO2$LR.f0)) , ]
+
+Gas.HRM.Results.2022.CO2[which(!is.na(Gas.HRM.Results.2022.CO2$Manual.LR.f0)) , ]
+
+
+plot(Gas.HRM.Results.2022.CO2$LR.f0, col = "blue")
+
+points(Gas.HRM.Results.2022.CO2$Manual.LR.f0, col = "red")
+
+
+
+####### Select Flux Columns CO2 #######
+
+names(Gas.HRM.Results.2022.CO2)
+
+# [1] "Series"          "f0"              "f0.se"           "f0.p"            "f0.lo95"        
+# [6] "f0.up95"         "Method"          "Warning"         "Prefilter"       "Prefilter.p"    
+# [11] "SatCrit.Warning" "LR.f0"           "LR.f0.se"        "LR.f0.p"         "LR.f0.lo95"     
+# [16] "LR.f0.up95"      "LR.Warning"      "Coment.FM.CO2"   "Manual.LR.f0"  
+
+CO2.Flux.2022 <- Gas.HRM.Results.2022.CO2[ , c("Series" , "LR.f0" , "Manual.LR.f0" , "Prefilter" , "Coment.FM.CO2" )] ;
+
+CO2.Flux.2022$Flux.CO2.mg.min.m2 <- CO2.Flux.2022$LR.f0 ;
+
+#### Prefilter noise is 0 flux ####
+
+CO2.Flux.2022[CO2.Flux.2022$Prefilter == "Noise" , "Flux.CO2.mg.min.m2" ] <- 0;
+
+
+#### check data with Comment.FM.CO2 ####
+
+CO2.Flux.2022[!CO2.Flux.2022$Coment.FM.CO2 == "None",]
+
+CO2.Flux.2022[which(is.na(CO2.Flux.2022$LR.f0)),]
+
+CO2.Flux.2022[which(is.na(CO2.Flux.2022$LR.f0)), "Flux.CO2.mg.min.m2" ] <- CO2.Flux.2022[which(is.na(CO2.Flux.2022$LR.f0)), "Manual.LR.f0" ] ;
+
+#### Check for NA ####
+
+str(CO2.Flux.2022)
+
+anyNA(CO2.Flux.2022$Flux.CO2.mg.min.m2)
+
+which(is.na(CO2.Flux.2022$Flux.CO2.mg.min.m2))
+
+CO2.Flux.2022[which(is.na(CO2.Flux.2022$Flux.CO2.mg.min.m2)) , ]
+
+
+#### Check for negative fluxes #####
+
+CO2.Flux.2022[which(CO2.Flux.2022$Flux.CO2.mg.min.m2 < 0) , "Series" ]
+
+# [1] "2022-06-23_1_Clover_B" "2022-06-23_3_Trit_A"   "2022-07-07_3_Trit_C"   "2022-09-10_4_Trit_C"  
+# [5] "2022-09-27_4_Clover_C" "2022-10-05_1_Trit_A"   "2022-10-05_1_Trit_C"   "2022-10-05_3_3Spp_C"  
+# [9] "2022-10-05_4_Clover_B"
+
+
+plot(CO2.Flux.2022[which(CO2.Flux.2022$Flux.CO2.mg.min.m2 < 0) , "Flux.CO2.mg.min.m2" ])
+
+
+Negative.CO2.Fluxes <- CO2.Flux.2022[which(CO2.Flux.2022$Flux.CO2.mg.min.m2 < 0) , "Series" ] ;
+
+# q = Negative.CO2.Fluxes[1]
+
+for (q in Negative.CO2.Fluxes) {
+  
+  print(Gas.Series.2022.CO2[Gas.Series.2022.CO2$Series == q , c("Series" , "Sampling.Time.min", "CO2.mg.m3")  ])
+  
+  
+  plot(CO2.mg.m3 ~ Sampling.Time.min , 
+       
+       data = Gas.Series.2022.CO2[Gas.Series.2022.CO2$Series == q , 
+                                  
+                                  c("Sampling.Time.min" , "CO2.mg.m3" ) ], main = q )
+  
+  browser()
+  
+  
+  
+}
+
+##### Only "2022-07-07_3_Trit_C" seems to have good data the rest is bad data 
+
+CO2.Flux.2022[CO2.Flux.2022$Series == "2022-07-07_3_Trit_C" ,]
+
+Negative.CO2.Fluxes[which(!Negative.CO2.Fluxes %in% c("2022-07-07_3_Trit_C"))]
+
+Negative.CO2.Fluxes <- Negative.CO2.Fluxes[which(!Negative.CO2.Fluxes %in% c("2022-07-07_3_Trit_C"))];
+
+
+CO2.Flux.2022[CO2.Flux.2022$Series %in% Negative.CO2.Fluxes,]
+
+
+CO2.Flux.2022 <- CO2.Flux.2022[!CO2.Flux.2022$Series %in% Negative.CO2.Fluxes,] ;
+ 
+
+###############################################################################################################
+# 
+#        Convert to kg CO2-C /ha / d 
+# 
+# mg CO2 / (min*m2)
+# 
+# C/CO2 = (12.0107 / 44.0095)
+# 
+# mi/h = (24*60/1)
+# 
+# m2/ha = (10000/1)
+# 
+# kg/mg = (1 / 10e6)
+# 
+###############################################################################################################
+
+
+CO2.Flux.2022$Flux.C.kg.day.ha <- CO2.Flux.2022$Flux.CO2.mg.min.m2 * (12.0107 / 44.0095) * 
+  
+  (24*60/1) * (10000/1) * (1 / 10e6) ;
+
+
+plot(CO2.Flux.2022$Flux.C.kg.day.ha)
+
+
+
+
+###############################################################################################################
+#
+#                                      Check N2O Flux Data
 #    
 ###############################################################################################################
 
@@ -2128,6 +2279,7 @@ N2O.Flux.2022$Flux.N2O.mg.min.m2 <- N2O.Flux.2022$LR.f0 ;
 
 #### Prefilter noise is 0 flux ####
 
+
 N2O.Flux.2022[N2O.Flux.2022$Prefilter == "Noise" , "Flux.N2O.mg.min.m2" ] <- 0 ;
 
 #### check data with Comment.FM.N2O ####
@@ -2144,18 +2296,81 @@ Gas.HRM.Results.2022.N2O[which(is.na(Gas.HRM.Results.2022.N2O$LR.f0)), c("Series
 
 
 N2O.Flux.2022[which(is.na(N2O.Flux.2022$LR.f0)), "Flux.N2O.mg.min.m2" ] <- 
-
-
-N2O.Flux.2021[N2O.Flux.2021$Coment.FM.N2O == "Data OK Use linear",]
-
-N2O.Flux.2021[N2O.Flux.2021$Coment.FM.N2O == "Data OK Use linear" , "Flux.N2O.mg.min.m2"] <- 
   
-  N2O.Flux.2021[N2O.Flux.2021$Coment.FM.N2O == "Data OK Use linear","Manual.LR.f0" ] ;
+  Gas.HRM.Results.2022.N2O[which(is.na(Gas.HRM.Results.2022.N2O$LR.f0)), "Manual.LR.f0"] ;
+
+
 
 #### Check for NA ####
 
-anyNA(N2O.Flux.2021$Flux.N2O.mg.min.m2)
+anyNA(N2O.Flux.2022$Flux.N2O.mg.min.m2)
 
+str(N2O.Flux.2022)
+
+
+
+###############################################################################################################
+# 
+#        Convert to kg N2O-N /ha / d 
+# 
+# mg N2O / (min*m2)
+# 
+# N/N2O = (14.0067 / 44.0128)
+# 
+# mi/h = (24*60/1)
+# 
+# m2/ha = (10000/1)
+# 
+# g/mg = (1 / 1000)
+# 
+###############################################################################################################
+
+
+
+N2O.Flux.2022$Flux.N.g.day.ha <- N2O.Flux.2022$Flux.N2O.mg.min.m2 * (14.0067 / 44.0128) * 
+  
+  (24*60/1) * (10000/1) * (1 / 1000) ;
+
+plot(N2O.Flux.2022$Flux.N.g.day.ha)
+
+str(N2O.Flux.2022)
+
+
+
+
+
+
+
+###############################################################################################################
+#
+#                   Put together the database for analysis 
+#    
+###############################################################################################################
+
+Flux.Data.2022 <- merge(CO2.Flux.2022[ , c("Series" , "Flux.CO2.mg.min.m2" , "Flux.C.kg.day.ha" )] , 
+                        
+                        N2O.Flux.2022[,c("Series" , "Flux.N2O.mg.min.m2" , "Flux.N.g.day.ha" )] , by = "Series") ;
+
+str(Flux.Data.2022)
+
+##############################################################################################################
+#                           
+#                                         Write 2021 flux Data 
+#
+###############################################################################################################
+
+
+
+# Working.Date <- format(Sys.time() , "%Y_%m_%d_%H_%M_%S") ;
+# 
+# write.csv(x = Flux.Data.2022, file = paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",
+# 
+# "Current_Projects\\CCC Based Experiments\\StrategicTillage_NitrogenLosses_OrganicCoverCrops\\" ,
+# 
+# "DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\Flux_Data_2022","_",
+# 
+# Working.Date , ".csv") , row.names = F ) ;
+# 
 
 
 
