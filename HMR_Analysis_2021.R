@@ -2291,7 +2291,7 @@ plot(Gas.HRM.Results.2021.N2O$LR.f0, col = "blue")
 points(Gas.HRM.Results.2021.N2O$Manual.LR.f0, col = "red")
 
 
-####### Selec Flux Columns N2O #######
+####### Select Flux Columns N2O #######
 
 names(Gas.HRM.Results.2021.N2O)
 
