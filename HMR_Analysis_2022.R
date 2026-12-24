@@ -93,7 +93,7 @@ getwd()
 #                           load the working data from GCANalysis 
 ###############################################################################################################
 
-read.csv(file ="HMR.Data.2022_2026_12_18_20_00_14.csv", header = T) ;
+read.csv(file = "HMR.Data.2022_2026_12_18_20_00_14.csv", header = T) ;
 
 HMR.Data.2022 <- read.csv(file = "HMR.Data.2022_2026_12_18_20_00_14.csv", header = T) ;
 
@@ -213,6 +213,10 @@ Gas.Series.2022[233:391,]
 
 
 browser()
+
+
+##### Separate series for CO2 and N2O ########
+
 
 Gas.Series.2022.N2O <- subset( x = Gas.Series.2022 , select = -c(CO2.mg.m3)) ;
 
@@ -1068,6 +1072,32 @@ Sigma02.n.2022.N2O <- length(Data.sigma02.2022[Data.sigma02.2022$Sampling.Time =
 
 browser()
 
+
+
+###############################################################################################################
+#                           
+#                   Collect CO2 HMR comments for the statistical analysis later on
+#
+###############################################################################################################
+
+
+
+str(HMR.Data.2022)
+
+head(HMR.Data.2022)
+
+
+HMR.Data.2022[ , c( "HMR.Series" , "GC.Notes" , "Note.GC") ]
+
+HMR.Data.2022.Notes.1 <- HMR.Data.2022[, c( "HMR.Series" , "GC.Notes" , "Note.GC") ] ;
+
+names(HMR.Data.2022.Notes.1)
+
+names(HMR.Data.2022.Notes.1)[1] <- "Series";
+
+
+
+
 # Working.Date <- format(Sys.time() , "%Y_%m_%d_%H_%M_%S") ;
 # 
 # writeLines( text = paste(Sigma02.2022.CO2 , Sigma02.n.2022.CO2 ,
@@ -1163,6 +1193,28 @@ str(Gas.HRM.Results.2022.CO2)
 
 plot(Gas.HRM.Results.2022.CO2$LR.f0)
 
+
+
+###############################################################################################################
+#                           
+#                   Collect CO2 HMR comments for the statistical analysis later on
+#
+###############################################################################################################
+
+str(HMR.Data.2022.Notes.1)
+
+str(Gas.HRM.Results.2022.CO2)
+
+
+Gas.HRM.Results.2022.CO2[ , c("Series" , "Warning" , "Prefilter") ]
+
+HMR.Data.2022.Notes.2 <- merge(HMR.Data.2022.Notes.1 , Gas.HRM.Results.2022.CO2[ , c("Series" , "Warning" , "Prefilter") ],
+                               
+                               by = "Series" , all.x = T) ;
+
+names(HMR.Data.2022.Notes.2)
+
+names(HMR.Data.2022.Notes.2)[c(4 , 5)] <- c("Warning.CO2" , "Prefilter.CO2") ;
 
 
 
@@ -1410,6 +1462,29 @@ unique(Gas.HRM.Results.2022.CO2$LR.Warning)
 
 ##### No Series with bad data #####
 
+###############################################################################################################
+#                           
+#                   Collect CO2 HMR comments for the statistical analysis later on
+#
+###############################################################################################################
+
+str(HMR.Data.2022.Notes.2)
+
+str(Gas.HRM.Results.2022.CO2)
+
+
+
+
+HMR.Data.2022.Notes.3 <- merge(HMR.Data.2022.Notes.2 , Gas.HRM.Results.2022.CO2[ , c("Series" , "Coment.FM.CO2") ],
+                               
+                               by = "Series" , all.x = T) ;
+
+
+
+str(HMR.Data.2022.Notes.3)
+
+
+names(HMR.Data.2022.Notes.3)[6] <- "Coment.FM.CO2.1"
 
 ###############################################################################################################
 #                           
@@ -1601,7 +1676,32 @@ plot(Gas.HRM.Results.2022.N2O$LR.f0)
 plot(Gas.HRM.Results.2022.N2O$f0)
 
 
-browser()
+# browser()
+
+###############################################################################################################
+#                           
+#                   Collect N2O HMR comments for the statistical analysis later on
+#
+###############################################################################################################
+
+str(HMR.Data.2022.Notes.3)
+
+str(Gas.HRM.Results.2022.N2O)
+
+names(Gas.HRM.Results.2022.N2O)
+
+
+HMR.Data.2022.Notes.4 <- merge(HMR.Data.2022.Notes.3 , Gas.HRM.Results.2022.N2O[ , c("Series" ,"Warning", "Prefilter" ) ],
+                               
+                               by = "Series" , all.x = T) ;
+
+
+str(HMR.Data.2022.Notes.4)
+
+names(HMR.Data.2022.Notes.4)
+
+names(HMR.Data.2022.Notes.4)[c(7,8)] <- c("Warning.N2O" ,  "Prefilter.N2O" ) ;
+
 
 ###############################################################################################################
 #                           
@@ -2056,6 +2156,43 @@ plot(N2O.mg.m3 ~ Sampling.Time.min ,
 
 ###### Data OK ######
 
+###############################################################################################################
+#                           
+#                   Collect HMR comments for the statistical analysis later on
+#
+###############################################################################################################
+
+str(HMR.Data.2022.Notes.4)
+
+
+
+str(Gas.HRM.Results.2022.N2O)
+
+names(Gas.HRM.Results.2022.N2O)
+
+HMR.Data.2022.Notes.5 <- merge(HMR.Data.2022.Notes.4 , Gas.HRM.Results.2022.N2O[ , c("Series" , "Coment.FM.N2O") ],
+                               
+                               by = "Series" , all.x = T) ;
+
+str(HMR.Data.2022.Notes.5)
+
+names(HMR.Data.2022.Notes.5)
+
+names(HMR.Data.2022.Notes.5)[9] <- "Coment.FM.N2O.1" ;
+
+str(HMR.Data.2022.Notes.5)
+
+str(Gas.HRM.Results.2022.N2O)
+
+
+HMR.Data.2022.Notes.6 <- merge(HMR.Data.2022.Notes.5 , Gas.HRM.Results.2022.CO2[ , c("Series" , "Coment.FM.CO2") ],
+                               
+                               by = "Series" , all.x = T) ;
+                               
+                               
+str(HMR.Data.2022.Notes.6)
+
+names(HMR.Data.2022.Notes.6)[10] <- "Coment.FM.CO2.2" ;
 
 
 ###############################################################################################################
@@ -2067,12 +2204,36 @@ plot(N2O.mg.m3 ~ Sampling.Time.min ,
 
 Gas.HRM.Results.2022.N2O[which(Gas.HRM.Results.2022.N2O$LR.f0 < 0 ),]
 
+Negative.Fluxes.N2O <- Gas.HRM.Results.2022.N2O[which(Gas.HRM.Results.2022.N2O$LR.f0 < 0 ),] ;
+
+
+###############################################################################################################
+#                           
+#                   Collect HMR comments for the statistical analysis later on
+#
+###############################################################################################################
+
+
+str(HMR.Data.2022.Notes.6)
+
+str(Gas.HRM.Results.2022.N2O)
+
+HMR.Data.2022.Notes.6$Negative.Fluxes.N2O <- NA ;
+
+
+HMR.Data.2022.Notes.6[HMR.Data.2022.Notes.6$Series %in% Negative.Fluxes.N2O , "Negative.Fluxes.N2O" ] <- "Negative.Fluxes.N2O" ;
+
+str(HMR.Data.2022.Notes.6)
+
+
 #### All negative values are very close to 0 ###
 
 plot(Gas.HRM.Results.2022.N2O[which(Gas.HRM.Results.2022.N2O$LR.f0 < 0 ) , "LR.f0"])
 
 
 Gas.HRM.Results.2022.N2O[which(Gas.HRM.Results.2022.N2O$LR.f0 < 0 ), "LR.f0"] <- 0 ;
+
+
 
 ###############################################################################################################
 #                           
@@ -2180,7 +2341,7 @@ for (q in Negative.CO2.Fluxes) {
                                   
                                   c("Sampling.Time.min" , "CO2.mg.m3" ) ], main = q )
   
-  browser()
+  #  browser()
   
   
   
@@ -2193,6 +2354,25 @@ CO2.Flux.2022[CO2.Flux.2022$Series == "2022-07-07_3_Trit_C" ,]
 Negative.CO2.Fluxes[which(!Negative.CO2.Fluxes %in% c("2022-07-07_3_Trit_C"))]
 
 Negative.CO2.Fluxes <- Negative.CO2.Fluxes[which(!Negative.CO2.Fluxes %in% c("2022-07-07_3_Trit_C"))];
+
+
+###############################################################################################################
+#                           
+#                   Collect HMR comments for the statistical analysis later on
+#
+###############################################################################################################
+
+str(HMR.Data.2022.Notes.6)
+
+str(Negative.CO2.Fluxes)
+
+HMR.Data.2022.Notes.6$Negative.CO2.Fluxes <- NA;
+
+
+HMR.Data.2022.Notes.6[HMR.Data.2022.Notes.6$Series %in% Negative.CO2.Fluxes , "Negative.CO2.Fluxes" ] <- "Negative.CO2.Fluxes" ;
+
+str(HMR.Data.2022.Notes.6)
+
 
 
 CO2.Flux.2022[CO2.Flux.2022$Series %in% Negative.CO2.Fluxes,]

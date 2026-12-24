@@ -127,11 +127,17 @@ getwd()
 
 
 
-Chamber.Dimensions<-data.frame(DIMENSION=c("Length", "Width" , "Height", "Volume" , "Surface.Area"),UNITS = c(rep("cm",3), "1000 x cm3 or L" , "m2"), VALUE=c(52.705, 32.385, 10.16, 9999, 9999));
+Chamber.Dimensions <- data.frame(DIMENSION = c("Length", "Width" , "Height", "Volume" , "Surface.Area"),
+                               
+                               UNITS = c(rep("cm",3), "1000 x cm3 or L" , "m2"), VALUE = c(52.705, 32.385, 10.16, 9999, 9999));
 
-Chamber.Dimensions[Chamber.Dimensions$DIMENSION =="Volume", c("VALUE")] <- Chamber.Dimensions[1,3]*Chamber.Dimensions[2,3]*Chamber.Dimensions[3,3] / 1000 ;
+Chamber.Dimensions[Chamber.Dimensions$DIMENSION == "Volume", c("VALUE")] <- 
+  
+  Chamber.Dimensions[1,3]*Chamber.Dimensions[2,3]*Chamber.Dimensions[3,3] / 1000 ;
 
-Chamber.Dimensions[Chamber.Dimensions$DIMENSION =="Surface.Area", c("VALUE")] <- Chamber.Dimensions[1,3]*Chamber.Dimensions[2,3] / 10000;
+Chamber.Dimensions[Chamber.Dimensions$DIMENSION == "Surface.Area", c("VALUE")] <- 
+  
+  Chamber.Dimensions[1,3]*Chamber.Dimensions[2,3] / 10000;
 
 
 
@@ -183,11 +189,26 @@ Chamber.Dimensions[Chamber.Dimensions$DIMENSION =="Surface.Area", c("VALUE")] <-
 #                 Read data frame with the curated data GC_data_Curated_20212026_#####.csv
 ###############################################################################################################
 
-Data.2021.1 <- read.csv( file = "GC_data_Curated_20212026_12_14_11_53_22.csv" , header = T) ;
+Data.2021.1 <- read.csv( file = "GC_data_Curated_20212026_12_22_10_22_49.csv" , header = T) ;
+
+
+
+################################################################################################################
+# 
+#                  Collect comments for final analysis
+# 
+################################################################################################################
+
+Comments.2021.1 <- read.csv( file = "GC.Data_NoSTD_2021_Notes_2026_12_23_18_18_48.csv" , header = T) ;
+ 
 
 str(Data.2021.1)
 
+str(Comments.2021.1)
+
 Data.2021.1$ID <- seq(1,nrow(Data.2021.1)) ;
+
+Comments.2021.1$ID <- seq(1,nrow(Comments.2021.1)) ;
 
 
 # ###### Select only necessary columns: Sampling.Date , Treatment , BLOCK , CoverCrop , Sampling.Time
@@ -196,8 +217,7 @@ Data.2021.1$ID <- seq(1,nrow(Data.2021.1)) ;
 
 Data.2021.2 <- Data.2021.1[ , c( "ID" , "Sampling.Date" , "BLOCK" , "CoverCrop" ,"Treatment" , "Sampling.Time" , 
                                  
-                                "Field.Notes", "Note" , "CO2.mg.m3" ,"N2O.mg.m3" )] ;
-
+                              "Plot" , "Location" , "Field.Notes", "Note" , "CO2.mg.m3" ,"N2O.mg.m3" )] ;
 
 
 ###############################################################################################################
@@ -2863,13 +2883,30 @@ rm(Data.Remove.2021.T) ;
 Data.Remove.2021
 
 
-###############################################################################################################
+################################################################################################################
+# 
+#                  Collect comments for final analysis
+# 
+################################################################################################################
+
+str(Data.Remove.2021)
+
+Data.Remove.2021$Data.Remove.2021 <- NA ;
+
+
+Comments.2021.2 <- merge(Comments.2021.1 , Data.Remove.2021[, c("ID" , "Sampling.Date" , "Data.Remove.2021")], 
+                         
+                         by = "ID" , all.x = T) ;
+
+str(Comments.2021.2)
+
 
 
 
 ##############################################################################################################
 #                           Check Notes and Removals
 ###############################################################################################################
+
 
 HMR.Data.2021 <- Data.2021.2[!Data.2021.2$ID %in% Data.Remove.2021$ID ,]
 
@@ -2895,7 +2932,7 @@ str(HMR.Data.2021)
 # 
 # "Current_Projects\\CCC Based Experiments\\StrategicTillage_NitrogenLosses_OrganicCoverCrops\\" ,
 # 
-# "DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\HMR.Data.2021_",
+# "DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\HMR_Data_2021_",
 # 
 # Working.Date , ".csv"), row.names = F )
 # 
@@ -2903,3 +2940,24 @@ str(HMR.Data.2021)
 # read.csv(file = paste0("HMR.Data.2021_2026_12_14_12_04_50.csv" ))
 # 
 # 
+
+
+###############################################################################################################
+#                           
+#                               Writing Notes
+#
+###############################################################################################################
+
+
+
+
+
+# write.csv(x = Comments.2021.2, file = paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",
+# 
+# "Current_Projects\\CCC Based Experiments\\StrategicTillage_NitrogenLosses_OrganicCoverCrops\\" ,
+# 
+# "DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\Comments_2021_",
+# 
+# Working.Date , ".csv"), row.names = F ) ;
+# 
+#

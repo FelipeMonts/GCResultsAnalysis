@@ -70,12 +70,12 @@ getwd()
 
 
 ###############################################################################################################
-#                           load the working data from GCAnalysis 
+#                           load the working data from HMRPreprocesing_2021.R
 ###############################################################################################################
 
-read.csv(file = "HMR.Data.2021_2026_12_14_12_04_50.csv", header = T) ;
+read.csv(file = "HMR_Data_2021_2026_12_23_18_51_23.csv", header = T) ;
 
-HMR.Data.2021 <- read.csv(file = "HMR.Data.2021_2026_12_14_12_04_50.csv", header = T) ;
+HMR.Data.2021 <- read.csv(file = "HMR_Data_2021_2026_12_23_18_51_23.csv", header = T) ;
 
 str(HMR.Data.2021)
 
@@ -83,6 +83,18 @@ HMR.Data.2021[HMR.Data.2021$Sampling.Date == "2021-07-02" & HMR.Data.2021$BLOCK 
                 
                 HMR.Data.2021$CoverCrop == "3Spp" & HMR.Data.2021$Treatment == "A" ,]
 
+
+
+###############################################################################################################
+#                           load the comments for final analysis
+###############################################################################################################
+
+
+
+
+Comments.2021 <- read.csv(file = "Comments_2021_2026_12_23_18_44_34.csv", header = T) ;
+
+str(Comments.2021)
 
 ###############################################################################################################
 #
@@ -154,11 +166,11 @@ Gas.Series.2021 <- data.frame(HMR.Data.2021$HMR.Series, Chamber.Dimensions[Chamb
                          
                          Chamber.Dimensions[Chamber.Dimensions$DIMENSION == "Surface.Area" , c("VALUE.m")], 
                          
-                         HMR.Data.2021$Sampling.Time , HMR.Data.2021$CO2.mg.m3 , HMR.Data.2021$N2O.mg.m3  ) ;
+                         HMR.Data.2021$Sampling.Time , HMR.Data.2021$CO2.mg.m3 , HMR.Data.2021$N2O.mg.m3, HMR.Data.2021$Note ) ;
 
 head(Gas.Series.2021)
 
-names(Gas.Series.2021) <- c("Series" , "Volume.m3" , "Surface.Area.m2" , "Sampling.Time.min" , "CO2.mg.m3" , "N2O.mg.m3");
+names(Gas.Series.2021) <- c("Series" , "Volume.m3" , "Surface.Area.m2" , "Sampling.Time.min" , "CO2.mg.m3" , "N2O.mg.m3", "Notes");
 
 str(Gas.Series.2021)
 
@@ -191,6 +203,7 @@ Gas.Series.2021[233:391,]
 
 
 browser()
+
 
 
 ##### Separate series for CO2 and N2O ########
@@ -230,7 +243,7 @@ text( x = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 , "ID"] ,
       labels = HMR.Data.2021[HMR.Data.2021$Sampling.Time == 0 , "ID"] )
 
 
-########### There are some T zero points that are cleary outliers. Check them!  #####################
+########### There are some T zero points that are clearly outliers. Check them!  #####################
 
 
 
@@ -654,6 +667,29 @@ Sigma02.n.2021.N2O <- length(Data.sigma02.2021[Data.sigma02.2021$Sampling.Time =
 
 browser()
 
+###############################################################################################################
+#                           
+#                   Collect CO2 HMR comments for the statistical analysis later on
+#
+###############################################################################################################
+
+str(HMR.Data.2021)
+
+head(HMR.Data.2021)
+
+str(Comments.2021)
+
+HMR.Data.2021.Notes.1 <- merge(Comments.2021, HMR.Data.2021[, c( "ID" , "HMR.Series" )], by = "ID" , all.x = T ) 
+
+names(HMR.Data.2021.Notes.1)[7] <- "Series" ;
+
+
+str(HMR.Data.2021.Notes.1)
+
+head(HMR.Data.2021.Notes.1)
+
+
+
 # Working.Date <- format(Sys.time() , "%Y_%m_%d_%H_%M_%S") ;
 # 
 # writeLines( text = paste(Sigma02.2021.CO2 , Sigma02.n.2021.CO2,
@@ -787,13 +823,48 @@ browser()
 # # Results are written in the csv file named HRM - "Series data file name"
 
 
-Gas.HRM.Results.2021.CO2 <- read.table(file = "HMR - Gas_Series_2021_CO2_2026_12_11_20_05_22.csv", header = T, sep = ",") ;
+Gas.HRM.Results.2021.CO2.T <- read.table(file = "HMR - Gas_Series_2021_CO2_2026_12_11_20_05_22.csv", header = T, sep = ",") ;
 
-Gas.HRM.Results.2021.CO2[which(is.na(Gas.HRM.Results.2021.CO2$Series)),]
+Gas.HRM.Results.2021.CO2.T[which(is.na(Gas.HRM.Results.2021.CO2.T$Series)),]
+
+str(Gas.HRM.Results.2021.CO2.T)
+
+plot(Gas.HRM.Results.2021.CO2.T$LR.f0)
+
+
+###### Add plot number and location #
+
+str(HMR.Data.2021)
+
+names(HMR.Data.2021)[13] <- "Series";
+
+
+Gas.HRM.Results.2021.CO2 <- merge(Gas.HRM.Results.2021.CO2.T , HMR.Data.2021 , by = "Series" , all.x = T ) ;
+
+
+###############################################################################################################
+#                           
+#                   Collect CO2 HMR comments for the statistical analysis later on
+#
+###############################################################################################################
+
+str(HMR.Data.2021.Notes.1)
 
 str(Gas.HRM.Results.2021.CO2)
 
-plot(Gas.HRM.Results.2021.CO2$LR.f0)
+
+Gas.HRM.Results.2021.CO2[ , c("Series" , "Warning" , "Prefilter") ]
+
+HMR.Data.2021.Notes.2 <- merge(HMR.Data.2021.Notes.1 , 
+                               
+                               Gas.HRM.Results.2021.CO2[ , c("Series" , "Warning" , "Prefilter" , "LR.Warning") ],
+                               
+                               by = "Series" , all.x = T) ;
+
+names(HMR.Data.2021.Notes.2)
+
+names(HMR.Data.2021.Notes.2)[c(8 , 9 , 10)] <- c("Warning.CO2" , "Prefilter.CO2" ,"LR.Warning.CO2") ;
+
 
 
 ###############################################################################################################
@@ -803,6 +874,7 @@ plot(Gas.HRM.Results.2021.CO2$LR.f0)
 ###############################################################################################################
 
 str(Gas.HRM.Results.2021.CO2)
+
 
 #### Check NA ####
 
@@ -819,6 +891,9 @@ unique(Gas.HRM.Results.2021.CO2$Warning)
 
 # [1] "None"                                    "Standard error could not be computed"   
 # [3] "Data error"                              "No residual degrees of freedom with n=3"
+
+
+
 
 ###############################################################################################################
 #                           
@@ -1371,6 +1446,26 @@ Gas.HRM.Results.2021.CO2[Gas.HRM.Results.2021.CO2$Series == "2021-09-17_4_3Spp_B
 
 browser()
 
+###############################################################################################################
+#                           
+#                   Collect CO2 HMR comments for the statistical analysis later on
+#
+###############################################################################################################
+
+str(HMR.Data.2021.Notes.2)
+
+str(Gas.HRM.Results.2021.CO2)
+
+
+
+
+HMR.Data.2021.Notes.3 <- merge(HMR.Data.2021.Notes.2 , Gas.HRM.Results.2021.CO2[ , c("Series" , "Coment.FM.CO2") ],
+                               
+                               by = "Series" , all.x = T) ;
+
+str(HMR.Data.2021.Notes.3)
+
+names(HMR.Data.2021.Notes.3)[11] <- "Coment.FM.CO2.1" ;
 
 
 ###############################################################################################################
@@ -1551,15 +1646,53 @@ Pfvar$N2O
 
 read.table(file = "HMR - Gas_Series_2021_N2O_2026_12_11_20_05_22.csv", header = T, sep = ",")
 
-Gas.HRM.Results.2021.N2O <- read.table(file = "HMR - Gas_Series_2021_N2O_2026_12_11_20_05_22.csv", header = T, sep = ",")
+Gas.HRM.Results.2021.N2O.T <- read.table(file = "HMR - Gas_Series_2021_N2O_2026_12_11_20_05_22.csv", header = T, sep = ",")
+
+str(Gas.HRM.Results.2021.N2O.T)
+
+plot(Gas.HRM.Results.2021.N2O.T$LR.f0)
+
+str(HMR.Data.2021)
+
+###### Add plot number and location #
+
+str(HMR.Data.2021)
+
+
+Gas.HRM.Results.2021.N2O <- merge(Gas.HRM.Results.2021.N2O.T , HMR.Data.2021 , by = "Series" , all.x = T ) ;
+
+
+#browser()
+
+
+###############################################################################################################
+#                           
+#                   Collect N2O HMR comments for the statistical analysis later on
+#
+###############################################################################################################
+
+str(HMR.Data.2021.Notes.3)
 
 str(Gas.HRM.Results.2021.N2O)
 
+names(Gas.HRM.Results.2021.N2O)
 
-plot(Gas.HRM.Results.2021.N2O$LR.f0)
 
 
-browser()
+
+HMR.Data.2021.Notes.4 <- merge(HMR.Data.2021.Notes.3 , Gas.HRM.Results.2021.N2O[ , c("Series" ,"Warning", "Prefilter" , "LR.Warning" ) ],
+                               
+                               by = "Series" , all.x = T) ;
+
+
+str(HMR.Data.2021.Notes.4)
+
+names(HMR.Data.2021.Notes.4)
+
+names(HMR.Data.2021.Notes.4)[c(12 , 13, 14)] <- c("Warning.N2O" ,  "Prefilter.N2O" , "LR.Warning.N2O" ) ;
+
+
+
 
 ###############################################################################################################
 #                           
@@ -1832,7 +1965,7 @@ for (l in c("2021-06-04_1_Trit_A" , "2021-06-21_3_Trit_B" , "2021-06-23_3_Clover
             
             "2021-08-05_1_Clover_C" , "2021-08-05_2_Clover_A" ,"2021-08-05_3_3Spp_C" , "2021-08-05_4_Clover_A",
             
-            "2021-08-12_4_3Spp_B" , "2021-09-17_3_3Spp_C")){
+            "2021-08-12_4_3Spp_B" , "2021-09-17_3_3Spp_C")) {
   
   print(Gas.Series.2021.N2O[Gas.Series.2021.N2O$Series == l , c("Series" ,"Sampling.Time.min" , "N2O.mg.m3" ) ])
   
@@ -1910,6 +2043,51 @@ for (m in Gas.HRM.Results.2021.N2O[Gas.HRM.Results.2021.N2O$LR.Warning == "C0<=0
 rm(m)
 
 ### No issues with the Check N2O HMR results with LR.Warning "Data error" ####
+
+
+###############################################################################################################
+#                           
+#                   Collect HMR comments for the statistical analysis later on
+#
+###############################################################################################################
+
+str(HMR.Data.2021.Notes.4)
+
+
+
+str(Gas.HRM.Results.2021.N2O)
+
+names(Gas.HRM.Results.2021.N2O)
+
+
+
+
+HMR.Data.2021.Notes.5 <- merge(HMR.Data.2021.Notes.4 , Gas.HRM.Results.2021.N2O[ , c("Series" , "Coment.FM.N2O") ],
+                               
+                               by = "Series" , all.x = T) ;
+
+
+str(HMR.Data.2021.Notes.5)
+
+names(HMR.Data.2021.Notes.5)
+
+names(HMR.Data.2021.Notes.5)[15] <- "Coment.FM.N2O.1" ;
+
+str(HMR.Data.2021.Notes.5)
+
+str(Gas.HRM.Results.2021.N2O)
+
+
+
+
+HMR.Data.2021.Notes.6 <- merge(HMR.Data.2021.Notes.5 , Gas.HRM.Results.2021.CO2[ , c("Series" , "Coment.FM.CO2") ],
+                               
+                               by = "Series" , all.x = T) ;
+
+str(HMR.Data.2021.Notes.6)
+
+names(HMR.Data.2021.Notes.6)[16] <- "Coment.FM.CO2.2" ;
+
 
 
 ###############################################################################################################
@@ -2009,7 +2187,7 @@ plot(Gas.HRM.Results.2021.CO2$LR.f0, col = "blue")
 
 points(Gas.HRM.Results.2021.CO2$Manual.LR.f0, col = "red")
 
-
+browser()
 
 ####### Select Flux Columns CO2 #######
 
@@ -2018,8 +2196,10 @@ names(Gas.HRM.Results.2021.CO2)
 # [1] "Series"          "f0"              "f0.se"           "f0.p"            "f0.lo95"        
 # [6] "f0.up95"         "Method"          "Warning"         "Prefilter"       "Prefilter.p"    
 # [11] "SatCrit.Warning" "LR.f0"           "LR.f0.se"        "LR.f0.p"         "LR.f0.lo95"     
-# [16] "LR.f0.up95"      "LR.Warning"      "Coment.FM.CO2"   "Manual.LR.f0"  
-
+# [16] "LR.f0.up95"      "LR.Warning"      "ID"              "Sampling.Date"   "BLOCK"          
+# [21] "CoverCrop"       "Treatment"       "Sampling.Time"   "Plot"            "Location"       
+# [26] "Field.Notes"     "Note"            "CO2.mg.m3"       "N2O.mg.m3"       "Sampling.Date.F"
+# [31] "Coment.FM.CO2"   "Manual.LR.f0"
 
 CO2.Flux.2021 <- Gas.HRM.Results.2021.CO2[ , c("Series" , "LR.f0" , "Manual.LR.f0" , "Prefilter" , "Coment.FM.CO2" )] ;
 
@@ -2210,6 +2390,31 @@ CO2.Flux.2021[CO2.Flux.2021$Series == "2021-09-29_3_Trit_A" , c("Flux.CO2.mg.min
 
 which(is.na(CO2.Flux.2021$Flux.CO2.mg.min.m2))
 
+#### Create bad data comment for final Analysis ####
+
+Bad.Data.CO2 <- CO2.Flux.2021[which(is.na(CO2.Flux.2021$Flux.CO2.mg.min.m2)) ,"Series"] ;
+
+###############################################################################################################
+#                           
+#                   Collect HMR comments for the statistical analysis later on
+#
+###############################################################################################################
+
+str(HMR.Data.2021.Notes.6)
+
+str(Bad.Data.CO2)
+
+HMR.Data.2021.Notes.6$Bad.Data.CO2 <- NA;
+
+
+HMR.Data.2021.Notes.6[HMR.Data.2021.Notes.6$Series %in% Bad.Data.CO2 , "Bad.Data.CO2" ] <- "Bad.Data.CO2" ;
+
+str(HMR.Data.2021.Notes.6)
+
+
+#### remove bad data ####
+
+
 CO2.Flux.2021[which(!is.na(CO2.Flux.2021$Flux.CO2.mg.min.m2)) ,]
 
 
@@ -2279,8 +2484,32 @@ Gas.HRM.Results.2021.N2O <- Gas.HRM.Results.2021.N2O.R1 ;
 
 rm(Gas.HRM.Results.2021.N2O.R1)
 
+###############################################################################################################
+#                           
+#                   Collect HMR comments for the statistical analysis later on
+#
+###############################################################################################################
 
-which(is.na(Gas.HRM.Results.2021.N2O$LR.f0))
+str(HMR.Data.2021.Notes.6)
+
+head(HMR.Data.2021.Notes.6)
+
+Gas.HRM.Results.2021.N2O[which(is.na(Gas.HRM.Results.2021.N2O$LR.f0)), "Series"]
+
+
+Gas.HRM.Results.2021.N2O$Bad.Data.N2O <- NA ;
+
+
+Gas.HRM.Results.2021.N2O[which(is.na(Gas.HRM.Results.2021.N2O$LR.f0)), "Bad.Data.N2O"] <- "Bad.Data.N2O" ;
+
+HMR.Data.2021.Notes.7 <- merge(HMR.Data.2021.Notes.6 ,Gas.HRM.Results.2021.N2O[, c( "Series" ,"Bad.Data.N2O" )],
+                               
+                               by = "Series" , all.x = T)
+
+str(HMR.Data.2021.Notes.7)
+
+#### Remove bad data ###
+
 
 Gas.HRM.Results.2021.N2O[which(is.na(Gas.HRM.Results.2021.N2O$LR.f0)) , ]
 
@@ -2309,6 +2538,8 @@ N2O.Flux.2021$Flux.N2O.mg.min.m2 <- N2O.Flux.2021$LR.f0 ;
 
 N2O.Flux.2021[N2O.Flux.2021$Prefilter == "Noise" , "Flux.N2O.mg.min.m2" ] <- 0 ;
 
+N2O.Flux.2021[N2O.Flux.2021$Prefilter == "Noise" , "Coment.FM.N2O" ] <- "Noise" ;
+
 #### check data with Comment.FM.N2O ####
 
 N2O.Flux.2021[!N2O.Flux.2021$Coment.FM.N2O == "None",]
@@ -2320,7 +2551,7 @@ N2O.Flux.2021[which(is.na(N2O.Flux.2021$LR.f0)), "Flux.N2O.mg.min.m2" ] <- N2O.F
 
 N2O.Flux.2021[N2O.Flux.2021$Coment.FM.N2O == "Data OK Use linear",]
 
-N2O.Flux.2021[N2O.Flux.2021$Coment.FM.N2O == "Data OK Use linear" , "Flux.N2O.mg.min.m2"] <- 
+N2O.Flux.2021[N2O.Flux.2021$Coment.FM.N2O == "Data OK Use linear" , "Flux.N2O.mg.min.m2"]  
   
   N2O.Flux.2021[N2O.Flux.2021$Coment.FM.N2O == "Data OK Use linear","Manual.LR.f0" ] ;
 
@@ -2384,10 +2615,15 @@ str(Flux.Data.2021)
 # "DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\Flux_Data_2021","_",
 # 
 # Working.Date , ".csv") , row.names = F ) ;
-
-
-
-
+  
+# write.csv(x = HMR.Data.2021.Notes.7, file = paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",
+# 
+# "Current_Projects\\CCC Based Experiments\\StrategicTillage_NitrogenLosses_OrganicCoverCrops\\" ,
+# 
+# "DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\Notes_Data_2021","_",
+# 
+# Working.Date , ".csv") , row.names = F ) ;
+# 
 
 
 

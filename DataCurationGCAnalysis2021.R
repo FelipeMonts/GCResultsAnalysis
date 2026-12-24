@@ -64,7 +64,9 @@ library(HMR)
 
 setwd(paste0( "C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\Current_Projects\\" , 
 
-     "CCC Based Experiments\\StrategicTillage_NitrogenLosses_OrganicCoverCrops\\DataAnalysis\\RCode\\GCResultsAnalysis"));
+     "CCC Based Experiments\\StrategicTillage_NitrogenLosses_OrganicCoverCrops\\DataAnalysis\\",
+     
+     "RCode\\GCResultsAnalysis\\FluxDataAnalysisResults"));
 
 
 #  source(file = "DataCurationGCAnalysis2021.R", verbose = T )
@@ -73,7 +75,7 @@ setwd(paste0( "C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\C
 #### Read data  #####
 
 
-PeakArea.results.2021 <- read.csv(file = paste0("FluxDataAnalysisResults\\GCcompiledResults_2021_2026_12_11_12_25_26.csv" ) , header = T) ;
+PeakArea.results.2021 <- read.csv(file = "GCcompiledResults_2021_2026_12_11_12_25_26.csv"  , header = T) ;
 
 ###############################################################################################################
 #                           
@@ -3275,7 +3277,7 @@ GC.Data.NoSTD.2021[ GC.Data.NoSTD.2021$Sampling.Date == paste0("2021","-09-17") 
 ###############################################################################################################
 
 
-GC.Calibration.coef <- read.csv(file = "FluxDataAnalysisResults\\Calibration_coeff2026_12_11_19_35_53.csv", header = T) ;
+GC.Calibration.coef <- read.csv(file = "Calibration_coeff2026_12_11_19_35_53.csv", header = T) ;
 
 str(GC.Calibration.coef)
 
@@ -3325,6 +3327,14 @@ GC.Data.NoSTD.2021[which(is.na(GC.Data.NoSTD.2021$CO2)), c( "Sample.Name" , "Fie
 str(GC.Data.NoSTD.2021[which(is.na(GC.Data.NoSTD.2021$CO2)), c( "Sample.Name" , "Field.Notes" , "Note")])  
 
 ######## The NA are "2021-06-04 Broken glass vials no samples" and "2021-07-07 Block 1 was not sampled on 2021-07-07"
+
+###############################################################################################################
+#                           
+#                   Collect HMR comments for the statistical analysis later on
+#
+###############################################################################################################
+
+GC.Data.NoSTD.2021.Notes <- GC.Data.NoSTD.2021[, c( "Sample.Name" , "Field.Notes" , "Note")] ;
 
 
 ####### Remove NA from the data set #########
@@ -3596,8 +3606,23 @@ str(GC.Data.NoSTD.2021)
 # Working.Date , ".csv") , row.names = F )
 # 
 # 
-# read.csv(file = paste0("FluxDataAnalysisResults\\GC_data_Curated_20212026_12_14_11_53_22.csv" ))
+# read.csv(file = "GC_data_Curated_20212026_12_22_10_22_49.csv" )
 
+
+###############################################################################################################
+#                           
+#                               Writing out Notes
+#
+###############################################################################################################
+
+
+# write.csv(x = GC.Data.NoSTD.2021.Notes, file = paste0("C:\\Users\\frm10\\OneDrive - The Pennsylvania State University\\",
+# 
+# "Current_Projects\\CCC Based Experiments\\StrategicTillage_NitrogenLosses_OrganicCoverCrops\\" ,
+# 
+# "DataAnalysis\\RCode\\GCResultsAnalysis\\FluxDataAnalysisResults\\GC.Data_NoSTD_2021_Notes", "_",
+# 
+# Working.Date , ".csv") , row.names = F )
 
 
 ############## Checking Data ################
